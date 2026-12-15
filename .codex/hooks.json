@@ -1,0 +1,43 @@
+{
+  "description": "Skydda den godkända testsviten och kör Vitest efter kodändringar och innan Codex avslutar en tur.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|exec_command|apply_patch|Edit|Write)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/verktyg/codex-kvalitetskontroll.mjs\"",
+            "statusMessage": "Kontrollerar testskyddet",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(apply_patch|Edit|Write)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/verktyg/codex-kvalitetskontroll.mjs\"",
+            "statusMessage": "Kontrollerar testintegritet och kör npm test efter ändring",
+            "timeout": 180
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/verktyg/codex-kvalitetskontroll.mjs\"",
+            "statusMessage": "Kontrollerar testintegritet och kör npm test före avslut",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

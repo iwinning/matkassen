@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Kontrollera testintegritet
+        run: node verktyg/verifiera-testintegritet.mjs --index
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck

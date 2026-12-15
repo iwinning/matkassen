@@ -1,38 +1,40 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, test as playwright, type Page } from '@playwright/test';
+import { startaTestserver } from '../integration/hjalp';
 
-export type Ifyllnad = {
-  namn?: string;
-  epost?: string;
-  postnummer?: string;
-  kasse?: 'snabb' | 'vego' | 'familj';
-  antal?: number;
-  rabattkod?: string;
-};
+export const test = playwright.extend<{ butik: Page }>({
+  butik: async ({ page }, use) => {
+    const server = await startaTestserver({
+      klocka: () => new Date('2026-11-04T10:00:00Z'),
+    });
 
-let lopnummer = 0;
+    try {
+      await page.goto(server.basUrl);
+      const vecka = page.getByLabel('Leveransvecka');
+      await expect(vecka.locator('option[value="2026-W46"]')).toHaveCount(1);
+      await vecka.selectOption('2026-W46');
+      await use(page);
+    } finally {
+      await server.stang();
+    }
+  },
+});
 
-/** En e-postadress som ingen annan test har använt. */
-export function nyEpost(): string {
-  lopnummer += 1;
-  return `kund-${Date.now()}-${lopnummer}@example.com`;
+export async function fyllI(
+  page: Page,
+  val: { epost?: string; rabattkod?: string } = {},
+) {
+  await page.getByLabel('Namn').fill('Test Kund');
+  await page.getByLabel('E-post').fill(val.epost ?? 'butik@example.invalid');
+  await page.getByLabel('Postnummer').fill('11455');
+  await page.getByLabel('Kasse').selectOption('vego');
+  await page.getByLabel('Antal').fill('1');
+  await page.getByLabel('Rabattkod').fill(val.rabattkod ?? '');
 }
 
-/** Öppnar sidan, fyller i formuläret och trycker på Beställ. */
-export async function bestall(page: Page, ifyllnad: Ifyllnad = {}): Promise<void> {
-  await page.goto('/');
-  await expect(page.getByLabel('Leveransvecka').locator('option')).not.toHaveCount(0);
-
-  await page.getByLabel('Namn').fill(ifyllnad.namn ?? 'Anna Svensson');
-  await page.getByLabel('E-post').fill(ifyllnad.epost ?? nyEpost());
-  await page.getByLabel('Postnummer').fill(ifyllnad.postnummer ?? '11455');
-  await page.getByLabel('Kasse').selectOption(ifyllnad.kasse ?? 'vego');
-  await page.getByLabel('Antal').fill(String(ifyllnad.antal ?? 1));
-  if (ifyllnad.rabattkod) await page.getByLabel('Rabattkod').fill(ifyllnad.rabattkod);
-
-  await page.getByRole('button', { name: 'Beställ' }).click();
+export function skicka(page: Page) {
+  return page.getByRole('button', { name: 'Beställ', exact: true }).click();
 }
 
-/** Värdet på en rad i kvittot, till exempel kvittorad(page, 'attBetala'). */
 export function kvittorad(page: Page, falt: string) {
   return page.locator(`#kvitto [data-falt="${falt}"]`);
 }

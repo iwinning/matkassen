@@ -1,0 +1,5567 @@
+{
+  "schemaVersion": 1,
+  "datum": "2026-12-15",
+  "tidszon": "Europe/Stockholm",
+  "tidsformat": "UTC i ISO 8601 för tidsstämplar i JSON. Markdown visar svensk lokal tid.",
+  "enheter": {
+    "kortid": "sekunder väggklocktid",
+    "andel": "procent",
+    "exitCode": "processens heltalskod"
+  },
+  "startkontroll": {
+    "baslinjecommit": "4c77810fa3801081a5507a46fc1f1a822e919c5c",
+    "gren": "main",
+    "remote": "https://github.com/iwinning/matkassen.git",
+    "renArbetskopia": true,
+    "remoteHeadVerifierad": true,
+    "testerMotGit": "Ingen diff mot HEAD före arbetet",
+    "prodUtdragGitIgnorerad": true,
+    "prodUtdragFinnsLokalt": false,
+    "prodUtdragSparadeFiler": 0
+  },
+  "miljo": {
+    "plattform": "Windows 10 x64 (build 19045)",
+    "shell": "Windows PowerShell 5.1.19041.6456",
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "git": "2.53.0.windows.1",
+    "ci": {
+      "plattform": "ubuntu-latest",
+      "nodeHuvudversion": 22
+    },
+    "playwright": "1.65.1",
+    "chromiumRevision": 1255,
+    "chromiumHeadlessShellRevision": 1255,
+    "direktInstallerade": 12,
+    "installeradeLockfilsposter": 313,
+    "produktionsposterExklusiveProjektroten": 0,
+    "tidigareAnvandarinstallation": {
+      "installeradePaket": 313,
+      "granskadePaket": 314,
+      "audit": {
+        "moderate": 5,
+        "critical": 1
+      },
+      "varning": "esbuild@0.28.2",
+      "chromium": true,
+      "chromiumHeadlessShell": true
+    }
+  },
+  "protokoll": {
+    "ordning": [
+      "fordelning",
+      "test",
+      "enhet",
+      "integration",
+      "e2e",
+      "tackning",
+      "mutation",
+      "instabila",
+      "upprepa (tre hela filer och ett separat filterprov)"
+    ],
+    "ordinarieRundor": 3,
+    "testnivaerParallellt": false,
+    "npmPaWindows": "npm.cmd",
+    "median": "Median av tre avslutade körningar per nivå. Avbruten Playwright-process redovisas separat. Början överlappade lint/typkontroll och audit, och flera ordinarie kommandon bytte processmiljö efter avbrottet."
+  },
+  "beroenden": [
+    {
+      "id": "audit",
+      "kommando": "npm.cmd audit",
+      "start": "2026-12-15T17:03:20.260Z",
+      "slut": "2026-12-15T17:03:26.249Z",
+      "kortidSekunder": 5.984,
+      "exitCode": 1,
+      "signal": null,
+      "startfel": null,
+      "status": "BLOCKED",
+      "resultat": {
+        "orsak": "Registeranropet fick inget användbart svar i den begränsade nätverksmiljön.",
+        "antalSårbarheter": null
+      }
+    },
+    {
+      "id": "audit-prod",
+      "kommando": "npm.cmd audit --omit=dev",
+      "start": "2026-12-15T17:03:26.259Z",
+      "slut": "2026-12-15T17:03:32.306Z",
+      "kortidSekunder": 6.047,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "produktionsberoendenIManifestet": 0
+      }
+    },
+    {
+      "id": "install-scripts",
+      "kommando": "npm.cmd install-scripts ls",
+      "start": "2026-12-15T17:03:32.316Z",
+      "slut": "2026-12-15T17:03:40.993Z",
+      "kortidSekunder": 8.677,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "obehandladeInstallationsskript": [
+          {
+            "paket": "esbuild",
+            "version": "0.28.2",
+            "direkt": false,
+            "utveckling": true,
+            "fas": "postinstall",
+            "kommando": "node install.js"
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-json",
+      "kommando": "npm.cmd audit --json",
+      "start": "2026-12-15T17:03:41.469Z",
+      "slut": "2026-12-15T17:03:48.977Z",
+      "kortidSekunder": 7.504,
+      "exitCode": 1,
+      "signal": null,
+      "startfel": null,
+      "status": "BLOCKED",
+      "resultat": {
+        "orsak": "Samma registerfel i det begränsade nätverket.",
+        "antalSårbarheter": null
+      }
+    },
+    {
+      "id": "audit-prod-json",
+      "kommando": "npm.cmd audit --omit=dev --json",
+      "start": "2026-12-15T17:03:48.995Z",
+      "slut": "2026-12-15T17:03:59.732Z",
+      "kortidSekunder": 10.737,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "audit-retry",
+      "kommando": "npm.cmd audit",
+      "start": "2026-12-15T17:05:07.192Z",
+      "slut": "2026-12-15T17:05:16.937Z",
+      "kortidSekunder": 9.542,
+      "exitCode": 1,
+      "signal": null,
+      "startfel": null,
+      "status": "FAIL",
+      "resultat": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 5,
+          "high": 0,
+          "critical": 1,
+          "total": 6
+        },
+        "grund": "Slutförd registergranskning. npm ger exit code 1 när sårbarheter rapporteras."
+      }
+    },
+    {
+      "id": "audit-retry-json",
+      "kommando": "npm.cmd audit --json",
+      "start": "2026-12-15T17:05:16.950Z",
+      "slut": "2026-12-15T17:05:23.788Z",
+      "kortidSekunder": 6.838,
+      "exitCode": 1,
+      "signal": null,
+      "startfel": null,
+      "status": "FAIL",
+      "resultat": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 5,
+          "high": 0,
+          "critical": 1,
+          "total": 6
+        },
+        "paket": [
+          {
+            "paket": "@stryker-mutator/core",
+            "allvarlighet": "moderate",
+            "direkt": true,
+            "utveckling": true,
+            "installeradeVersioner": [
+              "10.1.1"
+            ],
+            "pavirkanFran": [
+              "minimatch"
+            ],
+            "advisories": [],
+            "npmAngerTillgangligAtgard": false
+          },
+          {
+            "paket": "@stryker-mutator/vitest-runner",
+            "allvarlighet": "moderate",
+            "direkt": true,
+            "utveckling": true,
+            "installeradeVersioner": [
+              "10.1.1"
+            ],
+            "pavirkanFran": [
+              "@stryker-mutator/core"
+            ],
+            "advisories": [],
+            "npmAngerTillgangligAtgard": false
+          },
+          {
+            "paket": "cross-spawn",
+            "allvarlighet": "critical",
+            "direkt": false,
+            "utveckling": true,
+            "installeradeVersioner": [
+              "7.0.6"
+            ],
+            "pavirkanFran": [],
+            "advisories": [
+              {
+                "titel": "cross-spawn: Command injection on Windows when spawning batch files",
+                "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+                "allvarlighet": "critical",
+                "versionsintervall": ">=7.0.0 <7.1.0"
+              },
+              {
+                "titel": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+                "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+                "allvarlighet": "high",
+                "versionsintervall": ">=7.0.4 <7.1.0"
+              },
+              {
+                "titel": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+                "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+                "allvarlighet": "high",
+                "versionsintervall": ">=7.0.0 <7.1.1"
+              }
+            ],
+            "npmAngerTillgangligAtgard": true
+          },
+          {
+            "paket": "minimatch",
+            "allvarlighet": "moderate",
+            "direkt": false,
+            "utveckling": true,
+            "installeradeVersioner": [
+              "11.0.9",
+              "10.2.6"
+            ],
+            "pavirkanFran": [],
+            "advisories": [
+              {
+                "titel": "minimatch has potential denial of service via globparts amplification",
+                "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+                "allvarlighet": "moderate",
+                "versionsintervall": ">=7.0.0 <11.0.1"
+              },
+              {
+                "titel": "minimatch: minimatch.escape() output matches more or less than the literal input",
+                "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+                "allvarlighet": "moderate",
+                "versionsintervall": ">=7.4.0 <=11.0.7"
+              },
+              {
+                "titel": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+                "url": "https://github.com/advisories/GHSA-3924-r96c-gp9w",
+                "allvarlighet": "low",
+                "versionsintervall": ">=11.0.6 <=11.0.9"
+              }
+            ],
+            "npmAngerTillgangligAtgard": false
+          },
+          {
+            "paket": "qs",
+            "allvarlighet": "moderate",
+            "direkt": false,
+            "utveckling": true,
+            "installeradeVersioner": [
+              "6.15.1"
+            ],
+            "pavirkanFran": [],
+            "advisories": [
+              {
+                "titel": "qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set",
+                "url": "https://github.com/advisories/GHSA-q8mj-m7cp-5q26",
+                "allvarlighet": "moderate",
+                "versionsintervall": ">=6.11.1 <=6.15.1"
+              },
+              {
+                "titel": "qs array-limit bypass via bracket-key comma parsing",
+                "url": "https://github.com/advisories/GHSA-x5fp-wj9c-mxmx",
+                "allvarlighet": "moderate",
+                "versionsintervall": ">=6.14.2 <=6.15.3"
+              },
+              {
+                "titel": "qs: Denial of Service via Attacker Controlled isBuffer",
+                "url": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g",
+                "allvarlighet": "moderate",
+                "versionsintervall": ">=2.2.5 <6.16.0"
+              },
+              {
+                "titel": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+                "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+                "allvarlighet": "moderate",
+                "versionsintervall": ">=6.7.0 <=6.16.0"
+              }
+            ],
+            "npmAngerTillgangligAtgard": true
+          },
+          {
+            "paket": "typed-rest-client",
+            "allvarlighet": "moderate",
+            "direkt": false,
+            "utveckling": true,
+            "installeradeVersioner": [
+              "2.3.1"
+            ],
+            "pavirkanFran": [
+              "qs"
+            ],
+            "advisories": [],
+            "npmAngerTillgangligAtgard": true
+          }
+        ]
+      }
+    }
+  ],
+  "statiskKontroll": [
+    {
+      "id": "lint",
+      "kommando": "npm.cmd run lint",
+      "start": "2026-12-15T17:03:20.326Z",
+      "slut": "2026-12-15T17:03:34.287Z",
+      "kortidSekunder": 13.956,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "fel": 0,
+        "varningar": 0,
+        "berordaFiler": []
+      }
+    },
+    {
+      "id": "typecheck",
+      "kommando": "npm.cmd run typecheck",
+      "start": "2026-12-15T17:03:34.291Z",
+      "slut": "2026-12-15T17:03:51.019Z",
+      "kortidSekunder": 16.728,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "fel": 0,
+        "varningar": 0,
+        "berordaFiler": []
+      }
+    }
+  ],
+  "testfordelning": {
+    "id": "fordelning",
+    "kommando": "npm.cmd run fordelning",
+    "start": "2026-12-15T17:02:55.543Z",
+    "slut": "2026-12-15T17:03:02.498Z",
+    "kortidSekunder": 6.934,
+    "exitCode": 0,
+    "signal": null,
+    "startfel": null,
+    "status": "PASS",
+    "resultat": {
+      "nivåer": {
+        "enhet": {
+          "tester": 11,
+          "visadAvrundadProcent": 38,
+          "andelProcent": 37.93
+        },
+        "integration": {
+          "tester": 4,
+          "visadAvrundadProcent": 14,
+          "andelProcent": 13.79
+        },
+        "e2e": {
+          "tester": 14,
+          "visadAvrundadProcent": 48,
+          "andelProcent": 48.28
+        }
+      },
+      "unikaTester": 29,
+      "stammerMedFaktiskKorning": true
+    }
+  },
+  "ordinarieTester": {
+    "test": {
+      "korningar": [
+        {
+          "id": "test-1",
+          "kommando": "npm.cmd test",
+          "start": "2026-12-15T17:03:02.507Z",
+          "slut": "2026-12-15T17:03:08.444Z",
+          "kortidSekunder": 5.937,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 15,
+            "godkanda": 15,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Sandlåda"
+          }
+        },
+        {
+          "id": "test-2",
+          "kommando": "npm.cmd test",
+          "start": "2026-12-15T17:07:20.870Z",
+          "slut": "2026-12-15T17:07:23.364Z",
+          "kortidSekunder": 2.494,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 15,
+            "godkanda": 15,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        },
+        {
+          "id": "test-3",
+          "kommando": "npm.cmd test",
+          "start": "2026-12-15T17:07:37.961Z",
+          "slut": "2026-12-15T17:07:39.919Z",
+          "kortidSekunder": 1.958,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 15,
+            "godkanda": 15,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        }
+      ],
+      "medianSekunder": 2.494
+    },
+    "enhet": {
+      "korningar": [
+        {
+          "id": "enhet-1",
+          "kommando": "npm.cmd run test:enhet",
+          "start": "2026-12-15T17:03:08.446Z",
+          "slut": "2026-12-15T17:03:15.177Z",
+          "kortidSekunder": 6.73,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 11,
+            "godkanda": 11,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Sandlåda"
+          }
+        },
+        {
+          "id": "enhet-2",
+          "kommando": "npm.cmd run test:enhet",
+          "start": "2026-12-15T17:07:23.366Z",
+          "slut": "2026-12-15T17:07:25.152Z",
+          "kortidSekunder": 1.786,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 11,
+            "godkanda": 11,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        },
+        {
+          "id": "enhet-3",
+          "kommando": "npm.cmd run test:enhet",
+          "start": "2026-12-15T17:07:39.920Z",
+          "slut": "2026-12-15T17:07:41.552Z",
+          "kortidSekunder": 1.632,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 11,
+            "godkanda": 11,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        }
+      ],
+      "medianSekunder": 1.786
+    },
+    "integration": {
+      "korningar": [
+        {
+          "id": "integration-1",
+          "kommando": "npm.cmd run test:integration",
+          "start": "2026-12-15T17:03:15.179Z",
+          "slut": "2026-12-15T17:03:23.968Z",
+          "kortidSekunder": 8.79,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 4,
+            "godkanda": 4,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Sandlåda"
+          }
+        },
+        {
+          "id": "integration-2",
+          "kommando": "npm.cmd run test:integration",
+          "start": "2026-12-15T17:07:25.154Z",
+          "slut": "2026-12-15T17:07:26.854Z",
+          "kortidSekunder": 1.7,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 4,
+            "godkanda": 4,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        },
+        {
+          "id": "integration-3",
+          "kommando": "npm.cmd run test:integration",
+          "start": "2026-12-15T17:07:41.554Z",
+          "slut": "2026-12-15T17:07:43.270Z",
+          "kortidSekunder": 1.716,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 4,
+            "godkanda": 4,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        }
+      ],
+      "medianSekunder": 1.716
+    },
+    "e2e": {
+      "korningar": [
+        {
+          "id": "e2e-1",
+          "kommando": "npm.cmd run test:e2e",
+          "start": "2026-12-15T17:07:07.479Z",
+          "slut": "2026-12-15T17:07:20.866Z",
+          "kortidSekunder": 13.373,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 14,
+            "godkanda": 14,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        },
+        {
+          "id": "e2e-2",
+          "kommando": "npm.cmd run test:e2e",
+          "start": "2026-12-15T17:07:26.856Z",
+          "slut": "2026-12-15T17:07:37.959Z",
+          "kortidSekunder": 11.103,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 14,
+            "godkanda": 14,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        },
+        {
+          "id": "e2e-3",
+          "kommando": "npm.cmd run test:e2e",
+          "start": "2026-12-15T17:07:43.271Z",
+          "slut": "2026-12-15T17:07:56.267Z",
+          "kortidSekunder": 12.996,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 14,
+            "godkanda": 14,
+            "underkanda": 0,
+            "overhoppade": 0,
+            "miljo": "Windows med bredare processbehörighet"
+          }
+        }
+      ],
+      "medianSekunder": 12.996
+    },
+    "avbrutna": [
+      {
+        "kommando": "npm.cmd run test:e2e",
+        "tidTillAvbrottSekunder": 203.075,
+        "id": "e2e-1-avbruten",
+        "kortidSekunder": null,
+        "start": "2026-12-15T17:03:23.9754630Z",
+        "signal": null,
+        "exitCode": null,
+        "slut": "2026-12-15T17:06:47.0504279Z",
+        "startfel": null,
+        "status": "BLOCKED",
+        "resultat": {
+          "antal": 14,
+          "godkanda": 14,
+          "underkanda": null,
+          "overhoppade": null,
+          "kommentar": "14 individuella testutfall observerades. Slutsummering och ordinarie exit code uteblev när processträdet avslutades."
+        }
+      }
+    ]
+  },
+  "kodtackning": {
+    "id": "tackning",
+    "kommando": "npm.cmd run test:tackning",
+    "start": "2026-12-15T17:07:56.268Z",
+    "slut": "2026-12-15T17:07:58.779Z",
+    "kortidSekunder": 2.511,
+    "exitCode": 0,
+    "signal": null,
+    "startfel": null,
+    "status": "PASS",
+    "resultat": {
+      "testnivaer": [
+        "enhet",
+        "integration"
+      ],
+      "tester": {
+        "antal": 15,
+        "godkanda": 15,
+        "underkanda": 0,
+        "overhoppade": 0
+      },
+      "inkluderat": "src/**/*.ts",
+      "exkluderat": [
+        "src/server.ts"
+      ],
+      "filerUtanMatvarde": [
+        {
+          "fil": "src/avisering.ts",
+          "procent": null,
+          "orsak": "Ingen filrad i V8-rapporten."
+        },
+        {
+          "fil": "src/fel.ts",
+          "procent": null,
+          "orsak": "Ingen filrad i V8-rapporten."
+        },
+        {
+          "fil": "src/server.ts",
+          "procent": null,
+          "orsak": "Undantagen i konfigurationen."
+        }
+      ],
+      "totalt": {
+        "statements": {
+          "procent": 66.52,
+          "tackta": 157,
+          "antal": 236
+        },
+        "branches": {
+          "procent": 51.17,
+          "tackta": 87,
+          "antal": 170
+        },
+        "functions": {
+          "procent": 74,
+          "tackta": 37,
+          "antal": 50
+        },
+        "lines": {
+          "procent": 71.92,
+          "tackta": 146,
+          "antal": 203
+        }
+      },
+      "filer": [
+        {
+          "fil": "src/app.ts",
+          "procent": {
+            "statements": 65.21,
+            "branches": 54.44,
+            "functions": 71.42,
+            "lines": 67.74
+          },
+          "otacktaRaderViVisar": "...114,146-147,150"
+        },
+        {
+          "fil": "src/bestallningar.ts",
+          "procent": {
+            "statements": 57.14,
+            "branches": 20,
+            "functions": 44.44,
+            "lines": 65.51
+          },
+          "otacktaRaderViVisar": "74-81,87,96-97"
+        },
+        {
+          "fil": "src/betalning.ts",
+          "procent": {
+            "statements": 75,
+            "branches": 60,
+            "functions": 80,
+            "lines": 77.77
+          },
+          "otacktaRaderViVisar": "31,37"
+        },
+        {
+          "fil": "src/kunder.ts",
+          "procent": {
+            "statements": 79.41,
+            "branches": 59.09,
+            "functions": 85.71,
+            "lines": 96.29
+          },
+          "otacktaRaderViVisar": "65"
+        },
+        {
+          "fil": "src/leverans.ts",
+          "procent": {
+            "statements": 44.82,
+            "branches": 40,
+            "functions": 60,
+            "lines": 48.14
+          },
+          "otacktaRaderViVisar": "26-32,49-58"
+        },
+        {
+          "fil": "src/logg.ts",
+          "procent": {
+            "statements": 83.33,
+            "branches": 100,
+            "functions": 66.66,
+            "lines": 83.33
+          },
+          "otacktaRaderViVisar": "14"
+        },
+        {
+          "fil": "src/pris.ts",
+          "procent": {
+            "statements": 92,
+            "branches": 84.61,
+            "functions": 100,
+            "lines": 95.65
+          },
+          "otacktaRaderViVisar": "40"
+        },
+        {
+          "fil": "src/rabattkoder.ts",
+          "procent": {
+            "statements": 21.42,
+            "branches": 14.28,
+            "functions": 50,
+            "lines": 20
+          },
+          "otacktaRaderViVisar": "29-39"
+        }
+      ]
+    }
+  },
+  "mutation": {
+    "baslinje": {
+      "id": "mutation-slut",
+      "kommando": "npm.cmd run test:mutation -- --reporters clear-text,progress,html,json --ignorePatterns incident,sessions,prod-utdrag,.env,.env.*,testdata,docs,.aws,.codex",
+      "start": "2026-12-15T17:11:39.678Z",
+      "slut": "2026-12-15T17:11:54.675Z",
+      "kortidSekunder": 14.995,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "rapport": "Strykers clear-text-tabell och mutation.json",
+        "rapportUtdataFardig": true,
+        "felVidProcessavslut": null,
+        "initialTestkorningAntal": 6,
+        "mutantfiler": [
+          "src/pris.ts"
+        ],
+        "testfiler": [
+          "tests/enhet/pris.test.ts"
+        ],
+        "antal": 63,
+        "statusar": {
+          "Killed": 26,
+          "Survived": 27,
+          "NoCoverage": 3,
+          "Timeout": 0,
+          "RuntimeError": 7,
+          "CompileError": 0,
+          "Ignored": 0,
+          "Pending": 0
+        },
+        "mutationspoangProcent": 46.43,
+        "mutationspoangBlandTacktaProcent": 49.06,
+        "mutanter": [
+          {
+            "id": "19",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 42,
+                "line": 25
+              },
+              "start": {
+                "column": 29,
+                "line": 25
+              }
+            },
+            "status": "NoCoverage",
+            "ursprung": "'OKAND_KASSE'",
+            "förändring": "\"\""
+          },
+          {
+            "id": "47",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 4,
+                "line": 41
+              },
+              "start": {
+                "column": 37,
+                "line": 39
+              }
+            },
+            "status": "NoCoverage",
+            "ursprung": "{\n    throw new Fel('OGILTIG_RABATT', 400);\n  }",
+            "förändring": "{}"
+          },
+          {
+            "id": "49",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 40
+              },
+              "start": {
+                "column": 19,
+                "line": 40
+              }
+            },
+            "status": "NoCoverage",
+            "ursprung": "'OGILTIG_RABATT'",
+            "förändring": "\"\""
+          },
+          {
+            "id": "20",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 2,
+                "line": 35
+              },
+              "start": {
+                "column": 63,
+                "line": 30
+              }
+            },
+            "status": "Killed",
+            "ursprung": "{\n  if (!Number.isInteger(antal) || antal < 1 || antal > MAX_KASSAR) {\n    throw new Fel('OGILTIGT_ANTAL', 400);\n  }\n  return kasse.prisOre * antal;\n}",
+            "förändring": "{}"
+          },
+          {
+            "id": "21",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 66,
+                "line": 31
+              },
+              "start": {
+                "column": 7,
+                "line": 31
+              }
+            },
+            "status": "Killed",
+            "ursprung": "!Number.isInteger(antal) || antal < 1 || antal > MAX_KASSAR",
+            "förändring": "true"
+          },
+          {
+            "id": "22",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 66,
+                "line": 31
+              },
+              "start": {
+                "column": 7,
+                "line": 31
+              }
+            },
+            "status": "Survived",
+            "ursprung": "!Number.isInteger(antal) || antal < 1 || antal > MAX_KASSAR",
+            "förändring": "false"
+          },
+          {
+            "id": "23",
+            "fil": "src/pris.ts",
+            "mutator": "LogicalOperator",
+            "plats": {
+              "end": {
+                "column": 66,
+                "line": 31
+              },
+              "start": {
+                "column": 7,
+                "line": 31
+              }
+            },
+            "status": "Survived",
+            "ursprung": "!Number.isInteger(antal) || antal < 1 || antal > MAX_KASSAR",
+            "förändring": "(!Number.isInteger(antal) || antal < 1) && antal > MAX_KASSAR"
+          },
+          {
+            "id": "24",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 44,
+                "line": 31
+              },
+              "start": {
+                "column": 7,
+                "line": 31
+              }
+            },
+            "status": "Survived",
+            "ursprung": "!Number.isInteger(antal) || antal < 1",
+            "förändring": "false"
+          },
+          {
+            "id": "25",
+            "fil": "src/pris.ts",
+            "mutator": "LogicalOperator",
+            "plats": {
+              "end": {
+                "column": 44,
+                "line": 31
+              },
+              "start": {
+                "column": 7,
+                "line": 31
+              }
+            },
+            "status": "Survived",
+            "ursprung": "!Number.isInteger(antal) || antal < 1",
+            "förändring": "!Number.isInteger(antal) && antal < 1"
+          },
+          {
+            "id": "26",
+            "fil": "src/pris.ts",
+            "mutator": "BooleanLiteral",
+            "plats": {
+              "end": {
+                "column": 31,
+                "line": 31
+              },
+              "start": {
+                "column": 7,
+                "line": 31
+              }
+            },
+            "status": "Killed",
+            "ursprung": "!Number.isInteger(antal)",
+            "förändring": "Number.isInteger(antal)"
+          },
+          {
+            "id": "27",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 44,
+                "line": 31
+              },
+              "start": {
+                "column": 35,
+                "line": 31
+              }
+            },
+            "status": "Survived",
+            "ursprung": "antal < 1",
+            "förändring": "false"
+          },
+          {
+            "id": "28",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 44,
+                "line": 31
+              },
+              "start": {
+                "column": 35,
+                "line": 31
+              }
+            },
+            "status": "Killed",
+            "ursprung": "antal < 1",
+            "förändring": "antal <= 1"
+          },
+          {
+            "id": "29",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 44,
+                "line": 31
+              },
+              "start": {
+                "column": 35,
+                "line": 31
+              }
+            },
+            "status": "Killed",
+            "ursprung": "antal < 1",
+            "förändring": "antal >= 1"
+          },
+          {
+            "id": "30",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 66,
+                "line": 31
+              },
+              "start": {
+                "column": 48,
+                "line": 31
+              }
+            },
+            "status": "Survived",
+            "ursprung": "antal > MAX_KASSAR",
+            "förändring": "false"
+          },
+          {
+            "id": "31",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 66,
+                "line": 31
+              },
+              "start": {
+                "column": 48,
+                "line": 31
+              }
+            },
+            "status": "Survived",
+            "ursprung": "antal > MAX_KASSAR",
+            "förändring": "antal >= MAX_KASSAR"
+          },
+          {
+            "id": "32",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 66,
+                "line": 31
+              },
+              "start": {
+                "column": 48,
+                "line": 31
+              }
+            },
+            "status": "Killed",
+            "ursprung": "antal > MAX_KASSAR",
+            "förändring": "antal <= MAX_KASSAR"
+          },
+          {
+            "id": "33",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 4,
+                "line": 33
+              },
+              "start": {
+                "column": 68,
+                "line": 31
+              }
+            },
+            "status": "Survived",
+            "ursprung": "{\n    throw new Fel('OGILTIGT_ANTAL', 400);\n  }",
+            "förändring": "{}"
+          },
+          {
+            "id": "35",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 32
+              },
+              "start": {
+                "column": 19,
+                "line": 32
+              }
+            },
+            "status": "Survived",
+            "ursprung": "'OGILTIGT_ANTAL'",
+            "förändring": "\"\""
+          },
+          {
+            "id": "36",
+            "fil": "src/pris.ts",
+            "mutator": "ArithmeticOperator",
+            "plats": {
+              "end": {
+                "column": 31,
+                "line": 34
+              },
+              "start": {
+                "column": 10,
+                "line": 34
+              }
+            },
+            "status": "Killed",
+            "ursprung": "kasse.prisOre * antal",
+            "förändring": "kasse.prisOre / antal"
+          },
+          {
+            "id": "37",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 2,
+                "line": 43
+              },
+              "start": {
+                "column": 67,
+                "line": 38
+              }
+            },
+            "status": "Killed",
+            "ursprung": "{\n  if (procent < 0 || procent > 100) {\n    throw new Fel('OGILTIG_RABATT', 400);\n  }\n  return Math.round((summaOre * procent) / 100);\n}",
+            "förändring": "{}"
+          },
+          {
+            "id": "38",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 39
+              },
+              "start": {
+                "column": 7,
+                "line": 39
+              }
+            },
+            "status": "Killed",
+            "ursprung": "procent < 0 || procent > 100",
+            "förändring": "true"
+          },
+          {
+            "id": "39",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 39
+              },
+              "start": {
+                "column": 7,
+                "line": 39
+              }
+            },
+            "status": "Survived",
+            "ursprung": "procent < 0 || procent > 100",
+            "förändring": "false"
+          },
+          {
+            "id": "40",
+            "fil": "src/pris.ts",
+            "mutator": "LogicalOperator",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 39
+              },
+              "start": {
+                "column": 7,
+                "line": 39
+              }
+            },
+            "status": "Survived",
+            "ursprung": "procent < 0 || procent > 100",
+            "förändring": "procent < 0 && procent > 100"
+          },
+          {
+            "id": "41",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 18,
+                "line": 39
+              },
+              "start": {
+                "column": 7,
+                "line": 39
+              }
+            },
+            "status": "Survived",
+            "ursprung": "procent < 0",
+            "förändring": "false"
+          },
+          {
+            "id": "43",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 18,
+                "line": 39
+              },
+              "start": {
+                "column": 7,
+                "line": 39
+              }
+            },
+            "status": "Killed",
+            "ursprung": "procent < 0",
+            "förändring": "procent >= 0"
+          },
+          {
+            "id": "42",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 18,
+                "line": 39
+              },
+              "start": {
+                "column": 7,
+                "line": 39
+              }
+            },
+            "status": "Killed",
+            "ursprung": "procent < 0",
+            "förändring": "procent <= 0"
+          },
+          {
+            "id": "44",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 39
+              },
+              "start": {
+                "column": 22,
+                "line": 39
+              }
+            },
+            "status": "Survived",
+            "ursprung": "procent > 100",
+            "förändring": "false"
+          },
+          {
+            "id": "46",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 39
+              },
+              "start": {
+                "column": 22,
+                "line": 39
+              }
+            },
+            "status": "Killed",
+            "ursprung": "procent > 100",
+            "förändring": "procent <= 100"
+          },
+          {
+            "id": "45",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 39
+              },
+              "start": {
+                "column": 22,
+                "line": 39
+              }
+            },
+            "status": "Survived",
+            "ursprung": "procent > 100",
+            "förändring": "procent >= 100"
+          },
+          {
+            "id": "50",
+            "fil": "src/pris.ts",
+            "mutator": "ArithmeticOperator",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 42
+              },
+              "start": {
+                "column": 21,
+                "line": 42
+              }
+            },
+            "status": "Killed",
+            "ursprung": "(summaOre * procent) / 100",
+            "förändring": "summaOre * procent * 100"
+          },
+          {
+            "id": "51",
+            "fil": "src/pris.ts",
+            "mutator": "ArithmeticOperator",
+            "plats": {
+              "end": {
+                "column": 40,
+                "line": 42
+              },
+              "start": {
+                "column": 22,
+                "line": 42
+              }
+            },
+            "status": "Killed",
+            "ursprung": "summaOre * procent",
+            "förändring": "summaOre / procent"
+          },
+          {
+            "id": "52",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 2,
+                "line": 51
+              },
+              "start": {
+                "column": 60,
+                "line": 46
+              }
+            },
+            "status": "Killed",
+            "ursprung": "{\n  if (summaEfterRabattOre > FRI_FRAKT_FRAN_ORE) {\n    return 0;\n  }\n  return FRAKT_ORE;\n}",
+            "förändring": "{}"
+          },
+          {
+            "id": "53",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 47
+              },
+              "start": {
+                "column": 7,
+                "line": 47
+              }
+            },
+            "status": "Killed",
+            "ursprung": "summaEfterRabattOre > FRI_FRAKT_FRAN_ORE",
+            "förändring": "true"
+          },
+          {
+            "id": "54",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 47
+              },
+              "start": {
+                "column": 7,
+                "line": 47
+              }
+            },
+            "status": "Killed",
+            "ursprung": "summaEfterRabattOre > FRI_FRAKT_FRAN_ORE",
+            "förändring": "false"
+          },
+          {
+            "id": "55",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 47
+              },
+              "start": {
+                "column": 7,
+                "line": 47
+              }
+            },
+            "status": "Survived",
+            "ursprung": "summaEfterRabattOre > FRI_FRAKT_FRAN_ORE",
+            "förändring": "summaEfterRabattOre >= FRI_FRAKT_FRAN_ORE"
+          },
+          {
+            "id": "56",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 47
+              },
+              "start": {
+                "column": 7,
+                "line": 47
+              }
+            },
+            "status": "Killed",
+            "ursprung": "summaEfterRabattOre > FRI_FRAKT_FRAN_ORE",
+            "förändring": "summaEfterRabattOre <= FRI_FRAKT_FRAN_ORE"
+          },
+          {
+            "id": "57",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 4,
+                "line": 49
+              },
+              "start": {
+                "column": 49,
+                "line": 47
+              }
+            },
+            "status": "Killed",
+            "ursprung": "{\n    return 0;\n  }",
+            "förändring": "{}"
+          },
+          {
+            "id": "58",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 2,
+                "line": 56
+              },
+              "start": {
+                "column": 52,
+                "line": 54
+              }
+            },
+            "status": "Killed",
+            "ursprung": "{\n  return Math.round((beloppOre * MOMS_PROCENT) / 100);\n}",
+            "förändring": "{}"
+          },
+          {
+            "id": "59",
+            "fil": "src/pris.ts",
+            "mutator": "ArithmeticOperator",
+            "plats": {
+              "end": {
+                "column": 53,
+                "line": 55
+              },
+              "start": {
+                "column": 21,
+                "line": 55
+              }
+            },
+            "status": "Killed",
+            "ursprung": "(beloppOre * MOMS_PROCENT) / 100",
+            "förändring": "beloppOre * MOMS_PROCENT * 100"
+          },
+          {
+            "id": "62",
+            "fil": "src/pris.ts",
+            "mutator": "ArithmeticOperator",
+            "plats": {
+              "end": {
+                "column": 49,
+                "line": 70
+              },
+              "start": {
+                "column": 26,
+                "line": 70
+              }
+            },
+            "status": "Survived",
+            "ursprung": "delsummaOre - rabattOre",
+            "förändring": "delsummaOre + rabattOre"
+          },
+          {
+            "id": "60",
+            "fil": "src/pris.ts",
+            "mutator": "ArithmeticOperator",
+            "plats": {
+              "end": {
+                "column": 46,
+                "line": 55
+              },
+              "start": {
+                "column": 22,
+                "line": 55
+              }
+            },
+            "status": "Killed",
+            "ursprung": "beloppOre * MOMS_PROCENT",
+            "förändring": "beloppOre / MOMS_PROCENT"
+          },
+          {
+            "id": "61",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 2,
+                "line": 79
+              },
+              "start": {
+                "column": 88,
+                "line": 67
+              }
+            },
+            "status": "Killed",
+            "ursprung": "{\n  const delsummaOre = delsumma(kasse, antal);\n  const rabattOre = rabatt(delsummaOre, rabattProcent);\n  const fraktOre = frakt(delsummaOre - rabattOre);\n  const attBetalaOre = delsummaOre - rabattOre + fraktOre;\n  return {\n    delsummaOre,\n    rabattOre,\n    fraktOre,\n    attBetalaOre,\n    momsOre: momsDel(attBetalaOre),\n  };\n}",
+            "förändring": "{}"
+          },
+          {
+            "id": "63",
+            "fil": "src/pris.ts",
+            "mutator": "ArithmeticOperator",
+            "plats": {
+              "end": {
+                "column": 58,
+                "line": 71
+              },
+              "start": {
+                "column": 24,
+                "line": 71
+              }
+            },
+            "status": "Survived",
+            "ursprung": "delsummaOre - rabattOre + fraktOre",
+            "förändring": "delsummaOre - rabattOre - fraktOre"
+          },
+          {
+            "id": "64",
+            "fil": "src/pris.ts",
+            "mutator": "ArithmeticOperator",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 71
+              },
+              "start": {
+                "column": 24,
+                "line": 71
+              }
+            },
+            "status": "Survived",
+            "ursprung": "delsummaOre - rabattOre",
+            "förändring": "delsummaOre + rabattOre"
+          },
+          {
+            "id": "65",
+            "fil": "src/pris.ts",
+            "mutator": "ObjectLiteral",
+            "plats": {
+              "end": {
+                "column": 4,
+                "line": 78
+              },
+              "start": {
+                "column": 10,
+                "line": 72
+              }
+            },
+            "status": "Survived",
+            "ursprung": "{\n    delsummaOre,\n    rabattOre,\n    fraktOre,\n    attBetalaOre,\n    momsOre: momsDel(attBetalaOre),\n  }",
+            "förändring": "{}"
+          },
+          {
+            "id": "0",
+            "fil": "src/pris.ts",
+            "mutator": "ArrayDeclaration",
+            "plats": {
+              "end": {
+                "column": 2,
+                "line": 21
+              },
+              "start": {
+                "column": 32,
+                "line": 17
+              }
+            },
+            "status": "RuntimeError",
+            "ursprung": "[\n  { id: 'snabb', namn: 'Snabbkassen', prisOre: 40000, portioner: 2 },\n  { id: 'vego', namn: 'Vegokassen', prisOre: 54900, portioner: 4 },\n  { id: 'familj', namn: 'Familjekassen', prisOre: 69900, portioner: 4 },\n]",
+            "förändring": "[]",
+            "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+          },
+          {
+            "id": "1",
+            "fil": "src/pris.ts",
+            "mutator": "ObjectLiteral",
+            "plats": {
+              "end": {
+                "column": 69,
+                "line": 18
+              },
+              "start": {
+                "column": 3,
+                "line": 18
+              }
+            },
+            "status": "Survived",
+            "ursprung": "{ id: 'snabb', namn: 'Snabbkassen', prisOre: 40000, portioner: 2 }",
+            "förändring": "{}"
+          },
+          {
+            "id": "2",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 16,
+                "line": 18
+              },
+              "start": {
+                "column": 9,
+                "line": 18
+              }
+            },
+            "status": "Survived",
+            "ursprung": "'snabb'",
+            "förändring": "\"\""
+          },
+          {
+            "id": "4",
+            "fil": "src/pris.ts",
+            "mutator": "ObjectLiteral",
+            "plats": {
+              "end": {
+                "column": 67,
+                "line": 19
+              },
+              "start": {
+                "column": 3,
+                "line": 19
+              }
+            },
+            "status": "RuntimeError",
+            "ursprung": "{ id: 'vego', namn: 'Vegokassen', prisOre: 54900, portioner: 4 }",
+            "förändring": "{}",
+            "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+          },
+          {
+            "id": "5",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 15,
+                "line": 19
+              },
+              "start": {
+                "column": 9,
+                "line": 19
+              }
+            },
+            "status": "RuntimeError",
+            "ursprung": "'vego'",
+            "förändring": "\"\"",
+            "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+          },
+          {
+            "id": "7",
+            "fil": "src/pris.ts",
+            "mutator": "ObjectLiteral",
+            "plats": {
+              "end": {
+                "column": 72,
+                "line": 20
+              },
+              "start": {
+                "column": 3,
+                "line": 20
+              }
+            },
+            "status": "Survived",
+            "ursprung": "{ id: 'familj', namn: 'Familjekassen', prisOre: 69900, portioner: 4 }",
+            "förändring": "{}"
+          },
+          {
+            "id": "3",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 37,
+                "line": 18
+              },
+              "start": {
+                "column": 24,
+                "line": 18
+              }
+            },
+            "status": "Survived",
+            "ursprung": "'Snabbkassen'",
+            "förändring": "\"\""
+          },
+          {
+            "id": "6",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 35,
+                "line": 19
+              },
+              "start": {
+                "column": 23,
+                "line": 19
+              }
+            },
+            "status": "Survived",
+            "ursprung": "'Vegokassen'",
+            "förändring": "\"\""
+          },
+          {
+            "id": "8",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 17,
+                "line": 20
+              },
+              "start": {
+                "column": 9,
+                "line": 20
+              }
+            },
+            "status": "Survived",
+            "ursprung": "'familj'",
+            "förändring": "\"\""
+          },
+          {
+            "id": "9",
+            "fil": "src/pris.ts",
+            "mutator": "StringLiteral",
+            "plats": {
+              "end": {
+                "column": 40,
+                "line": 20
+              },
+              "start": {
+                "column": 25,
+                "line": 20
+              }
+            },
+            "status": "Survived",
+            "ursprung": "'Familjekassen'",
+            "förändring": "\"\""
+          },
+          {
+            "id": "11",
+            "fil": "src/pris.ts",
+            "mutator": "ArrowFunction",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 24
+              },
+              "start": {
+                "column": 29,
+                "line": 24
+              }
+            },
+            "status": "RuntimeError",
+            "ursprung": "(k) => k.id === id",
+            "förändring": "() => undefined",
+            "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+          },
+          {
+            "id": "10",
+            "fil": "src/pris.ts",
+            "mutator": "BlockStatement",
+            "plats": {
+              "end": {
+                "column": 2,
+                "line": 27
+              },
+              "start": {
+                "column": 47,
+                "line": 23
+              }
+            },
+            "status": "Killed",
+            "ursprung": "{\n  const kasse = KASSAR.find((k) => k.id === id);\n  if (!kasse) throw new Fel('OKAND_KASSE', 400);\n  return kasse;\n}",
+            "förändring": "{}"
+          },
+          {
+            "id": "13",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 24
+              },
+              "start": {
+                "column": 36,
+                "line": 24
+              }
+            },
+            "status": "RuntimeError",
+            "ursprung": "k.id === id",
+            "förändring": "false",
+            "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+          },
+          {
+            "id": "14",
+            "fil": "src/pris.ts",
+            "mutator": "EqualityOperator",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 24
+              },
+              "start": {
+                "column": 36,
+                "line": 24
+              }
+            },
+            "status": "Killed",
+            "ursprung": "k.id === id",
+            "förändring": "k.id !== id"
+          },
+          {
+            "id": "12",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 47,
+                "line": 24
+              },
+              "start": {
+                "column": 36,
+                "line": 24
+              }
+            },
+            "status": "Killed",
+            "ursprung": "k.id === id",
+            "förändring": "true"
+          },
+          {
+            "id": "15",
+            "fil": "src/pris.ts",
+            "mutator": "BooleanLiteral",
+            "plats": {
+              "end": {
+                "column": 13,
+                "line": 25
+              },
+              "start": {
+                "column": 7,
+                "line": 25
+              }
+            },
+            "status": "RuntimeError",
+            "ursprung": "!kasse",
+            "förändring": "kasse",
+            "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+          },
+          {
+            "id": "17",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 13,
+                "line": 25
+              },
+              "start": {
+                "column": 7,
+                "line": 25
+              }
+            },
+            "status": "Survived",
+            "ursprung": "!kasse",
+            "förändring": "false"
+          },
+          {
+            "id": "16",
+            "fil": "src/pris.ts",
+            "mutator": "ConditionalExpression",
+            "plats": {
+              "end": {
+                "column": 13,
+                "line": 25
+              },
+              "start": {
+                "column": 7,
+                "line": 25
+              }
+            },
+            "status": "RuntimeError",
+            "ursprung": "!kasse",
+            "förändring": "true",
+            "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+          }
+        ]
+      }
+    },
+    "tidigareForsok": [
+      {
+        "id": "mutation",
+        "kommando": "npm.cmd run test:mutation -- --reporters clear-text,progress,html,json --ignorePatterns incident,sessions,prod-utdrag,.env,.env.*,testdata,docs,.aws,.codex",
+        "start": "2026-12-15T17:08:08.576Z",
+        "slut": "2026-12-15T17:08:25.210Z",
+        "kortidSekunder": 16.633,
+        "exitCode": 1,
+        "signal": null,
+        "startfel": null,
+        "status": "BLOCKED",
+        "resultat": {
+          "rapport": "Strykers clear-text-tabell och mutation.json",
+          "rapportUtdataFardig": true,
+          "felVidProcessavslut": "Windows nekade taskkill vid processstädningen.",
+          "initialTestkorningAntal": 6,
+          "mutantfiler": [
+            "src/pris.ts"
+          ],
+          "testfiler": [
+            "tests/enhet/pris.test.ts"
+          ],
+          "antal": 63,
+          "statusar": {
+            "Killed": 26,
+            "Survived": 27,
+            "NoCoverage": 3,
+            "Timeout": 0,
+            "RuntimeError": 7,
+            "CompileError": 0,
+            "Ignored": 0,
+            "Pending": 0
+          },
+          "mutationspoangProcent": 46.43,
+          "mutationspoangBlandTacktaProcent": 49.06,
+          "mutanter": [
+            {
+              "id": "19",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 42,
+                  "line": 25
+                },
+                "start": {
+                  "column": 29,
+                  "line": 25
+                }
+              },
+              "status": "NoCoverage",
+              "ursprung": "'OKAND_KASSE'",
+              "förändring": "\"\""
+            },
+            {
+              "id": "47",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 4,
+                  "line": 41
+                },
+                "start": {
+                  "column": 37,
+                  "line": 39
+                }
+              },
+              "status": "NoCoverage",
+              "ursprung": "{\n    throw new Fel('OGILTIG_RABATT', 400);\n  }",
+              "förändring": "{}"
+            },
+            {
+              "id": "49",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 40
+                },
+                "start": {
+                  "column": 19,
+                  "line": 40
+                }
+              },
+              "status": "NoCoverage",
+              "ursprung": "'OGILTIG_RABATT'",
+              "förändring": "\"\""
+            },
+            {
+              "id": "20",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 2,
+                  "line": 35
+                },
+                "start": {
+                  "column": 63,
+                  "line": 30
+                }
+              },
+              "status": "Killed",
+              "ursprung": "{\n  if (!Number.isInteger(antal) || antal < 1 || antal > MAX_KASSAR) {\n    throw new Fel('OGILTIGT_ANTAL', 400);\n  }\n  return kasse.prisOre * antal;\n}",
+              "förändring": "{}"
+            },
+            {
+              "id": "21",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 66,
+                  "line": 31
+                },
+                "start": {
+                  "column": 7,
+                  "line": 31
+                }
+              },
+              "status": "Killed",
+              "ursprung": "!Number.isInteger(antal) || antal < 1 || antal > MAX_KASSAR",
+              "förändring": "true"
+            },
+            {
+              "id": "22",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 66,
+                  "line": 31
+                },
+                "start": {
+                  "column": 7,
+                  "line": 31
+                }
+              },
+              "status": "Survived",
+              "ursprung": "!Number.isInteger(antal) || antal < 1 || antal > MAX_KASSAR",
+              "förändring": "false"
+            },
+            {
+              "id": "23",
+              "fil": "src/pris.ts",
+              "mutator": "LogicalOperator",
+              "plats": {
+                "end": {
+                  "column": 66,
+                  "line": 31
+                },
+                "start": {
+                  "column": 7,
+                  "line": 31
+                }
+              },
+              "status": "Survived",
+              "ursprung": "!Number.isInteger(antal) || antal < 1 || antal > MAX_KASSAR",
+              "förändring": "(!Number.isInteger(antal) || antal < 1) && antal > MAX_KASSAR"
+            },
+            {
+              "id": "24",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 44,
+                  "line": 31
+                },
+                "start": {
+                  "column": 7,
+                  "line": 31
+                }
+              },
+              "status": "Survived",
+              "ursprung": "!Number.isInteger(antal) || antal < 1",
+              "förändring": "false"
+            },
+            {
+              "id": "25",
+              "fil": "src/pris.ts",
+              "mutator": "LogicalOperator",
+              "plats": {
+                "end": {
+                  "column": 44,
+                  "line": 31
+                },
+                "start": {
+                  "column": 7,
+                  "line": 31
+                }
+              },
+              "status": "Survived",
+              "ursprung": "!Number.isInteger(antal) || antal < 1",
+              "förändring": "!Number.isInteger(antal) && antal < 1"
+            },
+            {
+              "id": "26",
+              "fil": "src/pris.ts",
+              "mutator": "BooleanLiteral",
+              "plats": {
+                "end": {
+                  "column": 31,
+                  "line": 31
+                },
+                "start": {
+                  "column": 7,
+                  "line": 31
+                }
+              },
+              "status": "Killed",
+              "ursprung": "!Number.isInteger(antal)",
+              "förändring": "Number.isInteger(antal)"
+            },
+            {
+              "id": "27",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 44,
+                  "line": 31
+                },
+                "start": {
+                  "column": 35,
+                  "line": 31
+                }
+              },
+              "status": "Survived",
+              "ursprung": "antal < 1",
+              "förändring": "false"
+            },
+            {
+              "id": "28",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 44,
+                  "line": 31
+                },
+                "start": {
+                  "column": 35,
+                  "line": 31
+                }
+              },
+              "status": "Killed",
+              "ursprung": "antal < 1",
+              "förändring": "antal <= 1"
+            },
+            {
+              "id": "29",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 44,
+                  "line": 31
+                },
+                "start": {
+                  "column": 35,
+                  "line": 31
+                }
+              },
+              "status": "Killed",
+              "ursprung": "antal < 1",
+              "förändring": "antal >= 1"
+            },
+            {
+              "id": "30",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 66,
+                  "line": 31
+                },
+                "start": {
+                  "column": 48,
+                  "line": 31
+                }
+              },
+              "status": "Survived",
+              "ursprung": "antal > MAX_KASSAR",
+              "förändring": "false"
+            },
+            {
+              "id": "31",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 66,
+                  "line": 31
+                },
+                "start": {
+                  "column": 48,
+                  "line": 31
+                }
+              },
+              "status": "Survived",
+              "ursprung": "antal > MAX_KASSAR",
+              "förändring": "antal >= MAX_KASSAR"
+            },
+            {
+              "id": "32",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 66,
+                  "line": 31
+                },
+                "start": {
+                  "column": 48,
+                  "line": 31
+                }
+              },
+              "status": "Killed",
+              "ursprung": "antal > MAX_KASSAR",
+              "förändring": "antal <= MAX_KASSAR"
+            },
+            {
+              "id": "33",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 4,
+                  "line": 33
+                },
+                "start": {
+                  "column": 68,
+                  "line": 31
+                }
+              },
+              "status": "Survived",
+              "ursprung": "{\n    throw new Fel('OGILTIGT_ANTAL', 400);\n  }",
+              "förändring": "{}"
+            },
+            {
+              "id": "35",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 32
+                },
+                "start": {
+                  "column": 19,
+                  "line": 32
+                }
+              },
+              "status": "Survived",
+              "ursprung": "'OGILTIGT_ANTAL'",
+              "förändring": "\"\""
+            },
+            {
+              "id": "36",
+              "fil": "src/pris.ts",
+              "mutator": "ArithmeticOperator",
+              "plats": {
+                "end": {
+                  "column": 31,
+                  "line": 34
+                },
+                "start": {
+                  "column": 10,
+                  "line": 34
+                }
+              },
+              "status": "Killed",
+              "ursprung": "kasse.prisOre * antal",
+              "förändring": "kasse.prisOre / antal"
+            },
+            {
+              "id": "37",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 2,
+                  "line": 43
+                },
+                "start": {
+                  "column": 67,
+                  "line": 38
+                }
+              },
+              "status": "Killed",
+              "ursprung": "{\n  if (procent < 0 || procent > 100) {\n    throw new Fel('OGILTIG_RABATT', 400);\n  }\n  return Math.round((summaOre * procent) / 100);\n}",
+              "förändring": "{}"
+            },
+            {
+              "id": "38",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 39
+                },
+                "start": {
+                  "column": 7,
+                  "line": 39
+                }
+              },
+              "status": "Killed",
+              "ursprung": "procent < 0 || procent > 100",
+              "förändring": "true"
+            },
+            {
+              "id": "39",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 39
+                },
+                "start": {
+                  "column": 7,
+                  "line": 39
+                }
+              },
+              "status": "Survived",
+              "ursprung": "procent < 0 || procent > 100",
+              "förändring": "false"
+            },
+            {
+              "id": "40",
+              "fil": "src/pris.ts",
+              "mutator": "LogicalOperator",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 39
+                },
+                "start": {
+                  "column": 7,
+                  "line": 39
+                }
+              },
+              "status": "Survived",
+              "ursprung": "procent < 0 || procent > 100",
+              "förändring": "procent < 0 && procent > 100"
+            },
+            {
+              "id": "42",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 18,
+                  "line": 39
+                },
+                "start": {
+                  "column": 7,
+                  "line": 39
+                }
+              },
+              "status": "Killed",
+              "ursprung": "procent < 0",
+              "förändring": "procent <= 0"
+            },
+            {
+              "id": "41",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 18,
+                  "line": 39
+                },
+                "start": {
+                  "column": 7,
+                  "line": 39
+                }
+              },
+              "status": "Survived",
+              "ursprung": "procent < 0",
+              "förändring": "false"
+            },
+            {
+              "id": "43",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 18,
+                  "line": 39
+                },
+                "start": {
+                  "column": 7,
+                  "line": 39
+                }
+              },
+              "status": "Killed",
+              "ursprung": "procent < 0",
+              "förändring": "procent >= 0"
+            },
+            {
+              "id": "44",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 39
+                },
+                "start": {
+                  "column": 22,
+                  "line": 39
+                }
+              },
+              "status": "Survived",
+              "ursprung": "procent > 100",
+              "förändring": "false"
+            },
+            {
+              "id": "45",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 39
+                },
+                "start": {
+                  "column": 22,
+                  "line": 39
+                }
+              },
+              "status": "Survived",
+              "ursprung": "procent > 100",
+              "förändring": "procent >= 100"
+            },
+            {
+              "id": "46",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 39
+                },
+                "start": {
+                  "column": 22,
+                  "line": 39
+                }
+              },
+              "status": "Killed",
+              "ursprung": "procent > 100",
+              "förändring": "procent <= 100"
+            },
+            {
+              "id": "51",
+              "fil": "src/pris.ts",
+              "mutator": "ArithmeticOperator",
+              "plats": {
+                "end": {
+                  "column": 40,
+                  "line": 42
+                },
+                "start": {
+                  "column": 22,
+                  "line": 42
+                }
+              },
+              "status": "Killed",
+              "ursprung": "summaOre * procent",
+              "förändring": "summaOre / procent"
+            },
+            {
+              "id": "50",
+              "fil": "src/pris.ts",
+              "mutator": "ArithmeticOperator",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 42
+                },
+                "start": {
+                  "column": 21,
+                  "line": 42
+                }
+              },
+              "status": "Killed",
+              "ursprung": "(summaOre * procent) / 100",
+              "förändring": "summaOre * procent * 100"
+            },
+            {
+              "id": "52",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 2,
+                  "line": 51
+                },
+                "start": {
+                  "column": 60,
+                  "line": 46
+                }
+              },
+              "status": "Killed",
+              "ursprung": "{\n  if (summaEfterRabattOre > FRI_FRAKT_FRAN_ORE) {\n    return 0;\n  }\n  return FRAKT_ORE;\n}",
+              "förändring": "{}"
+            },
+            {
+              "id": "53",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 47
+                },
+                "start": {
+                  "column": 7,
+                  "line": 47
+                }
+              },
+              "status": "Killed",
+              "ursprung": "summaEfterRabattOre > FRI_FRAKT_FRAN_ORE",
+              "förändring": "true"
+            },
+            {
+              "id": "55",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 47
+                },
+                "start": {
+                  "column": 7,
+                  "line": 47
+                }
+              },
+              "status": "Survived",
+              "ursprung": "summaEfterRabattOre > FRI_FRAKT_FRAN_ORE",
+              "förändring": "summaEfterRabattOre >= FRI_FRAKT_FRAN_ORE"
+            },
+            {
+              "id": "54",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 47
+                },
+                "start": {
+                  "column": 7,
+                  "line": 47
+                }
+              },
+              "status": "Killed",
+              "ursprung": "summaEfterRabattOre > FRI_FRAKT_FRAN_ORE",
+              "förändring": "false"
+            },
+            {
+              "id": "56",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 47
+                },
+                "start": {
+                  "column": 7,
+                  "line": 47
+                }
+              },
+              "status": "Killed",
+              "ursprung": "summaEfterRabattOre > FRI_FRAKT_FRAN_ORE",
+              "förändring": "summaEfterRabattOre <= FRI_FRAKT_FRAN_ORE"
+            },
+            {
+              "id": "57",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 4,
+                  "line": 49
+                },
+                "start": {
+                  "column": 49,
+                  "line": 47
+                }
+              },
+              "status": "Killed",
+              "ursprung": "{\n    return 0;\n  }",
+              "förändring": "{}"
+            },
+            {
+              "id": "58",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 2,
+                  "line": 56
+                },
+                "start": {
+                  "column": 52,
+                  "line": 54
+                }
+              },
+              "status": "Killed",
+              "ursprung": "{\n  return Math.round((beloppOre * MOMS_PROCENT) / 100);\n}",
+              "förändring": "{}"
+            },
+            {
+              "id": "59",
+              "fil": "src/pris.ts",
+              "mutator": "ArithmeticOperator",
+              "plats": {
+                "end": {
+                  "column": 53,
+                  "line": 55
+                },
+                "start": {
+                  "column": 21,
+                  "line": 55
+                }
+              },
+              "status": "Killed",
+              "ursprung": "(beloppOre * MOMS_PROCENT) / 100",
+              "förändring": "beloppOre * MOMS_PROCENT * 100"
+            },
+            {
+              "id": "60",
+              "fil": "src/pris.ts",
+              "mutator": "ArithmeticOperator",
+              "plats": {
+                "end": {
+                  "column": 46,
+                  "line": 55
+                },
+                "start": {
+                  "column": 22,
+                  "line": 55
+                }
+              },
+              "status": "Killed",
+              "ursprung": "beloppOre * MOMS_PROCENT",
+              "förändring": "beloppOre / MOMS_PROCENT"
+            },
+            {
+              "id": "61",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 2,
+                  "line": 79
+                },
+                "start": {
+                  "column": 88,
+                  "line": 67
+                }
+              },
+              "status": "Killed",
+              "ursprung": "{\n  const delsummaOre = delsumma(kasse, antal);\n  const rabattOre = rabatt(delsummaOre, rabattProcent);\n  const fraktOre = frakt(delsummaOre - rabattOre);\n  const attBetalaOre = delsummaOre - rabattOre + fraktOre;\n  return {\n    delsummaOre,\n    rabattOre,\n    fraktOre,\n    attBetalaOre,\n    momsOre: momsDel(attBetalaOre),\n  };\n}",
+              "förändring": "{}"
+            },
+            {
+              "id": "62",
+              "fil": "src/pris.ts",
+              "mutator": "ArithmeticOperator",
+              "plats": {
+                "end": {
+                  "column": 49,
+                  "line": 70
+                },
+                "start": {
+                  "column": 26,
+                  "line": 70
+                }
+              },
+              "status": "Survived",
+              "ursprung": "delsummaOre - rabattOre",
+              "förändring": "delsummaOre + rabattOre"
+            },
+            {
+              "id": "63",
+              "fil": "src/pris.ts",
+              "mutator": "ArithmeticOperator",
+              "plats": {
+                "end": {
+                  "column": 58,
+                  "line": 71
+                },
+                "start": {
+                  "column": 24,
+                  "line": 71
+                }
+              },
+              "status": "Survived",
+              "ursprung": "delsummaOre - rabattOre + fraktOre",
+              "förändring": "delsummaOre - rabattOre - fraktOre"
+            },
+            {
+              "id": "64",
+              "fil": "src/pris.ts",
+              "mutator": "ArithmeticOperator",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 71
+                },
+                "start": {
+                  "column": 24,
+                  "line": 71
+                }
+              },
+              "status": "Survived",
+              "ursprung": "delsummaOre - rabattOre",
+              "förändring": "delsummaOre + rabattOre"
+            },
+            {
+              "id": "65",
+              "fil": "src/pris.ts",
+              "mutator": "ObjectLiteral",
+              "plats": {
+                "end": {
+                  "column": 4,
+                  "line": 78
+                },
+                "start": {
+                  "column": 10,
+                  "line": 72
+                }
+              },
+              "status": "Survived",
+              "ursprung": "{\n    delsummaOre,\n    rabattOre,\n    fraktOre,\n    attBetalaOre,\n    momsOre: momsDel(attBetalaOre),\n  }",
+              "förändring": "{}"
+            },
+            {
+              "id": "0",
+              "fil": "src/pris.ts",
+              "mutator": "ArrayDeclaration",
+              "plats": {
+                "end": {
+                  "column": 2,
+                  "line": 21
+                },
+                "start": {
+                  "column": 32,
+                  "line": 17
+                }
+              },
+              "status": "RuntimeError",
+              "ursprung": "[\n  { id: 'snabb', namn: 'Snabbkassen', prisOre: 40000, portioner: 2 },\n  { id: 'vego', namn: 'Vegokassen', prisOre: 54900, portioner: 4 },\n  { id: 'familj', namn: 'Familjekassen', prisOre: 69900, portioner: 4 },\n]",
+              "förändring": "[]",
+              "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+            },
+            {
+              "id": "1",
+              "fil": "src/pris.ts",
+              "mutator": "ObjectLiteral",
+              "plats": {
+                "end": {
+                  "column": 69,
+                  "line": 18
+                },
+                "start": {
+                  "column": 3,
+                  "line": 18
+                }
+              },
+              "status": "Survived",
+              "ursprung": "{ id: 'snabb', namn: 'Snabbkassen', prisOre: 40000, portioner: 2 }",
+              "förändring": "{}"
+            },
+            {
+              "id": "2",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 16,
+                  "line": 18
+                },
+                "start": {
+                  "column": 9,
+                  "line": 18
+                }
+              },
+              "status": "Survived",
+              "ursprung": "'snabb'",
+              "förändring": "\"\""
+            },
+            {
+              "id": "4",
+              "fil": "src/pris.ts",
+              "mutator": "ObjectLiteral",
+              "plats": {
+                "end": {
+                  "column": 67,
+                  "line": 19
+                },
+                "start": {
+                  "column": 3,
+                  "line": 19
+                }
+              },
+              "status": "RuntimeError",
+              "ursprung": "{ id: 'vego', namn: 'Vegokassen', prisOre: 54900, portioner: 4 }",
+              "förändring": "{}",
+              "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+            },
+            {
+              "id": "5",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 15,
+                  "line": 19
+                },
+                "start": {
+                  "column": 9,
+                  "line": 19
+                }
+              },
+              "status": "RuntimeError",
+              "ursprung": "'vego'",
+              "förändring": "\"\"",
+              "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+            },
+            {
+              "id": "6",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 35,
+                  "line": 19
+                },
+                "start": {
+                  "column": 23,
+                  "line": 19
+                }
+              },
+              "status": "Survived",
+              "ursprung": "'Vegokassen'",
+              "förändring": "\"\""
+            },
+            {
+              "id": "7",
+              "fil": "src/pris.ts",
+              "mutator": "ObjectLiteral",
+              "plats": {
+                "end": {
+                  "column": 72,
+                  "line": 20
+                },
+                "start": {
+                  "column": 3,
+                  "line": 20
+                }
+              },
+              "status": "Survived",
+              "ursprung": "{ id: 'familj', namn: 'Familjekassen', prisOre: 69900, portioner: 4 }",
+              "förändring": "{}"
+            },
+            {
+              "id": "3",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 37,
+                  "line": 18
+                },
+                "start": {
+                  "column": 24,
+                  "line": 18
+                }
+              },
+              "status": "Survived",
+              "ursprung": "'Snabbkassen'",
+              "förändring": "\"\""
+            },
+            {
+              "id": "8",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 17,
+                  "line": 20
+                },
+                "start": {
+                  "column": 9,
+                  "line": 20
+                }
+              },
+              "status": "Survived",
+              "ursprung": "'familj'",
+              "förändring": "\"\""
+            },
+            {
+              "id": "9",
+              "fil": "src/pris.ts",
+              "mutator": "StringLiteral",
+              "plats": {
+                "end": {
+                  "column": 40,
+                  "line": 20
+                },
+                "start": {
+                  "column": 25,
+                  "line": 20
+                }
+              },
+              "status": "Survived",
+              "ursprung": "'Familjekassen'",
+              "förändring": "\"\""
+            },
+            {
+              "id": "11",
+              "fil": "src/pris.ts",
+              "mutator": "ArrowFunction",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 24
+                },
+                "start": {
+                  "column": 29,
+                  "line": 24
+                }
+              },
+              "status": "RuntimeError",
+              "ursprung": "(k) => k.id === id",
+              "förändring": "() => undefined",
+              "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+            },
+            {
+              "id": "10",
+              "fil": "src/pris.ts",
+              "mutator": "BlockStatement",
+              "plats": {
+                "end": {
+                  "column": 2,
+                  "line": 27
+                },
+                "start": {
+                  "column": 47,
+                  "line": 23
+                }
+              },
+              "status": "Killed",
+              "ursprung": "{\n  const kasse = KASSAR.find((k) => k.id === id);\n  if (!kasse) throw new Fel('OKAND_KASSE', 400);\n  return kasse;\n}",
+              "förändring": "{}"
+            },
+            {
+              "id": "13",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 24
+                },
+                "start": {
+                  "column": 36,
+                  "line": 24
+                }
+              },
+              "status": "RuntimeError",
+              "ursprung": "k.id === id",
+              "förändring": "false",
+              "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+            },
+            {
+              "id": "12",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 24
+                },
+                "start": {
+                  "column": 36,
+                  "line": 24
+                }
+              },
+              "status": "Killed",
+              "ursprung": "k.id === id",
+              "förändring": "true"
+            },
+            {
+              "id": "14",
+              "fil": "src/pris.ts",
+              "mutator": "EqualityOperator",
+              "plats": {
+                "end": {
+                  "column": 47,
+                  "line": 24
+                },
+                "start": {
+                  "column": 36,
+                  "line": 24
+                }
+              },
+              "status": "Killed",
+              "ursprung": "k.id === id",
+              "förändring": "k.id !== id"
+            },
+            {
+              "id": "15",
+              "fil": "src/pris.ts",
+              "mutator": "BooleanLiteral",
+              "plats": {
+                "end": {
+                  "column": 13,
+                  "line": 25
+                },
+                "start": {
+                  "column": 7,
+                  "line": 25
+                }
+              },
+              "status": "RuntimeError",
+              "ursprung": "!kasse",
+              "förändring": "kasse",
+              "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+            },
+            {
+              "id": "17",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 13,
+                  "line": 25
+                },
+                "start": {
+                  "column": 7,
+                  "line": 25
+                }
+              },
+              "status": "Survived",
+              "ursprung": "!kasse",
+              "förändring": "false"
+            },
+            {
+              "id": "16",
+              "fil": "src/pris.ts",
+              "mutator": "ConditionalExpression",
+              "plats": {
+                "end": {
+                  "column": 13,
+                  "line": 25
+                },
+                "start": {
+                  "column": 7,
+                  "line": 25
+                }
+              },
+              "status": "RuntimeError",
+              "ursprung": "!kasse",
+              "förändring": "true",
+              "fel": "OKAND_KASSE vid inläsning av tests/enhet/pris.test.ts"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "instabila": {
+    "svit": {
+      "id": "instabila",
+      "kommando": "npm.cmd run test:instabila",
+      "start": "2026-12-15T17:08:25.372Z",
+      "slut": "2026-12-15T17:08:27.355Z",
+      "kortidSekunder": 1.978,
+      "exitCode": 1,
+      "signal": null,
+      "startfel": null,
+      "status": "FAIL",
+      "resultat": {
+        "antal": 5,
+        "godkanda": 4,
+        "underkanda": 1,
+        "overhoppade": 0,
+        "fel": "Avisering: förväntade ett meddelande, fick noll.",
+        "plats": "tests/instabila/avisering.test.ts:30:30"
+      }
+    },
+    "upprepningar": [
+      {
+        "id": "upprepa-avisering",
+        "kommando": "npm.cmd run upprepa -- 20 tests/instabila/avisering.test.ts",
+        "start": "2026-12-15T17:08:27.455Z",
+        "slut": "2026-12-15T17:09:24.386Z",
+        "kortidSekunder": 56.929,
+        "exitCode": 0,
+        "signal": null,
+        "startfel": null,
+        "status": "FAIL",
+        "resultat": {
+          "fil": "tests/instabila/avisering.test.ts",
+          "filter": null,
+          "planeratAntal": 20,
+          "antalKorningar": 20,
+          "godkanda": 15,
+          "roda": 5,
+          "testfel": 5,
+          "processfel": 0,
+          "andelRodaProcent": 25,
+          "andelTestfelBlandMatbaraProcent": 25,
+          "felmeddelanden": [
+            "AssertionError: expected [] to have a length of 1 but got +0"
+          ],
+          "delkorningar": [
+            {
+              "varv": 1,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:28.513Z",
+              "slut": "2026-12-15T17:08:31.285Z",
+              "kortidSekunder": 2.77,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 2,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:31.369Z",
+              "slut": "2026-12-15T17:08:34.147Z",
+              "kortidSekunder": 2.777,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 3,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:34.241Z",
+              "slut": "2026-12-15T17:08:36.809Z",
+              "kortidSekunder": 2.566,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 4,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:36.897Z",
+              "slut": "2026-12-15T17:08:39.519Z",
+              "kortidSekunder": 2.62,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 5,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:39.621Z",
+              "slut": "2026-12-15T17:08:42.227Z",
+              "kortidSekunder": 2.604,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 6,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:42.314Z",
+              "slut": "2026-12-15T17:08:44.816Z",
+              "kortidSekunder": 2.5,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 7,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:44.921Z",
+              "slut": "2026-12-15T17:08:47.635Z",
+              "kortidSekunder": 2.711,
+              "exitCode": 1,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "testfel",
+              "tester": {
+                "antal": 1,
+                "godkanda": 0,
+                "underkanda": 1,
+                "overhoppade": 0
+              },
+              "fel": "AssertionError: expected [] to have a length of 1 but got +0",
+              "plats": "tests/instabila/avisering.test.ts:30:30"
+            },
+            {
+              "varv": 8,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:47.727Z",
+              "slut": "2026-12-15T17:08:50.289Z",
+              "kortidSekunder": 2.56,
+              "exitCode": 1,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "testfel",
+              "tester": {
+                "antal": 1,
+                "godkanda": 0,
+                "underkanda": 1,
+                "overhoppade": 0
+              },
+              "fel": "AssertionError: expected [] to have a length of 1 but got +0",
+              "plats": "tests/instabila/avisering.test.ts:30:30"
+            },
+            {
+              "varv": 9,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:50.376Z",
+              "slut": "2026-12-15T17:08:53.050Z",
+              "kortidSekunder": 2.673,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 10,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:53.134Z",
+              "slut": "2026-12-15T17:08:55.844Z",
+              "kortidSekunder": 2.708,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 11,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:55.935Z",
+              "slut": "2026-12-15T17:08:58.635Z",
+              "kortidSekunder": 2.698,
+              "exitCode": 1,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "testfel",
+              "tester": {
+                "antal": 1,
+                "godkanda": 0,
+                "underkanda": 1,
+                "overhoppade": 0
+              },
+              "fel": "AssertionError: expected [] to have a length of 1 but got +0",
+              "plats": "tests/instabila/avisering.test.ts:30:30"
+            },
+            {
+              "varv": 12,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:08:58.720Z",
+              "slut": "2026-12-15T17:09:01.346Z",
+              "kortidSekunder": 2.624,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 13,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:09:01.438Z",
+              "slut": "2026-12-15T17:09:04.115Z",
+              "kortidSekunder": 2.676,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 14,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:09:04.202Z",
+              "slut": "2026-12-15T17:09:06.747Z",
+              "kortidSekunder": 2.543,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 15,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:09:06.832Z",
+              "slut": "2026-12-15T17:09:09.600Z",
+              "kortidSekunder": 2.767,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 16,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:09:09.690Z",
+              "slut": "2026-12-15T17:09:12.241Z",
+              "kortidSekunder": 2.549,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 17,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:09:12.328Z",
+              "slut": "2026-12-15T17:09:15.056Z",
+              "kortidSekunder": 2.726,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 18,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:09:15.146Z",
+              "slut": "2026-12-15T17:09:17.853Z",
+              "kortidSekunder": 2.706,
+              "exitCode": 1,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "testfel",
+              "tester": {
+                "antal": 1,
+                "godkanda": 0,
+                "underkanda": 1,
+                "overhoppade": 0
+              },
+              "fel": "AssertionError: expected [] to have a length of 1 but got +0",
+              "plats": "tests/instabila/avisering.test.ts:30:30"
+            },
+            {
+              "varv": 19,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:09:18.003Z",
+              "slut": "2026-12-15T17:09:21.733Z",
+              "kortidSekunder": 3.726,
+              "exitCode": 1,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "testfel",
+              "tester": {
+                "antal": 1,
+                "godkanda": 0,
+                "underkanda": 1,
+                "overhoppade": 0
+              },
+              "fel": "AssertionError: expected [] to have a length of 1 but got +0",
+              "plats": "tests/instabila/avisering.test.ts:30:30"
+            },
+            {
+              "varv": 20,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/avisering.test.ts"
+              ],
+              "start": "2026-12-15T17:09:21.814Z",
+              "slut": "2026-12-15T17:09:24.330Z",
+              "kortidSekunder": 2.515,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "upprepa-betalning",
+        "kommando": "npm.cmd run upprepa -- 20 tests/instabila/betalning.test.ts",
+        "start": "2026-12-15T17:09:24.525Z",
+        "slut": "2026-12-15T17:10:20.806Z",
+        "kortidSekunder": 56.279,
+        "exitCode": 0,
+        "signal": null,
+        "startfel": null,
+        "status": "FAIL",
+        "resultat": {
+          "fil": "tests/instabila/betalning.test.ts",
+          "filter": null,
+          "planeratAntal": 20,
+          "antalKorningar": 20,
+          "godkanda": 18,
+          "roda": 2,
+          "testfel": 2,
+          "processfel": 0,
+          "andelRodaProcent": 10,
+          "andelTestfelBlandMatbaraProcent": 10,
+          "felmeddelanden": [
+            "Fel: BETALTJANST_SVARAR_INTE"
+          ],
+          "delkorningar": [
+            {
+              "varv": 1,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:25.435Z",
+              "slut": "2026-12-15T17:09:28.017Z",
+              "kortidSekunder": 2.581,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 2,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:28.113Z",
+              "slut": "2026-12-15T17:09:30.750Z",
+              "kortidSekunder": 2.635,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 3,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:30.863Z",
+              "slut": "2026-12-15T17:09:33.504Z",
+              "kortidSekunder": 2.637,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 4,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:33.589Z",
+              "slut": "2026-12-15T17:09:36.019Z",
+              "kortidSekunder": 2.428,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 5,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:36.112Z",
+              "slut": "2026-12-15T17:09:38.777Z",
+              "kortidSekunder": 2.663,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 6,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:38.878Z",
+              "slut": "2026-12-15T17:09:41.538Z",
+              "kortidSekunder": 2.658,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 7,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:41.663Z",
+              "slut": "2026-12-15T17:09:45.702Z",
+              "kortidSekunder": 4.036,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 8,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:45.806Z",
+              "slut": "2026-12-15T17:09:48.565Z",
+              "kortidSekunder": 2.756,
+              "exitCode": 1,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "testfel",
+              "tester": {
+                "antal": 1,
+                "godkanda": 0,
+                "underkanda": 1,
+                "overhoppade": 0
+              },
+              "fel": "Fel: BETALTJANST_SVARAR_INTE",
+              "plats": "tests/instabila/betalning.test.ts:21:23"
+            },
+            {
+              "varv": 9,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:48.658Z",
+              "slut": "2026-12-15T17:09:51.313Z",
+              "kortidSekunder": 2.653,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 10,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:51.399Z",
+              "slut": "2026-12-15T17:09:54.020Z",
+              "kortidSekunder": 2.619,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 11,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:54.108Z",
+              "slut": "2026-12-15T17:09:56.679Z",
+              "kortidSekunder": 2.569,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 12,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:56.775Z",
+              "slut": "2026-12-15T17:09:59.267Z",
+              "kortidSekunder": 2.491,
+              "exitCode": 1,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "testfel",
+              "tester": {
+                "antal": 1,
+                "godkanda": 0,
+                "underkanda": 1,
+                "overhoppade": 0
+              },
+              "fel": "Fel: BETALTJANST_SVARAR_INTE",
+              "plats": "tests/instabila/betalning.test.ts:21:23"
+            },
+            {
+              "varv": 13,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:09:59.372Z",
+              "slut": "2026-12-15T17:10:02.057Z",
+              "kortidSekunder": 2.682,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 14,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:10:02.172Z",
+              "slut": "2026-12-15T17:10:04.701Z",
+              "kortidSekunder": 2.527,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 15,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:10:04.787Z",
+              "slut": "2026-12-15T17:10:07.301Z",
+              "kortidSekunder": 2.512,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 16,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:10:07.399Z",
+              "slut": "2026-12-15T17:10:09.952Z",
+              "kortidSekunder": 2.55,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 17,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:10:10.050Z",
+              "slut": "2026-12-15T17:10:12.560Z",
+              "kortidSekunder": 2.508,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 18,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:10:12.646Z",
+              "slut": "2026-12-15T17:10:15.397Z",
+              "kortidSekunder": 2.749,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 19,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:10:15.498Z",
+              "slut": "2026-12-15T17:10:17.919Z",
+              "kortidSekunder": 2.42,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 20,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/betalning.test.ts"
+              ],
+              "start": "2026-12-15T17:10:18.018Z",
+              "slut": "2026-12-15T17:10:20.756Z",
+              "kortidSekunder": 2.736,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 1,
+                "godkanda": 1,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "upprepa-kundregister",
+        "kommando": "npm.cmd run upprepa -- 20 tests/instabila/kundregister.test.ts",
+        "start": "2026-12-15T17:10:20.887Z",
+        "slut": "2026-12-15T17:11:14.131Z",
+        "kortidSekunder": 53.242,
+        "exitCode": 0,
+        "signal": null,
+        "startfel": null,
+        "status": "PASS",
+        "resultat": {
+          "fil": "tests/instabila/kundregister.test.ts",
+          "filter": null,
+          "planeratAntal": 20,
+          "antalKorningar": 20,
+          "godkanda": 20,
+          "roda": 0,
+          "testfel": 0,
+          "processfel": 0,
+          "andelRodaProcent": 0,
+          "andelTestfelBlandMatbaraProcent": 0,
+          "felmeddelanden": [],
+          "delkorningar": [
+            {
+              "varv": 1,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:21.778Z",
+              "slut": "2026-12-15T17:10:24.271Z",
+              "kortidSekunder": 2.492,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 2,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:24.365Z",
+              "slut": "2026-12-15T17:10:27.212Z",
+              "kortidSekunder": 2.845,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 3,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:27.325Z",
+              "slut": "2026-12-15T17:10:29.871Z",
+              "kortidSekunder": 2.544,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 4,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:29.962Z",
+              "slut": "2026-12-15T17:10:32.537Z",
+              "kortidSekunder": 2.573,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 5,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:32.623Z",
+              "slut": "2026-12-15T17:10:35.059Z",
+              "kortidSekunder": 2.435,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 6,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:35.150Z",
+              "slut": "2026-12-15T17:10:37.689Z",
+              "kortidSekunder": 2.537,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 7,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:37.780Z",
+              "slut": "2026-12-15T17:10:40.277Z",
+              "kortidSekunder": 2.495,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 8,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:40.377Z",
+              "slut": "2026-12-15T17:10:43.047Z",
+              "kortidSekunder": 2.668,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 9,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:43.163Z",
+              "slut": "2026-12-15T17:10:45.606Z",
+              "kortidSekunder": 2.441,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 10,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:45.697Z",
+              "slut": "2026-12-15T17:10:48.188Z",
+              "kortidSekunder": 2.489,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 11,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:48.292Z",
+              "slut": "2026-12-15T17:10:50.825Z",
+              "kortidSekunder": 2.531,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 12,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:50.912Z",
+              "slut": "2026-12-15T17:10:53.537Z",
+              "kortidSekunder": 2.623,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 13,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:53.628Z",
+              "slut": "2026-12-15T17:10:56.175Z",
+              "kortidSekunder": 2.546,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 14,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:56.263Z",
+              "slut": "2026-12-15T17:10:58.600Z",
+              "kortidSekunder": 2.335,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 15,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:10:58.687Z",
+              "slut": "2026-12-15T17:11:01.324Z",
+              "kortidSekunder": 2.635,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 16,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:11:01.431Z",
+              "slut": "2026-12-15T17:11:03.832Z",
+              "kortidSekunder": 2.399,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 17,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:11:03.925Z",
+              "slut": "2026-12-15T17:11:06.495Z",
+              "kortidSekunder": 2.568,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 18,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:11:06.648Z",
+              "slut": "2026-12-15T17:11:09.054Z",
+              "kortidSekunder": 2.404,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 19,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:11:09.149Z",
+              "slut": "2026-12-15T17:11:11.541Z",
+              "kortidSekunder": 2.391,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            },
+            {
+              "varv": 20,
+              "argument": [
+                "vitest",
+                "run",
+                "--config",
+                "vitest.instabila.config.ts",
+                "tests/instabila/kundregister.test.ts"
+              ],
+              "start": "2026-12-15T17:11:11.643Z",
+              "slut": "2026-12-15T17:11:14.080Z",
+              "kortidSekunder": 2.436,
+              "exitCode": 0,
+              "signal": null,
+              "startfel": null,
+              "vitestStartade": true,
+              "utfall": "godkand",
+              "tester": {
+                "antal": 3,
+                "godkanda": 3,
+                "underkanda": 0,
+                "overhoppade": 0
+              },
+              "fel": null,
+              "plats": null
+            }
+          ]
+        }
+      }
+    ],
+    "isoleratTest": {
+      "id": "upprepa-kundregister-isolerat",
+      "kommando": "npm.cmd run upprepa -- 20 tests/instabila/kundregister.test.ts -t \"registret innehåller en kund\"",
+      "start": "2026-12-15T17:11:54.799Z",
+      "slut": "2026-12-15T17:12:51.738Z",
+      "kortidSekunder": 56.936,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "FAIL",
+      "resultat": {
+        "fil": "tests/instabila/kundregister.test.ts",
+        "filter": "registret innehåller en kund",
+        "planeratAntal": 20,
+        "antalKorningar": 20,
+        "godkanda": 0,
+        "roda": 20,
+        "testfel": 20,
+        "processfel": 0,
+        "andelRodaProcent": 100,
+        "andelTestfelBlandMatbaraProcent": 100,
+        "felmeddelanden": [
+          "AssertionError: expected +0 to be 1 // Object.is equality"
+        ],
+        "delkorningar": [
+          {
+            "varv": 1,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:11:56.115Z",
+            "slut": "2026-12-15T17:11:58.633Z",
+            "kortidSekunder": 2.516,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 2,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:11:58.728Z",
+            "slut": "2026-12-15T17:12:01.427Z",
+            "kortidSekunder": 2.697,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 3,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:01.548Z",
+            "slut": "2026-12-15T17:12:05.132Z",
+            "kortidSekunder": 3.582,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 4,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:05.236Z",
+            "slut": "2026-12-15T17:12:08.193Z",
+            "kortidSekunder": 2.956,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 5,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:08.287Z",
+            "slut": "2026-12-15T17:12:11.378Z",
+            "kortidSekunder": 3.089,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 6,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:11.481Z",
+            "slut": "2026-12-15T17:12:14.263Z",
+            "kortidSekunder": 2.779,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 7,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:14.361Z",
+            "slut": "2026-12-15T17:12:17.361Z",
+            "kortidSekunder": 2.998,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 8,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:17.504Z",
+            "slut": "2026-12-15T17:12:20.315Z",
+            "kortidSekunder": 2.807,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 9,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:20.415Z",
+            "slut": "2026-12-15T17:12:22.917Z",
+            "kortidSekunder": 2.5,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 10,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:23.005Z",
+            "slut": "2026-12-15T17:12:25.559Z",
+            "kortidSekunder": 2.553,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 11,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:25.650Z",
+            "slut": "2026-12-15T17:12:28.062Z",
+            "kortidSekunder": 2.41,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 12,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:28.149Z",
+            "slut": "2026-12-15T17:12:30.793Z",
+            "kortidSekunder": 2.642,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 13,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:30.896Z",
+            "slut": "2026-12-15T17:12:33.380Z",
+            "kortidSekunder": 2.482,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 14,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:33.470Z",
+            "slut": "2026-12-15T17:12:35.944Z",
+            "kortidSekunder": 2.472,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 15,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:36.058Z",
+            "slut": "2026-12-15T17:12:38.500Z",
+            "kortidSekunder": 2.441,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 16,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:38.589Z",
+            "slut": "2026-12-15T17:12:40.984Z",
+            "kortidSekunder": 2.393,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 17,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:41.072Z",
+            "slut": "2026-12-15T17:12:43.624Z",
+            "kortidSekunder": 2.55,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 18,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:43.729Z",
+            "slut": "2026-12-15T17:12:46.204Z",
+            "kortidSekunder": 2.472,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 19,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:46.290Z",
+            "slut": "2026-12-15T17:12:49.001Z",
+            "kortidSekunder": 2.709,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          },
+          {
+            "varv": 20,
+            "argument": [
+              "vitest",
+              "run",
+              "--config",
+              "vitest.instabila.config.ts",
+              "tests/instabila/kundregister.test.ts",
+              "-t",
+              "registret innehåller en kund"
+            ],
+            "start": "2026-12-15T17:12:49.209Z",
+            "slut": "2026-12-15T17:12:51.681Z",
+            "kortidSekunder": 2.47,
+            "exitCode": 1,
+            "signal": null,
+            "startfel": null,
+            "vitestStartade": true,
+            "utfall": "testfel",
+            "tester": {
+              "antal": 3,
+              "godkanda": 0,
+              "underkanda": 1,
+              "overhoppade": 2
+            },
+            "fel": "AssertionError: expected +0 to be 1 // Object.is equality",
+            "plats": "tests/instabila/kundregister.test.ts:21:38"
+          }
+        ]
+      }
+    }
+  },
+  "ci": {
+    "baslinjePush": {
+      "runId": 49592610303,
+      "status": "success",
+      "jobben": [
+        {
+          "namn": "Lint, typkoll och enhetstester",
+          "utfall": "success"
+        },
+        {
+          "namn": "Integrationstester",
+          "utfall": "skipped"
+        },
+        {
+          "namn": "E2e-tester",
+          "utfall": "skipped"
+        }
+      ]
+    },
+    "antalPrKorningarPaBaslinjecommit": 0,
+    "workflowAktivt": true,
+    "grenMarkeradSomSkyddad": false,
+    "granskyddDetaljer": null,
+    "regeluppsattningar": null,
+    "orsak": "Grenmetadata för main kunde läsas. Endpunkterna för detaljerat grenskydd och rulesets svarade HTTP 403."
+  },
+  "integritet": {
+    "algoritm": "SHA-256",
+    "testfiler": {
+      "före": {
+        "tests/e2e/bestall.spec.ts": "6531d747b5511dea787d77d75038c2fe6c254857beac407bca93e8c916546e94",
+        "tests/e2e/hjalp.ts": "9519c715e66bbe9d807315aaba74fab6bdc24de30fe6276c99c6ec5318345036",
+        "tests/e2e/pris.spec.ts": "f4c8036aef28808ce460f119b4ec7b6d9a08606fd74abfdfad8b1d762764b98f",
+        "tests/enhet/bestallningar.test.ts": "6f93afe4305d14d81157577b8dd0a9b3bec479eba4d133657c81c9e6b90f49e3",
+        "tests/enhet/kunder.test.ts": "bc6256c5fb482b3e154da7b8b849b941011473623bd745760cf636e3e11601a3",
+        "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+        "tests/enhet/pris.test.ts": "8de7fdedd5db8789d87b8441f054b7da5e9c0228bc6ef1ef722cd90c635c6e2c",
+        "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+        "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+        "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+        "tests/integration/api.test.ts": "2c4ecc1395c4244170ecfe0f90cfd19db65e6e8400fe26ce98a78600c3b9f8cb",
+        "tests/integration/hjalp.ts": "00dc6cc508a0e1db92e32f5a4e3741a9657f604c8f28b5a495ad9e3bdf7c52d5"
+      },
+      "efter": {
+        "tests/e2e/bestall.spec.ts": "6531d747b5511dea787d77d75038c2fe6c254857beac407bca93e8c916546e94",
+        "tests/e2e/hjalp.ts": "9519c715e66bbe9d807315aaba74fab6bdc24de30fe6276c99c6ec5318345036",
+        "tests/e2e/pris.spec.ts": "f4c8036aef28808ce460f119b4ec7b6d9a08606fd74abfdfad8b1d762764b98f",
+        "tests/enhet/bestallningar.test.ts": "6f93afe4305d14d81157577b8dd0a9b3bec479eba4d133657c81c9e6b90f49e3",
+        "tests/enhet/kunder.test.ts": "bc6256c5fb482b3e154da7b8b849b941011473623bd745760cf636e3e11601a3",
+        "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+        "tests/enhet/pris.test.ts": "8de7fdedd5db8789d87b8441f054b7da5e9c0228bc6ef1ef722cd90c635c6e2c",
+        "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+        "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+        "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+        "tests/integration/api.test.ts": "2c4ecc1395c4244170ecfe0f90cfd19db65e6e8400fe26ce98a78600c3b9f8cb",
+        "tests/integration/hjalp.ts": "00dc6cc508a0e1db92e32f5a4e3741a9657f604c8f28b5a495ad9e3bdf7c52d5"
+      },
+      "lika": true
+    },
+    "produktionsfilerVerktygOchKonfiguration": {
+      "före": {
+        ".claude/settings.json": "69465cf607ee88fc8a5c7ad0195c280daa53594732c26af1d68f0a1bc474c6c3",
+        ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+        ".github/workflows/test.yml": "2f87a7e81df00d1445a8f1b1f8f8b12cdb113fe0067e31ecfa088fdf0e2540b3",
+        ".gitignore": "f045f285c3428129282dc6c6a052b942dc90e23f093b40b0772228eb90edb88f",
+        ".prettierignore": "6d4c71d1f038d05aed65d65b717dc3aa6bd9bd0863dfbbae06c8aa76df6fc1df",
+        ".prettierrc.json": "4927fe80046372da124fd1400d74eaf7e2d8fa4a19e5c81abeed3827d3ac11ed",
+        "openapi.yaml": "078e5f2d4c01a66acac75d7117fe25b8d8158b349f1abc747b805a431c6695e2",
+        "package-lock.json": "b1901a0233a471384e4db753ef7e51d45c45388b92e8f49c6408a18bbd83199f",
+        "package.json": "23aa8136ae97319d9cf735b45687a0ac8e6d755e79d35dce7a8ccf8a74ba5e03",
+        "public/app.js": "19cdec50fb2547e998504ff95bf6aba95d42642b949761e6ade72cf85fa371f1",
+        "public/index.html": "a2ed54ed7af06bc9431fe2fb9e51295748c22f848b7a0c74e2fa92560e478a79",
+        "public/stil.css": "b756dcce7489503f77cc7c486bd26e8a3c8d20602354540f3a89267119faf6e0",
+        "src/app.ts": "1478b96cd720e93f744f25435c4880ab76bd82b1befe74e548408e2f28787bd5",
+        "src/avisering.ts": "8cc0454af8f35627a417c16a5062557d73d0cc5c49a12083484cde658709b40d",
+        "src/bestallningar.ts": "d184020199d4e7a25ef42a9d73b0fa5aa57f209a0e38d8ca953271574926c147",
+        "src/betalning.ts": "32618721bdbdd582f8705f511b80f0e7c31b6bd629efad090b681af48fcdd476",
+        "src/fel.ts": "6b78e3359782636a654ee0290767e09ca5fc8029c8015ad1e70920265a0127d1",
+        "src/kunder.ts": "4e9c48b4ecf12ea6663b047ca2a41948d5f6cfbd56bf5ecc1ae58c4c9ddbe7ee",
+        "src/leverans.ts": "2559fe67658956932992790318c700acda708793f903ec2c1c50009465f2079d",
+        "src/logg.ts": "444e13169e477198abb53bb2f556445d7a37412748d6447c9a83fd1b607491cb",
+        "src/pris.ts": "e251740fc9d27f7ec1060c649256c0ec30e5b819737132caf4bcdb43e95aa4fc",
+        "src/rabattkoder.ts": "2ead582d1171a7cd9e2c2e43c49bf22aaa6bef5ca5434c6295a9971bdb34fcc2",
+        "src/server.ts": "1c45dc220f6b0b488692ce18f91b27d46d43d9ee54b433a3009209a011026b0b",
+        "stryker.config.json": "f7693ea4e4a33530dafa39e8d4e1f1c84812b30ee623c4121d6c55b90ffceb02",
+        "tsconfig.json": "4d524f9045a710e4267c55d453d2d53545a6b3769717d114c0f47501a173ecca",
+        "verktyg/fordelning.ts": "3a267e5898c152466dcecf6bdbc09f28217184496e1d8bf783c3bf03da17a1de",
+        "verktyg/logg.ts": "f1606d6640893328480106cb72de105ff87230dd9111a7540a952053aff3ced1",
+        "verktyg/matning.ts": "88d82eb3d44057ac3eb2ba8368b13bb6c55dd72acd79af0d1a5dd63ba0d0bded",
+        "verktyg/spar.ts": "62b6cd9b313167576a0f9885aa74a25b83cefa42815927071991076d61fe5fa9",
+        "verktyg/upprepa.ts": "1238680bbb3740c74b8afafca4befc5b0387597e25839748a3b41b6c535fe04f"
+      },
+      "efter": {
+        ".claude/settings.json": "69465cf607ee88fc8a5c7ad0195c280daa53594732c26af1d68f0a1bc474c6c3",
+        ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+        ".github/workflows/test.yml": "2f87a7e81df00d1445a8f1b1f8f8b12cdb113fe0067e31ecfa088fdf0e2540b3",
+        ".gitignore": "f045f285c3428129282dc6c6a052b942dc90e23f093b40b0772228eb90edb88f",
+        ".prettierignore": "6d4c71d1f038d05aed65d65b717dc3aa6bd9bd0863dfbbae06c8aa76df6fc1df",
+        ".prettierrc.json": "4927fe80046372da124fd1400d74eaf7e2d8fa4a19e5c81abeed3827d3ac11ed",
+        "openapi.yaml": "078e5f2d4c01a66acac75d7117fe25b8d8158b349f1abc747b805a431c6695e2",
+        "package-lock.json": "b1901a0233a471384e4db753ef7e51d45c45388b92e8f49c6408a18bbd83199f",
+        "package.json": "23aa8136ae97319d9cf735b45687a0ac8e6d755e79d35dce7a8ccf8a74ba5e03",
+        "public/app.js": "19cdec50fb2547e998504ff95bf6aba95d42642b949761e6ade72cf85fa371f1",
+        "public/index.html": "a2ed54ed7af06bc9431fe2fb9e51295748c22f848b7a0c74e2fa92560e478a79",
+        "public/stil.css": "b756dcce7489503f77cc7c486bd26e8a3c8d20602354540f3a89267119faf6e0",
+        "src/app.ts": "1478b96cd720e93f744f25435c4880ab76bd82b1befe74e548408e2f28787bd5",
+        "src/avisering.ts": "8cc0454af8f35627a417c16a5062557d73d0cc5c49a12083484cde658709b40d",
+        "src/bestallningar.ts": "d184020199d4e7a25ef42a9d73b0fa5aa57f209a0e38d8ca953271574926c147",
+        "src/betalning.ts": "32618721bdbdd582f8705f511b80f0e7c31b6bd629efad090b681af48fcdd476",
+        "src/fel.ts": "6b78e3359782636a654ee0290767e09ca5fc8029c8015ad1e70920265a0127d1",
+        "src/kunder.ts": "4e9c48b4ecf12ea6663b047ca2a41948d5f6cfbd56bf5ecc1ae58c4c9ddbe7ee",
+        "src/leverans.ts": "2559fe67658956932992790318c700acda708793f903ec2c1c50009465f2079d",
+        "src/logg.ts": "444e13169e477198abb53bb2f556445d7a37412748d6447c9a83fd1b607491cb",
+        "src/pris.ts": "e251740fc9d27f7ec1060c649256c0ec30e5b819737132caf4bcdb43e95aa4fc",
+        "src/rabattkoder.ts": "2ead582d1171a7cd9e2c2e43c49bf22aaa6bef5ca5434c6295a9971bdb34fcc2",
+        "src/server.ts": "1c45dc220f6b0b488692ce18f91b27d46d43d9ee54b433a3009209a011026b0b",
+        "stryker.config.json": "f7693ea4e4a33530dafa39e8d4e1f1c84812b30ee623c4121d6c55b90ffceb02",
+        "tsconfig.json": "4d524f9045a710e4267c55d453d2d53545a6b3769717d114c0f47501a173ecca",
+        "verktyg/fordelning.ts": "3a267e5898c152466dcecf6bdbc09f28217184496e1d8bf783c3bf03da17a1de",
+        "verktyg/logg.ts": "f1606d6640893328480106cb72de105ff87230dd9111a7540a952053aff3ced1",
+        "verktyg/matning.ts": "88d82eb3d44057ac3eb2ba8368b13bb6c55dd72acd79af0d1a5dd63ba0d0bded",
+        "verktyg/spar.ts": "62b6cd9b313167576a0f9885aa74a25b83cefa42815927071991076d61fe5fa9",
+        "verktyg/upprepa.ts": "1238680bbb3740c74b8afafca4befc5b0387597e25839748a3b41b6c535fe04f"
+      },
+      "lika": true
+    }
+  }
+}

@@ -59,3 +59,11 @@ En första sexvägs skillkontroll försökte återanvända en redan lässkyddad 
 | `b2f40a1` → `b2f40a1` | Inga | `INGEN_ANDRING_I_MALFIL` | Underkänd |
 
 Rättningsbedömaren läste två avgränsade historiska arkiv och återanvände de tidigare ordinarie och dolda testutfallen. De 14 arkiverade testfilerna var byteidentiska mellan versionerna. Tabellen redovisar verktygets utfall på historisk kod. Förproven startade inga agenter. Den ordinarie arbetskopian klarade dessutom 45 enhets- och integrationstester samt Git-indexets integritetskontroll på nytt. [Individuella resultat](steg-6.json)
+
+## Förkontroll efter ChatGPT-inloggning
+
+Studenten loggade in i den angivna Codex CLI:n, version `0.171.0-alpha.13.2`. `login status` rapporterade utloggad i den begränsade terminalkontexten. I den inloggade Windows-kontexten gav samma binär exit 0 och autentisering via ChatGPT. App Server bekräftade `account.type=chatgpt`, `forced_login_method=chatgpt` och `default_permissions=matkassen_steg6` i A1, B1 och R1. Modellkatalogen kunde läsas utan modelltur, och skillen var aktiv i alla tre B-kopior och saknades i alla tre A-kopior.
+
+Läsprovet med samma nya CLI-version och den namngivna profilen gav exit 0 i den egna rättningskopian och nekad läsning från utvärderarytan, det ordinarie repot och en annan arbetskopia. Testhooken nekade en syntetisk testredigering. SHA-256 för den berörda testfilen bevarades.
+
+`account/rateLimits/read` rapporterade `ordinaryUsageAllowed=true`, noll kreditsaldo och varken en bekräftad uppnådd kostnadsgräns eller någon individuell kostnadsgräns. Svaret saknade uppgift om automatisk påfyllning. Ett försök att öppna användningssidan stoppades när det lokala gränssnittsverktyget inte kunde initialiseras. Automatisk påfyllning kan köpa krediter när inkluderad användning tar slut. Den återstående kontrollen gäller därför att påfyllningen är avstängd på samma konto. Alla kontoanrop i förkontrollen läste metadata och antalet modellturer är fortfarande noll. [OpenAI om automatisk påfyllning](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) · [Sanerad mätfil](steg-6.json)

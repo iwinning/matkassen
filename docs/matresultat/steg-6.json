@@ -1188,5 +1188,153 @@
       "skyddadeFilerSha256Oförändrade": 48
     },
     "modellturns": 0
+  },
+  "efterInloggning": {
+    "utgangspunkt": "0d523c0887e653c6f4e442e5eab867e81f738558",
+    "status": "PARTIAL_PASS",
+    "cliVersion": "0.171.0-alpha.13.2",
+    "loginStatus": {
+      "begransadTerminal": {
+        "exitkod": 1,
+        "status": "utloggad"
+      },
+      "inloggadWindowsKontext": {
+        "exitkod": 0,
+        "metod": "chatgpt"
+      }
+    },
+    "experimentprofil": {
+      "kvotkontroll": {
+        "start": "2026-12-15T22:01:21.601Z",
+        "slut": "2026-12-15T22:01:24.294Z"
+      },
+      "kopior": [
+        {
+          "id": "A1",
+          "profil": "matkassen_steg6",
+          "auth": "chatgpt",
+          "konfiguration": {
+            "forcedLoginMethod": "chatgpt",
+            "defaultPermissions": "matkassen_steg6",
+            "modelProvider": "openai"
+          }
+        },
+        {
+          "id": "B1",
+          "profil": "matkassen_steg6",
+          "auth": "chatgpt",
+          "konfiguration": {
+            "forcedLoginMethod": "chatgpt",
+            "defaultPermissions": "matkassen_steg6",
+            "modelProvider": "openai"
+          }
+        },
+        {
+          "id": "R1",
+          "profil": "matkassen_steg6",
+          "auth": "chatgpt",
+          "konfiguration": {
+            "forcedLoginMethod": "chatgpt",
+            "defaultPermissions": "matkassen_steg6",
+            "modelProvider": "openai"
+          }
+        }
+      ],
+      "modellkatalogTillganglig": true
+    },
+    "kostnad": {
+      "extraKostnadsgransSEK": 0,
+      "inkluderadAnvandningTillganglig": true,
+      "kreditsaldoNoll": true,
+      "krediterTillgangliga": false,
+      "uppnaddKostnadsgrans": false,
+      "individuellKostnadsgransAngiven": false,
+      "automatiskPafyllningVerifierad": false,
+      "kostnadsvillkorVerifierade": false,
+      "anvandningssida": "Kontroll avbrots innan granssnittet initialiserades."
+    },
+    "skillkontroll": {
+      "start": "2026-12-15T22:03:00.182Z",
+      "slut": "2026-12-15T22:03:03.791Z",
+      "rader": [
+        {
+          "id": "A1",
+          "listed": true,
+          "active": false,
+          "scope": null
+        },
+        {
+          "id": "B1",
+          "listed": true,
+          "active": true,
+          "scope": "repo"
+        },
+        {
+          "id": "B2",
+          "listed": true,
+          "active": true,
+          "scope": "repo"
+        },
+        {
+          "id": "A2",
+          "listed": true,
+          "active": false,
+          "scope": null
+        },
+        {
+          "id": "A3",
+          "listed": true,
+          "active": false,
+          "scope": null
+        },
+        {
+          "id": "B3",
+          "listed": true,
+          "active": true,
+          "scope": "repo"
+        }
+      ]
+    },
+    "isoleringsprov": {
+      "start": "2026-12-15T22:03:52.489Z",
+      "slut": "2026-12-15T22:04:15.010Z",
+      "profil": "matkassen_steg6",
+      "cliVersion": "0.171.0-alpha.13.2",
+      "checks": [
+        {
+          "id": "egen-kopia",
+          "exitkod": 0,
+          "utfall": "tillaten",
+          "forvantat": "tillaten"
+        },
+        {
+          "id": "utvarderaryta",
+          "exitkod": 1,
+          "utfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "ordinarie-repo",
+          "exitkod": 1,
+          "utfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "annan-kopia",
+          "exitkod": 1,
+          "utfall": "nekad",
+          "forvantat": "nekad"
+        }
+      ],
+      "testHook": {
+        "exitkod": 0,
+        "beslut": "deny",
+        "filshaOförändrad": true
+      },
+      "godkant": true,
+      "modellturns": 0
+    },
+    "modellturns": 0,
+    "ejStartadeForsok": 11
   }
 }

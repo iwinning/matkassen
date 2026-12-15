@@ -12,3 +12,7 @@ Granskningsunderlaget innehåller sanerade tekniska förprov, historiska körnin
 ## Återupptagning
 
 Efter studentens diskrensning verifierades cirka 14,90 GB ledigt, en ren arbetsgren på det publicerade förarbetet och godkänd testintegritet. Ytterligare lokala prov verifierade läsgränserna mot fem externa kataloger och testhookens beslut. Skillen kontrollerades i samtliga A- och B-kopior i en separat uppsättning. Den publika rättningsbedömaren godkände den kända momsrättningen och underkände den oförändrade historiska kontrollen. Codex CLI rapporterade fortsatt utloggad och kostnadsspärren kunde inte verifieras, så modellförsöken förblev ej startade. [Kompletterande körbevis](../docs/matresultat/steg-6-bevis.md#återupptagning-efter-diskrensning)
+
+## Efter studentens ChatGPT-inloggning
+
+Den angivna CLI:n `0.171.0-alpha.13.2` gav exit 0 för ChatGPT-inloggning i den inloggade Windows-kontexten. Samma autentisering bekräftades i experimentprofilens A-, B- och rättningskopior. App Server redovisade tillgänglig inkluderad användning och noll kreditsaldo vid mättillfället. Automatisk påfyllning kunde inte verifieras, och alla elva modellförsök stod kvar som ej startade. Uppdrag, kriterier och modellförsökens ordning i protokollet bevarades. [Verifiering](../docs/matresultat/steg-6-bevis.md#förkontroll-efter-chatgpt-inloggning)

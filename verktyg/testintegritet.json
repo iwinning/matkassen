@@ -16,6 +16,8 @@
     "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
     "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
     "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
-    "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237"
+    "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237",
+    "tests/enhet/bryttid.test.ts": "29b5c90856b94e04c476365ab193b484b9d477aead5463ac3af2340e28652106",
+    "tests/integration/bryttid.test.ts": "7cf42d5045af4dbe7de1161a4fec61da1c5a7f5af0af6281bc67ef1743498785"
   }
 }

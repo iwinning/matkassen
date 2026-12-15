@@ -37,11 +37,11 @@ Checklistan bygger på de tillhandahållna kursinstruktionerna. G/VG markerar ge
 | G/VG | Ange namn | Slutlig inlämning | Ej påbörjat | — | Studenten fyller i namnet i mallen. | Ja |
 | G/VG | Identifiera kodbas och repo | 0 | Verifierat | [Mall](inlamningsmall.md) · [Baslinje](baslinje.md) | Ingen | Nej |
 | G/VG | Sätt inlämningstagg | Efter steg 6 | Ej påbörjat | — | Skapa och verifiera taggen vid slutlig inlämning. | Nej |
-| G/VG | Riskmatris med minst åtta risker, sannolikhet, konsekvens och ursprung | 1 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 1. | Ja |
-| G/VG | De viktigaste testfallen med risk, indata, förväntat resultat och gränsvärden | 1 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 1. | Ja |
-| G/VG | Vad som inte testas och varför | 1 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 1. | Ja |
-| G/VG | Vad agenten hittade jämfört med vad studenten själv hittade | 1 | Pågående | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Före-underlag finns. Slutför frågan med eget bevis i steg 1. | Ja |
-| G/VG | Fil och commit | 1 | Pågående | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Före-underlag finns. Slutför frågan med eget bevis i steg 1. | Nej |
+| G/VG | Riskmatris med minst åtta risker, sannolikhet, konsekvens och ursprung | 1 | Pågående | [Teststrategi](teststrategi.md) i [87ae8e1](https://github.com/iwinning/matkassen/commit/87ae8e1304337a9dab9e33732bd60ba844103afb) | Granska poäng och komplettera med egna risker. | Ja |
+| G/VG | De viktigaste testfallen med risk, indata, förväntat resultat och gränsvärden | 1 | Pågående | [Teststrategi](teststrategi.md) i [87ae8e1](https://github.com/iwinning/matkassen/commit/87ae8e1304337a9dab9e33732bd60ba844103afb) | Bekräfta antaganden om tider och granska facit. | Ja |
+| G/VG | Vad som inte testas och varför | 1 | Pågående | [Teststrategi](teststrategi.md) i [87ae8e1](https://github.com/iwinning/matkassen/commit/87ae8e1304337a9dab9e33732bd60ba844103afb) | Ta ställning till avgränsningarna. | Ja |
+| G/VG | Vad agenten hittade jämfört med vad studenten själv hittade | 1 | Pågående | [Teststrategi](teststrategi.md) i [87ae8e1](https://github.com/iwinning/matkassen/commit/87ae8e1304337a9dab9e33732bd60ba844103afb) | Dokumentera egna fynd separat från AI-förslagen. | Ja |
+| G/VG | Fil och commit | 1 | Verifierat | [Teststrategi](teststrategi.md) i [87ae8e1](https://github.com/iwinning/matkassen/commit/87ae8e1304337a9dab9e33732bd60ba844103afb) | Inget för utkastets versionshänvisning. | Nej |
 | G/VG | Antal tester och körtid per nivå före och efter | 2 | Pågående | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Före-underlag finns. Slutför frågan med eget bevis i steg 2. | Nej |
 | G/VG | Enhetstester före och efter | 2 | Pågående | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Före-underlag finns. Slutför frågan med eget bevis i steg 2. | Nej |
 | G/VG | Integrationstester före och efter | 2 | Pågående | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Före-underlag finns. Slutför frågan med eget bevis i steg 2. | Nej |

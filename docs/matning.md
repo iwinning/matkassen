@@ -12,6 +12,8 @@
 
 Installerad Codex CLI `0.169.0-alpha.11.1` stöder modellval, ephemerala sessioner, JSONL-utdata och App Server. CLI:n rapporterade utloggad och inget konto- eller klientskydd mot extra debitering och kredituttag kunde verifieras. Codex kan använda befintliga krediter automatiskt när en inkluderad gräns nås. Den godkända kostnadsgränsen är 0 kr. Följaktligen startades inga modellturer. Agenttid är 0 minuter och tokenförbrukning, verifierbar kostnad per försök och median är ej tillgängliga. [OpenAI om kostnad och krediter](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) · [Körbevis](matresultat/steg-6-bevis.md)
 
+Vid återupptagandet hade C: cirka 14,90 GB ledigt. Den lokala CLI:n rapporterade fortfarande utloggad, och någon spärr mot extra kostnad eller kredituttag kunde ännu inte verifieras. De kompletterande lokala proven omfattade sex skillkontroller, fem nekade läsgränser, testhooken och rättningsbedömarens två historiska kontroller. Agentserierna står kvar som ej startade enligt kostnadsgränsen. [Kompletterande körbevis](matresultat/steg-6-bevis.md#återupptagning-efter-diskrensning)
+
 Förkontrollen jämförde två kopior med App Servers `skills/list`. Matkassens skill saknades i A och var aktiv med projektscope i B. Det visar att behandlingsskillnaden kan skapas. Faktisk användning, effekt på kvalitet och effekt på tid kräver autentiska sessioner. Vid noll bedömbara försök finns varken pass@k eller pass^k, resultat per kriterium, underkänt agentförsök eller ett autentiskt agentspår att analysera. [Förkontroll](matresultat/steg-6-bevis.md#arbetskopior-och-skill)
 
 ## Dolt test och rättningsbedömning

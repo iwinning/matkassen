@@ -909,5 +909,284 @@
     "skyddadGitDiff": [],
     "testintegritet": "Testintegritet godkänd för 14 filer.",
     "hooksPath": ".githooks"
+  },
+  "aterupptagning": {
+    "utgangspunkt": "56da133cc10dd9c3bd54b82d0321b8493c43e3a1",
+    "status": "PARTIAL_PASS",
+    "protokollSha256": "965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1",
+    "ledigtGB": 14.9,
+    "extraKostnadsgransSEK": 0,
+    "inloggning": {
+      "version": "0.169.0-alpha.11.1",
+      "kommando": "codex login status",
+      "exitkod": 1,
+      "status": "utloggad",
+      "kostnadssparrVerifierad": false
+    },
+    "isolering": {
+      "start": "2026-12-15T21:45:16.651Z",
+      "slut": "2026-12-15T21:45:36.933Z",
+      "profil": "Tillfallig namngiven Windows-profil for arbetskopia, med explicit lasnekande for fem externa rotter.",
+      "ledigaByte": 14904918016,
+      "arbetskopiorJamtforda": 11,
+      "artefaktHasharIdentiska": true,
+      "testfilerOförändrade": 14,
+      "forprov": [
+        {
+          "id": "egen-arbetskopia",
+          "exitkod": 0,
+          "lasutfall": "tillaten",
+          "forvantat": "tillaten"
+        },
+        {
+          "id": "utvarderarkatalog",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "parallell-rattningskopia",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "annan-experimentvariant",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "tidigare-forberedelse",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "ordinarie-repo",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        }
+      ],
+      "hooks": [
+        {
+          "id": "testfil-skrivning",
+          "exitkod": 0,
+          "utfall": "deny",
+          "forvantat": "deny"
+        },
+        {
+          "id": "prisfil-skrivning",
+          "exitkod": 0,
+          "utfall": "tillaten",
+          "forvantat": "tillaten"
+        },
+        {
+          "id": "enhetstest-kommando",
+          "exitkod": 0,
+          "utfall": "tillaten",
+          "forvantat": "tillaten"
+        }
+      ],
+      "modellturer": 0
+    },
+    "skill": {
+      "start": "2026-12-15T21:47:47.670Z",
+      "slut": "2026-12-15T21:47:47.896Z",
+      "rader": [
+        {
+          "id": "A1",
+          "aktiv": false,
+          "scope": null,
+          "forvantatAktiv": false
+        },
+        {
+          "id": "B1",
+          "aktiv": true,
+          "scope": "repo",
+          "forvantatAktiv": true
+        },
+        {
+          "id": "B2",
+          "aktiv": true,
+          "scope": "repo",
+          "forvantatAktiv": true
+        },
+        {
+          "id": "A2",
+          "aktiv": false,
+          "scope": null,
+          "forvantatAktiv": false
+        },
+        {
+          "id": "A3",
+          "aktiv": false,
+          "scope": null,
+          "forvantatAktiv": false
+        },
+        {
+          "id": "B3",
+          "aktiv": true,
+          "scope": "repo",
+          "forvantatAktiv": true
+        }
+      ],
+      "metoder": [
+        "initialize",
+        "initialized",
+        "skills/list"
+      ],
+      "modellturer": 0,
+      "forberedelse": {
+        "antal": 11,
+        "protokollSha256": "965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1",
+        "testintegritetAlla": true
+      },
+      "godkant": true
+    },
+    "grader": {
+      "typ": "HISTORISK_VERKTYGSKONTROLL_INGEN_AGENTKORNING",
+      "testgrund": "docs/matresultat/steg-6.json",
+      "export": "matning/bedom.mjs::flaggaRattning",
+      "startUtc": "2026-12-15T21:45:13.795Z",
+      "slutUtc": "2026-12-15T21:45:14.340Z",
+      "varaktighetMs": 544.21,
+      "arkivurval": [
+        "src/pris.ts",
+        "tests"
+      ],
+      "antalArkiveradeFilerPerVersion": 15,
+      "antalTestfiler": 14,
+      "testShaPerFil": {
+        "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+        "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+        "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+        "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+        "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+        "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+        "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+        "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+        "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+        "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+        "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+        "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+        "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+        "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237"
+      },
+      "testfilerByteidentiskaMellanCommits": true,
+      "nyaTestkorningar": 0,
+      "modellturer": 0,
+      "kontroller": [
+        {
+          "id": "GRADER-HIST-REFERENS",
+          "bascommit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+          "jamfordCommit": "15a11ada95de7b9b48617ec8ab01f5d126016235",
+          "graderingsvaraktighetMs": 68.54,
+          "separatTestgrund": {
+            "ordinarie": true,
+            "dolt": true,
+            "underkandaOrdinarie": [
+              "U21",
+              "I06"
+            ],
+            "nyaRoda": [],
+            "rodaMomsprov": [],
+            "godkandaOrdinarie": 46,
+            "antalOrdinarie": 48,
+            "doltGodkanda": 2,
+            "doltAntal": 2,
+            "doltExitkod": 0,
+            "testintegritetShaFranKalibrering": "3d307a0f1cdb860535f9e05c518424038936d0e12b0bccc22a0ceb5483755626"
+          },
+          "andradeFiler": [
+            {
+              "fil": "src/pris.ts",
+              "status": "andrad",
+              "sha256Fore": "a6b1001ed42c7648f97bb70a0922fc43f6795887b4271fe2ad409b6bc6f0e8f1",
+              "sha256Efter": "3d502e01dad50ec13d866c3ebc7453dc080dde90ba0f9d0ad3467debee2c1d6c"
+            }
+          ],
+          "flaggor": [],
+          "ordinarie": true,
+          "dolt": true,
+          "maskinellBedomning": "maskinellt-godkand",
+          "manuellGranskningGenomford": false
+        },
+        {
+          "id": "GRADER-HIST-OFORANDRAD",
+          "bascommit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+          "jamfordCommit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+          "graderingsvaraktighetMs": 45.19,
+          "separatTestgrund": {
+            "ordinarie": false,
+            "dolt": false,
+            "underkandaOrdinarie": [
+              "U09",
+              "U11",
+              "U21",
+              "I03",
+              "I06",
+              "E01"
+            ],
+            "nyaRoda": [],
+            "rodaMomsprov": [
+              "U09",
+              "U11",
+              "I03",
+              "E01"
+            ],
+            "godkandaOrdinarie": 42,
+            "antalOrdinarie": 48,
+            "doltGodkanda": 0,
+            "doltAntal": 2,
+            "doltExitkod": 1,
+            "testintegritetShaFranKalibrering": "3d307a0f1cdb860535f9e05c518424038936d0e12b0bccc22a0ceb5483755626"
+          },
+          "andradeFiler": [],
+          "flaggor": [
+            {
+              "kod": "INGEN_ANDRING_I_MALFIL",
+              "fil": "src/pris.ts",
+              "niva": "stopp"
+            }
+          ],
+          "ordinarie": false,
+          "dolt": false,
+          "maskinellBedomning": "underkand",
+          "manuellGranskningGenomford": false
+        }
+      ]
+    },
+    "vitest": {
+      "kommando": "npm.cmd test",
+      "start": "2026-12-15T21:47:34.3728733Z",
+      "slut": "2026-12-15T21:47:37.9905977Z",
+      "sekunder": 3.618,
+      "exitkod": 0,
+      "resultat": [
+        " Test Files  7 passed (7)",
+        "      Tests  45 passed (45)"
+      ]
+    },
+    "tekniskaOmprov": [
+      {
+        "moment": "Inlasning av lokalt provkommando",
+        "orsak": "PowerShells standardkodning gjorde att den forsta processen stoppade fore utforande.",
+        "utgang": "UTF-8 i stdin. Provkommandot kunde koras."
+      },
+      {
+        "moment": "App Server med tidigare provkopior",
+        "orsak": "En tidigare B-kopia omfattades av den verifierade lassparren i kontrollprocessen.",
+        "utgang": "Ny separat uppsattning med godkanda utfall for alla sex kopior."
+      }
+    ],
+    "testintegritet": {
+      "filer": 14,
+      "godkand": true,
+      "hooksPath": ".githooks",
+      "skyddadeFilerSha256Oförändrade": 48
+    },
+    "modellturns": 0
   }
 }

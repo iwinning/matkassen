@@ -8,3 +8,7 @@ Studenten godkände att steg 6 bygger på `feature/steg-4-testkvalitet` vid `715
 4. CLI-inloggningen var utloggad och spärr mot extra debitering och kredituttag kunde inte verifieras. A/B- och rättningsförsöken stannade före modellturer. Beslut om skillens effekt behöver verkliga mätningar. [Mätstatus och teamförslag](../docs/matning.md)
 
 Granskningsunderlaget innehåller sanerade tekniska förprov, historiska körningar och kontroller av den ordinarie arbetskopian. [Körbevis](../docs/matresultat/steg-6-bevis.md) · [Mätfil](../docs/matresultat/steg-6.json)
+
+## Återupptagning
+
+Efter studentens diskrensning verifierades cirka 14,90 GB ledigt, en ren arbetsgren på det publicerade förarbetet och godkänd testintegritet. Ytterligare lokala prov verifierade läsgränserna mot fem externa kataloger och testhookens beslut. Skillen kontrollerades i samtliga A- och B-kopior i en separat uppsättning. Den publika rättningsbedömaren godkände den kända momsrättningen och underkände den oförändrade historiska kontrollen. Codex CLI rapporterade fortsatt utloggad och kostnadsspärren kunde inte verifieras, så modellförsöken förblev ej startade. [Kompletterande körbevis](../docs/matresultat/steg-6-bevis.md#återupptagning-efter-diskrensning)

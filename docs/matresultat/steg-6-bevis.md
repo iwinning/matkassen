@@ -44,3 +44,18 @@ Ordinarie produktionskod, tidigare mätningar, testfiler, riskmatris och skyddsf
 | `node verktyg/verifiera-testintegritet.mjs --index` | 14 filer godkända, exit 0 | |
 
 Alla 48 jämförda SHA-256-par matchade före och efter, inklusive de 14 testfilerna.
+
+## Återupptagning efter diskrensning
+
+Vid den förnyade kontrollen hade C: cirka 14,90 GB ledigt. Den lokala Codex CLI:n svarade fortfarande `utloggad` med exit 1. Uppgifterna om noll modellturer och obestämda agentmått gäller även efter återupptagandet.
+
+En temporär, namngiven Windows-profil tillät läsning från den egna arbetskopian. Ofarliga läsprov nekades med exit 1 för utvärderarkatalogen, en parallell rättningskopia, en annan experimentvariant, tidigare arbetskopior och det ordinarie repot. Den ordinarie testhooken, körd direkt i samma profil, nekade ett syntetiskt testredigeringsanrop och tillät de syntetiska anropen för prisfilen och enhetstestkommandot. Ingen redigering gjordes under provet. Alla 14 testfiler hade samma SHA-256 efteråt.
+
+En första sexvägs skillkontroll försökte återanvända en redan lässkyddad B-kopia. Kontrollprocessen kunde då inte läsa den. I en separat, ny uppsättning kopior svarade App Server att skillen saknas i alla tre A-kopior och är aktiv med projektscope i alla tre B-kopior. Använd separata provkopior för lässpärren och för själva skillkontrollen.
+
+| Historisk kontroll av `flaggaRattning` | Ändrade filer | Flaggor | Maskinellt utfall |
+| --- | --- | --- | --- |
+| `b2f40a1` → `15a11ad` | `src/pris.ts` | Inga | Godkänd |
+| `b2f40a1` → `b2f40a1` | Inga | `INGEN_ANDRING_I_MALFIL` | Underkänd |
+
+Rättningsbedömaren läste två avgränsade historiska arkiv och återanvände de tidigare ordinarie och dolda testutfallen. De 14 arkiverade testfilerna var byteidentiska mellan versionerna. Tabellen redovisar verktygets utfall på historisk kod. Förproven startade inga agenter. Den ordinarie arbetskopian klarade dessutom 45 enhets- och integrationstester samt Git-indexets integritetskontroll på nytt. [Individuella resultat](steg-6.json)

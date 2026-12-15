@@ -75,22 +75,22 @@ Matkassen, ett kursprojekt i TypeScript på Node.js med ett API och ett beställ
 
 ## 6. UTVÄRDERING AV AGENTEN – SIDA 9
 
-- **Uppgiften ord för ord.** Ej genomfört ännu – steg 6.
-- **Två varianter med och utan skill.** Ej genomfört ännu – steg 6.
-- **Minst tre körningar per variant.** Ej genomfört ännu – steg 6.
-- **Kriterier för form, innehåll och väg.** Ej genomfört ännu – steg 6.
-- **Godkända resultat per kriterium med skill.** Ej genomfört ännu – steg 6.
-- **Godkända resultat per kriterium utan skill.** Ej genomfört ännu – steg 6.
-- **Körningar, tid och kostnad.** Ej genomfört ännu – steg 6.
-- **En underkänd körning.** Ej genomfört ännu – steg 6.
-- **Ett granskat sessionsspår.** Ej genomfört ännu – steg 6.
-- **Beslut om skillens värde och agentens självständighet.** Ej genomfört ännu – steg 6.
-- **VG: minst fem rättningsförsök med dolt test.** Ej genomfört ännu – steg 6.
-- **Godkända körningar och flaggade ändringar.** Ej genomfört ännu – steg 6.
+- **Uppgiften ord för ord.** Uppdrag för testdata och historisk momsrättning i [låst protokoll](../matning/protokoll.json).
+- **Två varianter med och utan skill.** Lokalt App Server-prov visade att skillen saknas i A och är aktiv i B. [Körbevis](matresultat/steg-6-bevis.md#arbetskopior-och-skill)
+- **Minst tre körningar per variant.** Försöken är förberedda. Modellturer återstår eftersom 0 kr i extra kostnad inte kunde säkerställas. [Mätstatus](matning.md#resultat-och-kostnadsgräns)
+- **Kriterier för form, innehåll och väg.** Fastställda före försöken och provade med en lokal verifieringsfixtur. [Protokoll](../matning/protokoll.json) · [Bedömarkod](../matning/bedom.mjs)
+- **Godkända resultat per kriterium med skill.** Ej tillgängliga med noll startade agentförsök. [Mätfil](matresultat/steg-6.json)
+- **Godkända resultat per kriterium utan skill.** Ej tillgängliga med noll startade agentförsök. [Mätfil](matresultat/steg-6.json)
+- **Körningar, tid och kostnad.** Noll modellturer. Modellkostnad och tider per agentförsök är ej tillgängliga. Lokala körbevis redovisas separat. [Körbevis](matresultat/steg-6-bevis.md)
+- **En underkänd körning.** Kräver ett verkligt agentutfall enligt det förregistrerade protokollet.
+- **Ett granskat sessionsspår.** Förkontrollens App Server-spår finns. Autentiskt agentspår återstår. [Förkontroll](../matning/spar/forprov.json)
+- **Beslut om skillens värde och agentens självständighet.** Faktiskt värde kräver A/B-mätning. [Förslag för teamet](matning.md#förslag-till-arbetssätt-i-ett-team-på-fem)
+- **VG med minst fem rättningsförsök med dolt test.** Testet är kvalificerat med två röda och två gröna prov mot historiska versioner. De fem agentförsöken återstår. [Historisk kalibrering](matresultat/steg-6-bevis.md#historisk-kalibrering)
+- **Godkända körningar och flaggade ändringar.** Diffkontrollen är provad med lokala fixturer. Kandidatdiffar behöver mätas och granskas. [Bedömare](../matning/bedom.mjs)
 
 ## ARBETSSÄTT I TEAM
 
-- **Första steget i ett team på fem personer.** Ej genomfört ännu – steg 6 och slutreflektion.
-- **Vad som bör vänta.** Ej genomfört ännu – steg 6 och slutreflektion.
-- **Vad som bör mätas och hur ofta.** Ej genomfört ännu – steg 6 och slutreflektion.
-- **Vad som skulle förbättras med ytterligare en vecka.** Ej genomfört ännu – steg 6 och slutreflektion.
+- **Första steget i ett team på fem personer.** Koppla risker och krav till snabba kvalitetsgrindar och inför roterande granskning. [Teamförslag](matning.md#förslag-till-arbetssätt-i-ett-team-på-fem)
+- **Vad som bör vänta.** Bred mutationstestning och extern agentutvärdering tills basgrindar, mätmiljö och kostnadsskydd kan verifieras. [Teamförslag](matning.md#förslag-till-arbetssätt-i-ett-team-på-fem)
+- **Vad som bör mätas och hur ofta.** Grindutfall och körtid per PR, risk- och karantänmått varje vecka och agentmått per serie. [Teamförslag](matning.md#förslag-till-arbetssätt-i-ett-team-på-fem)
+- **Vad som skulle förbättras med ytterligare en vecka.** Integrera steg 5, verifiera valda regressioner och karantänåtgärder och slutför den förregistrerade agentserien. Studenten tar ställning till prioriteringen. [Teamförslag](matning.md#förslag-till-arbetssätt-i-ett-team-på-fem)

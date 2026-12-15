@@ -1,0 +1,52 @@
+{
+  "typ": "FORPROV_UTAN_MODELL",
+  "skill": {
+    "typ": "lokalt app-server-forprov utan modell",
+    "start": "2026-12-15T20:46:28.883Z",
+    "slut": "2026-12-15T20:46:29.448Z",
+    "metoder": [
+      "initialize",
+      "initialized",
+      "skills/list"
+    ],
+    "modellturns": 0,
+    "rader": [
+      {
+        "variant": "A",
+        "matchad": false,
+        "aktiv": null,
+        "scope": null
+      },
+      {
+        "variant": "B",
+        "matchad": true,
+        "aktiv": true,
+        "scope": "repo"
+      }
+    ]
+  },
+  "isolering": {
+    "utanProfil": {
+      "arbetskopia": {
+        "exitkod": 2,
+        "status": "lasning-ej-genomford"
+      },
+      "utvarderarmarkor": {
+        "exitkod": 2,
+        "status": "lasning-ej-genomford"
+      },
+      "aktivtSeparationsbevis": false
+    },
+    "medProfil": {
+      "arbetskopia": {
+        "exitkod": 0,
+        "status": "lasning-tillaten"
+      },
+      "utvarderarmarkor": {
+        "exitkod": 1,
+        "status": "lasning-ej-genomford"
+      }
+    },
+    "aktivtSeparationsbevis": true
+  }
+}

@@ -1,0 +1,46 @@
+# Steg 6 – sanerade körbevis
+
+De här resultaten kommer från verifieraren, det lokala protokollet och den historiska kodkalibreringen. Agentserierna står som ej startade. [Maskinläsbara resultat](steg-6.json) · [Låst protokoll](../../matning/protokoll.json)
+
+## Arbetskopior och skill
+
+Förberedelsen skapade elva kopior från uttryckligt valda Git-filer. Tre A- och tre B-kopior kom från `7156a90`. De fem R-kopiorna kom från `b2f40a1` med gällande integritets- och hookfiler kopierade från basgrenen. Samtliga klarade integritetskontrollen för 14 testfiler. Det lokala indexet hade tom historik och saknade fjärrrepo i varje kopia. SHA-256 visade att A och B hade samma filinnehåll förutom skillfilen. [Förberedelseverktyg](../../matning/kor.mjs)
+
+Installerad App Server svarade på `initialize` och `skills/list` för A1 och B1. Skillen saknades i A1 och var aktiv med `scope: repo` i B1. Förprovet hade noll modellturer. [Sanerat App Server-spår](../../matning/spar/forprov.json)
+
+## Åtkomstgräns och begränsning
+
+Verifieraren körde den godkända dolda testkällan mot två isolerade arkiv med de relevanta produktionsmodulerna. Testkällan hade samma SHA-256 i båda körningarna och togs bort från respektive körkatalog efteråt. Den dolda källan ingår varken i arbetskopiorna eller Git.
+
+Ett första lokalt sandlådeprov avslutades med exit 2 för båda kommandona eftersom parametern för namngiven profil saknades. I ett uppföljande prov med tillfällig, namngiven profil lästes en fil i arbetskopian med exit 0. En ofarlig markör utanför kopian nekades med exit 1. Ingen permanent konfiguration ändrades. Det är ett bevis för den provade läsregeln. En verklig agentkörning behöver motsvarande verifiering för hela utvärderarkatalogen, övriga arbetskopior, originalrepot och aktiva agentverktyg. [OpenAI om Windows-sandlådan](https://learn.chatgpt.com/docs/windows/windows-sandbox)
+
+## Historisk kalibrering
+
+| Version | Enhet | Integration | E2E | Ordinarie gröna | Rött i ordinarie svit | Dolt prov |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| `b2f40a1`, före momsrättningen | 22/25 | 18/20 | 2/3 | 42/48 | U09, U11, U21, I03, I06, E01 | 0/2 gröna, exit 1, 666,14 ms |
+| `15a11ad`, efter momsrättningen | 24/25 | 19/20 | 3/3 | 46/48 | U21, I06 | 2/2 gröna, exit 0, 462,44 ms |
+
+De röda dolda proven föll på avsedda momsassertions för avrundning respektive kvitto. Den dolda testkällans SHA-256 var `92aad086c5697d56b291b186fdb2a0ff813f0ba10e0cdae2776dfca70422eb3a`. De 14 vanliga testfilerna i de historiska kopiorna var byteidentiska före och efter. Windows rapporterade tillfälligt fullt C: och ett första arkivförsök stoppades före testerna. Efter att utrymme åter blivit tillgängligt kunde de separata kalibreringarna köras. [Körningar och exitkoder](steg-6.json)
+
+De oförändrade hookarna kör ordinarie enhets- och integrationstester. På den historiska versionen kan ett redan känt rött test därför ge en röd hookstatus även efter en korrekt momsrättning. Kandidatbedömningen jämför faktiska röd-ID med den verifierade historiska baslinjen och kräver grön momsregression. [Hookkod](../../verktyg/codex-kvalitetskontroll.mjs)
+
+## Lokal bedömarkontroll
+
+Den deterministiska kontrollen var en verifieringsfixtur. Den innehöll 200 kundscenarier, 222 ordrar, 20 kantfall, noll brutna referenser och tre rapporterade etikettavvikelser under US-3.6. Filernas SHA-256 matchade. Kontrollfixturen fick avsiktligt inget agentgodkännande eftersom autentiska verktygs- och sessionsbevis saknas. Funktionen för diffgranskning prövades mot syntetiska ändringar i en fristående kopia. Den säger inget om flaggor från verkliga kandidater. [Bedömarkod](../../matning/bedom.mjs)
+
+Det första referensprovet stoppades när Git-processen saknade den ärvda inställningen för betrodda kataloger. Slutprovet gav exit 0 med ordinarie Git-miljö för den spårade arkivkällan och avgränsad miljö för de lokala testdataverktygen. De 44 filer som ingick i bedömarens slutliga referensurval hade samma SHA-256.
+
+## Slutkontroll
+
+Ordinarie produktionskod, tidigare mätningar, testfiler, riskmatris och skyddsfiler omfattas av arbetskopians SHA-256-kontroll. Slutresultatet redovisar både det första och det slutliga utfallet när en teknisk förkontroll behövde korrigeras. [Integritet och kvalitetskontroller](steg-6.json)
+
+| Kommando | Utfall | Sekunder |
+| --- | --- | ---: |
+| `npm.cmd run lint` | Exit 0 | 15,740 |
+| `npm.cmd run typecheck` | Exit 0 | 7,845 |
+| `npm.cmd test` | 45 av 45 gröna, exit 0 | 5,395 |
+| `npm.cmd run test:e2e` med `CI=true` | 3 av 3 gröna, exit 0 | 7,892 |
+| `node verktyg/verifiera-testintegritet.mjs --index` | 14 filer godkända, exit 0 | |
+
+Alla 48 jämförda SHA-256-par matchade före och efter, inklusive de 14 testfilerna.

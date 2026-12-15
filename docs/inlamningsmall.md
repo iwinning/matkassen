@@ -51,15 +51,15 @@ Matkassen, ett kursprojekt i TypeScript på Node.js med ett API och ett beställ
 
 ## 4. KAN TESTERNA FALLERA? – SIDA 7
 
-- **Tester som inte kunde fallera eller hade fel facit.** Ej genomfört ännu – steg 4.
-- **Hur bristerna upptäcktes och rättades.** Ej genomfört ännu – steg 4.
+- **Tester som inte kunde fallera eller hade fel facit.** Historiken visar exempel på en villkorlig assertion, ett test av den egna mocken, ytlig kvittokontroll och felaktigt eller otillräckligt prisfacit. [Historisk granskning](steg-4-testkvalitet.md#tidigare-svaga-tester)
+- **Hur bristerna upptäcktes och rättades.** Studenten införde 2B-patchen i `26e00ad`. Steg 4 kombinerar de röda proven från steg 2 med nya, riktade röda och återställda gröna prov. [Bevismatris](steg-4-falleringsbevis.md)
 - **Mutationspoäng före.** 46,43 % för `src/pris.ts`. 26 upptäckta och 27 överlevande. [Stryker-resultat](baslinje.md#12-mutationstestning)
-- **Mutationspoäng efter.** Ej genomfört ännu – steg 4.
-- **Kvarvarande överlevande mutationer.** För läget före förändringarna finns [baslinjens mutationstabell](baslinje.md#12-mutationstestning). Ej genomfört ännu för kvarvarande mutationer efter arbete i steg 4.
-- **En överlevande mutation som lämnats och varför.** Ej genomfört ännu – steg 4.
-- **Instabila tester och andelen röda körningar.** Med 20 körningar per helfil blev andelen röda `avisering.test.ts` 25 %, `betalning.test.ts` 10 %, `kundregister.test.ts` 0 %. Det isolerade registerprovet fick 100 % röda körningar. [Upprepade tester](baslinje.md#13-instabila-tester)
-- **Orsak, bevis och åtgärd.** Felobservationer och hypoteser från steg 0 finns i [baslinjen](baslinje.md#13-instabila-tester). Ej genomfört ännu för verifierade orsaker och åtgärder i steg 4.
-- **Karantän med orsak, ansvarig och senaste åtgärdsdatum.** Ej genomfört ännu – steg 4.
+- **Mutationspoäng efter.** 81,25 % i steg 2 och steg 4. Det är 52 av 64 och +34,82 procentenheter från baslinjen. Koden, testsviten och antalet poänggrundande mutanter förändrades sedan baslinjen. [Jämförelse](steg-4-testkvalitet.md#mutationstestning)
+- **Kvarvarande överlevande mutationer.** Nio överlevande och tre utan täckning i `src/pris.ts`. Analysen kopplar varje överlevare till befintligt testurval, risk och åtgärd. [Analys](steg-4-testkvalitet.md)
+- **En överlevande mutation som lämnats och varför.** Den exakta gränsen 100 % kan bevakas eftersom dagens rabattkoder använder 10, 15 eller 20 %. Ett framtida sådant rabattvärde motiverar ett gränsprov. [Motivering](steg-4-testkvalitet.md)
+- **Instabila tester och andelen röda körningar.** I steg 4 föll avisering i 4/20, betalning i 6/20 och registret i 0/20 helfiler. Kunduppslag och antal föll i 20/20 isolerade körningar vardera. [Mätfil](matresultat/steg-4.json)
+- **Orsak, bevis och åtgärd.** Styrd väntetid och betalningsslump samt isolering och ändrad registerordning prövar de tre orsakerna var för sig. [Diagnos](karantan.md)
+- **Karantän med orsak, ansvarig och senaste åtgärdsdatum.** Testfallen ligger i den separata sviten med återinförandevillkor. Föreslagen ansvarig och ett åtgärdsdatum ska bekräftas av studenten. [Karantän](karantan.md)
 
 ## 5. INCIDENTANALYS – SIDA 8
 

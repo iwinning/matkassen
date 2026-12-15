@@ -66,15 +66,15 @@ Checklistan bygger på de tillhandahållna kursinstruktionerna. G/VG markerar ge
 | G/VG | Åtkomst, lagringstid och borttagning | 3 | Genomfört | [Åtkomst och gallring](dataskydd.md#åtkomst-förvaring-och-radering) | Den dokumenterade gallringen är manuell. | Nej |
 | G/VG | Agentens behörigheter och bevis på lässkydd | 3 | Verifierat | [Isolerat läsprov](matresultat/steg-3-bevis.md#lässkydd) | Nekat i installerad Codex CLI. Aktivering i den ordinarie VS Code-sessionen är obevisad. | Nej |
 | G/VG | Återanvändbar Codex-skill för testdata | 3 | Verifierat | [Projektskill](../.agents/skills/matkassen-testdata/SKILL.md) · [Praktiskt prov](matresultat/steg-3-bevis.md#codex-skill) | Projektupptäckt och körning med aktiv hook verifierades i installerad Codex. | Nej |
-| G/VG | Tester som inte kunde fallera eller hade fel facit | 4 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 4. | Ja |
-| G/VG | Hur bristerna upptäcktes och rättades | 4 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 4. | Nej |
+| G/VG | Tester som inte kunde fallera eller hade fel facit | 4 | Verifierat | [Historisk granskning](steg-4-testkvalitet.md#tidigare-svaga-tester) | Studenten granskar motiveringarna som kursunderlag. | Ja |
+| G/VG | Hur bristerna upptäcktes och rättades | 4 | Verifierat | [Analys](steg-4-testkvalitet.md#tidigare-svaga-tester) · [Falleringsbevis](steg-4-falleringsbevis.md) | Matrisen visar historiska och nya röda samt återställda gröna prov. | Nej |
 | G/VG | Mutationspoäng före | 0 (underlag för 4) | Verifierat | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Ingen för före-värdet. | Nej |
-| G/VG | Mutationspoäng efter | 4 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 4. | Nej |
-| G/VG | Kvarvarande överlevande mutationer | 4 | Pågående | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Före-underlag finns. Slutför frågan med eget bevis i steg 4. | Nej |
-| G/VG | En överlevande mutation som lämnats och varför | 4 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 4. | Ja |
+| G/VG | Mutationspoäng efter | 4 | Verifierat | [Mätning](steg-4-testkvalitet.md#mutationstestning) | 81,25 % med samma mutationsunderlag som i steg 2. | Nej |
+| G/VG | Kvarvarande överlevande mutationer | 4 | Verifierat | [Analys](steg-4-testkvalitet.md) | Nio överlevare och tre mutanter utan täckning. | Nej |
+| G/VG | En överlevande mutation som lämnats och varför | 4 | Genomfört | [Analys](steg-4-testkvalitet.md) | Gränsen exakt 100 % bedöms utifrån nuvarande rabattkoder. | Ja |
 | G/VG | Instabila tester och andelen röda körningar | 0 (underlag för 4) | Verifierat | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Ingen för före-värdet. | Nej |
-| G/VG | Orsak, bevis och åtgärd | 4 | Pågående | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Före-underlag finns. Slutför frågan med eget bevis i steg 4. | Ja |
-| G/VG | Karantän med orsak, ansvarig och senaste åtgärdsdatum | 4 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 4. | Ja |
+| G/VG | Orsak, bevis och åtgärd | 4 | Verifierat | [Diagnos](karantan.md) · [Mätningar](matresultat/steg-4.json) | Studenten inför och mäter eventuella testrättningar. | Ja |
+| G/VG | Karantän med orsak, ansvarig och senaste åtgärdsdatum | 4 | Pågående | [Karantän](karantan.md) | Studenten bekräftar ansvarig och sista åtgärdsdatum. | Ja |
 | G/VG | Tidslinje med tidpunkt, tjänst, händelse och korrelations-id | 5 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 5. | Nej |
 | G/VG | Minst tre hypoteser | 5 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 5. | Ja |
 | G/VG | Vad som bekräftar och avfärdar varje hypotes | 5 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 5. | Ja |

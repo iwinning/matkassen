@@ -63,15 +63,15 @@ Matkassen, ett kursprojekt i TypeScript på Node.js med ett API och ett beställ
 
 ## 5. INCIDENTANALYS – SIDA 8
 
-- **Tidslinje med tidpunkt, tjänst, händelse och korrelations-id.** Listjobbet, de sju orderkedjorna och kundtjänstens uppslag är källkopplade. [Tidslinje](steg-5-incidentanalys.md#tidslinje-med-korrelations-id) · [Mätfil](matresultat/steg-5.json)
-- **Minst tre hypoteser.** Fyra hypoteser prövades mot incidentloggarna och den reproducerade tidsgränsen. [Hypoteser](steg-5-incidentanalys.md#hypoteser)
-- **Vad som bekräftar och avfärdar varje hypotes.** Tidsgränser, betalningsreferenser, orderuppslag och loggar före och efter omstart visar respektive utfall. [Bevis](steg-5-incidentanalys.md#hypoteser)
-- **Minst ett avfärdat spår.** Alla sju berörda beställningar debiterades. Två slutliga betalningsavbrott hörde till andra anrop. [Hypotes H2](steg-5-incidentanalys.md#hypoteser)
-- **Verifierad grundorsak.** Listjobbet kördes kl. 00.00 i Stockholm. Ordertjänstens UTC-gräns inföll kl. 01.00 svensk tid. [Grundorsak](steg-5-incidentanalys.md#grundorsak-och-reproduktion)
+- **Tidslinje med tidpunkt, tjänst, händelse och korrelations-id.** Listjobbet, de sju orderkedjorna och kundtjänstens uppslag är källkopplade. [Tidslinje](incident.md#tidslinje-med-korrelations-id) · [Mätfil](matresultat/steg-5.json)
+- **Minst tre hypoteser.** Fyra hypoteser prövades mot incidentloggarna och den reproducerade tidsgränsen. [Hypoteser](incident.md#hypoteser)
+- **Vad som bekräftar och avfärdar varje hypotes.** Tidsgränser, betalningsreferenser, orderuppslag och loggar före och efter omstart visar respektive utfall. [Bevis](incident.md#hypoteser)
+- **Minst ett avfärdat spår.** Alla sju berörda beställningar debiterades. Två slutliga betalningsavbrott hörde till andra anrop. [Hypotes H2](incident.md#hypoteser)
+- **Verifierad grundorsak.** Listjobbet kördes kl. 00.00 i Stockholm. Ordertjänstens UTC-gräns inföll kl. 01.00 svensk tid. [Grundorsak](incident.md#grundorsak-och-reproduktion)
 - **Hur felet återskapades.** I en isolerad API-körning gav loggarnas listtid 44 beställningar och en fördröjd läsning 51. [Reproduktionsbevis](matresultat/steg-5-bevis.md)
-- **Regressionstest och motivering av testnivå.** Förslaget I21 provar köpgränsen och plocklistan via HTTP i CET och CEST, inklusive utebliven betalning vid avslag. [Testförslag](steg-5-incidentanalys.md#förslag-till-regressionstest)
-- **Uppdatering av riskmatrisen.** Förslaget preciserar R1 och höjer R2 till 9 P1. Den historiska matrisen och R13 bevaras. [Matrisförslag](steg-5-incidentanalys.md#förslag-till-uppdaterad-riskmatris)
-- **Filer och commit.** Underlaget finns på `feature/steg-5-incidentanalys` med `7156a90` som bas. Sessionsloggen länkar rapport och körbevis. [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md)
+- **Regressionstest och motivering av testnivå.** U26 och U27 provar bryttiden i CET och CEST på enhetsnivå. I21 verifierar HTTP 409, betalning, avisering och plocklistans innehåll vid gränsen. Studenten applicerar patchen och dokumenterar rött utfall före rättning. [Patch](../Matkassen-5-regression.patch) · [Isolerat körbevis och procedur](steg-5-regression.md)
+- **Uppdatering av riskmatrisen.** R2 höjdes från 6 till 9 P1 efter godkännande. [Riskmatris](teststrategi.md#riskmatris) · [Incidentunderlag](incident.md#uppföljning-i-riskmatrisen)
+- **Filer och commit.** Underlaget finns på `feature/steg-5-incidentanalys` med `7156a90` som bas. [Incidentrapport](incident.md) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md)
 
 ## 6. UTVÄRDERING AV AGENTEN – SIDA 9
 

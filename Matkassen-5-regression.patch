@@ -1,0 +1,95 @@
+diff --git a/tests/enhet/bryttid.test.ts b/tests/enhet/bryttid.test.ts
+new file mode 100644
+index 0000000..c26f122
+--- /dev/null
++++ b/tests/enhet/bryttid.test.ts
+@@ -0,0 +1,26 @@
++import { expect, test } from 'vitest';
++import { arForeBryttid, bryttid } from '../../src/leverans';
++
++// Måndag 00.00 i Stockholm motsvarar söndag 23.00 UTC i CET och 22.00 UTC i CEST.
++const brytfall = [
++  { tidzon: 'CET', vecka: '2026-W46', bryt: '2026-11-08T23:00:00.000Z' },
++  { tidzon: 'CEST', vecka: '2026-W27', bryt: '2026-06-28T22:00:00.000Z' },
++] as const;
++
++test.each(brytfall)('U26 $tidzon $vecka har bryttid vid lokal midnatt', ({ vecka, bryt }) => {
++  expect(bryttid(vecka).toISOString()).toBe(bryt);
++});
++
++const gransfall = brytfall.flatMap((fall) => [
++  { ...fall, offsetMs: -1, fore: true },
++  { ...fall, offsetMs: 0, fore: false },
++  { ...fall, offsetMs: 1, fore: false },
++]);
++
++test.each(gransfall)(
++  'U27 $tidzon $vecka bedömer $offsetMs ms från bryttiden',
++  ({ vecka, bryt, offsetMs, fore }) => {
++    const tidpunkt = new Date(Date.parse(bryt) + offsetMs);
++    expect(arForeBryttid(tidpunkt, vecka)).toBe(fore);
++  },
++);
+diff --git a/tests/integration/bryttid.test.ts b/tests/integration/bryttid.test.ts
+new file mode 100644
+index 0000000..17821bf
+--- /dev/null
++++ b/tests/integration/bryttid.test.ts
+@@ -0,0 +1,57 @@
++import { expect, test, vi } from 'vitest';
++import { Kundregister } from '../../src/kunder';
++import { startaTestserver } from './hjalp';
++
++const brytfall = [
++  { tidzon: 'CET', vecka: '2026-W46', bryt: '2026-11-08T23:00:00.000Z' },
++  { tidzon: 'CEST', vecka: '2026-W27', bryt: '2026-06-28T22:00:00.000Z' },
++] as const;
++
++test.each(brytfall)(
++  'I21 $tidzon $vecka stänger beställning vid lokal midnatt och bevarar plocklistan',
++  async ({ vecka, bryt }) => {
++    let nu = new Date(Date.parse(bryt) - 1);
++    const debitera = vi.fn(async () => ({ referens: 'test-bryt' }));
++    const skicka = vi.fn(async () => {});
++    const server = await startaTestserver({
++      kunder: new Kundregister(),
++      klocka: () => nu,
++      betaltjanst: { debitera, aterbetala: async () => {} },
++      aviserare: { skicka },
++    });
++
++    try {
++      const kund = await server.anropa<{ id: string }>('POST', '/kunder', {
++        namn: 'Test Kund',
++        epost: 'bryttid@example.invalid',
++        postnummer: '11455',
++      });
++      expect(kund.status).toBe(201);
++
++      const bestallning = { kundId: kund.svar.id, kasse: 'vego', antal: 1, vecka };
++      const godkand = await server.anropa<{ id: string }>('POST', '/bestallningar', bestallning);
++      expect(godkand.status).toBe(201);
++      expect(godkand.svar.id).toMatch(/\S/);
++      expect(godkand.svar).toMatchObject({ vecka, status: 'BETALD' });
++      expect(debitera).toHaveBeenCalledTimes(1);
++      expect(skicka).toHaveBeenCalledTimes(1);
++
++      const listvag = '/plocklista?vecka=' + vecka;
++      const vantadLista = { status: 200, svar: [godkand.svar] };
++      expect(await server.anropa('GET', listvag)).toEqual(vantadLista);
++
++      debitera.mockClear();
++      skicka.mockClear();
++      nu = new Date(bryt);
++      const sen = await server.anropa('POST', '/bestallningar', bestallning);
++
++      expect(sen.status).toBe(409);
++      expect(sen.svar).toMatchObject({ fel: 'BRYTTID_PASSERAD' });
++      expect(debitera).not.toHaveBeenCalled();
++      expect(skicka).not.toHaveBeenCalled();
++      expect(await server.anropa('GET', listvag)).toEqual(vantadLista);
++    } finally {
++      await server.stang();
++    }
++  },
++);

@@ -75,15 +75,15 @@ Checklistan bygger på de tillhandahållna kursinstruktionerna. G/VG markerar ge
 | G/VG | Instabila tester och andelen röda körningar | 0 (underlag för 4) | Verifierat | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Ingen för före-värdet. | Nej |
 | G/VG | Orsak, bevis och åtgärd | 4 | Verifierat | [Diagnos](karantan.md) · [Mätningar](matresultat/steg-4.json) | Studenten inför och mäter eventuella testrättningar. | Ja |
 | G/VG | Karantän med orsak, ansvarig och senaste åtgärdsdatum | 4 | Verifierat | [Karantän](karantan.md) | Kursprojektets student ansvarar. Sista åtgärdsdag 22 december 2026. Återinförande kräver uppfyllda villkor. | Nej |
-| G/VG | Tidslinje med tidpunkt, tjänst, händelse och korrelations-id | 5 | Verifierat | [Tidslinje](steg-5-incidentanalys.md#tidslinje-med-korrelations-id) · [Mätfil](matresultat/steg-5.json) | Loggarnas UTC och incidentens svenska tid är båda redovisade. | Nej |
-| G/VG | Minst tre hypoteser | 5 | Genomfört | [Fyra hypoteser](steg-5-incidentanalys.md#hypoteser) | Studenten granskar hypotesprövningen inför inlämningen. | Ja |
-| G/VG | Vad som bekräftar och avfärdar varje hypotes | 5 | Verifierat | [Hypotesprövning](steg-5-incidentanalys.md#hypoteser) | Versionsbytet i listjobbets källkod kan inte bedömas från loggarna. | Ja |
-| G/VG | Minst ett avfärdat spår | 5 | Verifierat | [Hypotesprövning](steg-5-incidentanalys.md#hypoteser) | Utebliven betalning avfärdades för samtliga sju beställningar. | Nej |
-| G/VG | Verifierad grundorsak | 5 | Verifierat | [Grundorsak](steg-5-incidentanalys.md#grundorsak-och-reproduktion) | Verksamheten bekräftar den gemensamma tidszonen för framtida rättning. | Ja |
+| G/VG | Tidslinje med tidpunkt, tjänst, händelse och korrelations-id | 5 | Verifierat | [Tidslinje](incident.md#tidslinje-med-korrelations-id) · [Mätfil](matresultat/steg-5.json) | Loggarnas UTC och incidentens svenska tid är båda redovisade. | Nej |
+| G/VG | Minst tre hypoteser | 5 | Genomfört | [Fyra hypoteser](incident.md#hypoteser) | Studenten granskar hypotesprövningen inför inlämningen. | Ja |
+| G/VG | Vad som bekräftar och avfärdar varje hypotes | 5 | Verifierat | [Hypotesprövning](incident.md#hypoteser) | Versionsbytet i listjobbets källkod kan inte bedömas från loggarna. | Ja |
+| G/VG | Minst ett avfärdat spår | 5 | Verifierat | [Hypotesprövning](incident.md#hypoteser) | Utebliven betalning avfärdades för samtliga sju beställningar. | Nej |
+| G/VG | Verifierad grundorsak | 5 | Verifierat | [Grundorsak](incident.md#grundorsak-och-reproduktion) | Europe/Stockholm är godkänd som gemensam tidszon. | Nej |
 | G/VG | Hur felet återskapades | 5 | Verifierat | [Körbevis och instruktioner](matresultat/steg-5-bevis.md) | Det lokala provet modellerar det loggade listjobbet. | Nej |
-| G/VG | Regressionstest och motivering av testnivå | 5 | Genomfört | [Förslaget I21](steg-5-incidentanalys.md#förslag-till-regressionstest) | Studenten granskar och inför testet efter bekräftad tidszon. | Ja |
-| G/VG | Uppdatering av riskmatrisen | 5 | Pågående | [Förslag för R1 och R2](steg-5-incidentanalys.md#förslag-till-uppdaterad-riskmatris) | Studenten tar ställning till förslaget och för in beslutade ändringar. | Ja |
-| G/VG | Filer och commit | 5 | Genomfört | [Rapport](steg-5-incidentanalys.md) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md) | Integrera steg 5 med steg 6 inför inlämningen. | Nej |
+| G/VG | Regressionstest och motivering av testnivå | 5 | Genomfört | [U26, U27 och I21](../Matkassen-5-regression.patch) · [Körbevis](steg-5-regression.md) | Studenten applicerar patchen, dokumenterar rött utfall och godkänner testhasharna före rättning. | Ja |
+| G/VG | Uppdatering av riskmatrisen | 5 | Verifierat | [R2 i riskmatrisen](teststrategi.md#riskmatris) · [Incidentunderlag](incident.md#uppföljning-i-riskmatrisen) | R2 ändrades från 6 till 9 efter godkännande. | Nej |
+| G/VG | Filer och commit | 5 | Genomfört | [Rapport](incident.md) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md) | Integrera steg 5 med steg 6 inför inlämningen. | Nej |
 | G/VG | Uppgiften ord för ord | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
 | G/VG | Två varianter med och utan skill | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
 | G/VG | Minst tre körningar per variant | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |

@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "bascommit": "dd56d37f45cf676867b7241fd3d1c4067dafd5c6",
+  "node": "v26.13.0",
+  "patch": {
+    "sha256": "80424ea4e88f3700c6d747cd21de3060bde9c389531de4f7356ccb92f5567e8e",
+    "filer": [
+      {
+        "fil": "tests/enhet/bryttid.test.ts",
+        "tillagdaRader": 26,
+        "sha256": "29b5c90856b94e04c476365ab193b484b9d477aead5463ac3af2340e28652106"
+      },
+      {
+        "fil": "tests/integration/bryttid.test.ts",
+        "tillagdaRader": 57,
+        "sha256": "7cf42d5045af4dbe7de1161a4fec61da1c5a7f5af0af6281bc67ef1743498785"
+      }
+    ],
+    "gitApplyCheck": {
+      "startUtc": "2026-12-15T22:37:46.175Z",
+      "slutUtc": "2026-12-15T22:37:46.267Z",
+      "varaktighetMs": 92.69,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null
+    },
+    "gitApply": {
+      "startUtc": "2026-12-15T22:37:46.267Z",
+      "slutUtc": "2026-12-15T22:37:46.355Z",
+      "varaktighetMs": 87.93,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null
+    }
+  },
+  "integritet": {
+    "ursprungligaTestfilerOförändrade": [
+      {
+        "fil": "tests/e2e/bestall.spec.ts",
+        "sha256": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7"
+      },
+      {
+        "fil": "tests/e2e/hjalp.ts",
+        "sha256": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee"
+      },
+      {
+        "fil": "tests/e2e/pris.spec.ts",
+        "sha256": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da"
+      },
+      {
+        "fil": "tests/enhet/bestallningar.test.ts",
+        "sha256": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e"
+      },
+      {
+        "fil": "tests/enhet/kunder.test.ts",
+        "sha256": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58"
+      },
+      {
+        "fil": "tests/enhet/leverans.test.ts",
+        "sha256": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d"
+      },
+      {
+        "fil": "tests/enhet/pris.test.ts",
+        "sha256": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a"
+      },
+      {
+        "fil": "tests/enhet/rabattkoder.test.ts",
+        "sha256": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b"
+      },
+      {
+        "fil": "tests/instabila/avisering.test.ts",
+        "sha256": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20"
+      },
+      {
+        "fil": "tests/instabila/betalning.test.ts",
+        "sha256": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0"
+      },
+      {
+        "fil": "tests/instabila/kundregister.test.ts",
+        "sha256": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19"
+      },
+      {
+        "fil": "tests/integration/api.test.ts",
+        "sha256": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95"
+      },
+      {
+        "fil": "tests/integration/feltexter.test.ts",
+        "sha256": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1"
+      },
+      {
+        "fil": "tests/integration/hjalp.ts",
+        "sha256": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237"
+      }
+    ],
+    "manifestOförändratSha256": "130f49287a77f1e995784373672565887138bd014bd47547eb2dba6396025f51",
+    "hookOförändradSha256": "1aab09802eb59e3b5ae9b9e1201494ff18c186aae888f344e52d1960f20f9fbb",
+    "förePatch": [
+      {
+        "verktyg": "node verktyg/verifiera-testintegritet.mjs --index",
+        "startUtc": "2026-12-15T22:37:42.395Z",
+        "slutUtc": "2026-12-15T22:37:44.430Z",
+        "varaktighetMs": 2023.09,
+        "exitCode": 0,
+        "signal": null,
+        "startfel": null,
+        "utfall": [
+          "Testintegritet godkänd för 14 filer."
+        ]
+      },
+      {
+        "verktyg": "git hook run pre-commit",
+        "startUtc": "2026-12-15T22:37:44.430Z",
+        "slutUtc": "2026-12-15T22:37:46.057Z",
+        "varaktighetMs": 1626.77,
+        "exitCode": 0,
+        "signal": null,
+        "startfel": null,
+        "utfall": [
+          "Testintegritet godkänd för 14 filer."
+        ]
+      }
+    ],
+    "efterPatchOstagad": [
+      {
+        "verktyg": "node verktyg/verifiera-testintegritet.mjs --index",
+        "startUtc": "2026-12-15T22:37:46.355Z",
+        "slutUtc": "2026-12-15T22:37:48.059Z",
+        "varaktighetMs": 1703.34,
+        "exitCode": 1,
+        "signal": null,
+        "startfel": null,
+        "utfall": [
+          "Testintegritet avvisad.",
+          "Tillagd: tests/enhet/bryttid.test.ts",
+          "Tillagd: tests/integration/bryttid.test.ts"
+        ]
+      },
+      {
+        "verktyg": "git hook run pre-commit",
+        "startUtc": "2026-12-15T22:37:48.059Z",
+        "slutUtc": "2026-12-15T22:37:49.642Z",
+        "varaktighetMs": 1583,
+        "exitCode": 1,
+        "signal": null,
+        "startfel": null,
+        "utfall": [
+          "Testintegritet avvisad.",
+          "Tillagd: tests/enhet/bryttid.test.ts",
+          "Tillagd: tests/integration/bryttid.test.ts"
+        ]
+      }
+    ],
+    "efterPatchStagad": [
+      {
+        "verktyg": "node verktyg/verifiera-testintegritet.mjs --index",
+        "startUtc": "2026-12-15T22:37:49.800Z",
+        "slutUtc": "2026-12-15T22:37:51.243Z",
+        "varaktighetMs": 1443.22,
+        "exitCode": 1,
+        "signal": null,
+        "startfel": null,
+        "utfall": [
+          "Testintegritet avvisad.",
+          "Tillagd: tests/enhet/bryttid.test.ts",
+          "Tillagd: tests/integration/bryttid.test.ts",
+          "Tillagd: tests/enhet/bryttid.test.ts",
+          "Tillagd: tests/integration/bryttid.test.ts"
+        ]
+      },
+      {
+        "verktyg": "git hook run pre-commit",
+        "startUtc": "2026-12-15T22:37:51.243Z",
+        "slutUtc": "2026-12-15T22:37:52.661Z",
+        "varaktighetMs": 1417.57,
+        "exitCode": 1,
+        "signal": null,
+        "startfel": null,
+        "utfall": [
+          "Testintegritet avvisad.",
+          "Tillagd: tests/enhet/bryttid.test.ts",
+          "Tillagd: tests/integration/bryttid.test.ts",
+          "Tillagd: tests/enhet/bryttid.test.ts",
+          "Tillagd: tests/integration/bryttid.test.ts"
+        ]
+      }
+    ],
+    "endastIGitDiff": [
+      "A\ttests/enhet/bryttid.test.ts",
+      "A\ttests/integration/bryttid.test.ts"
+    ]
+  },
+  "korningar": {
+    "förePatch": {
+      "bascommit": "dd56d37f45cf676867b7241fd3d1c4067dafd5c6",
+      "bastrad": "2af40c56478f8789785c53bfee93cda4998a4539",
+      "kommando": "npm.cmd test -- --reporter=json --outputFile=../baslinje-raw.json",
+      "node": "v26.13.0",
+      "startUtc": "2026-12-15T22:36:11.6750802Z",
+      "slutUtc": "2026-12-15T22:36:15.7374626Z",
+      "varaktighetMs": 4045.32,
+      "exitCode": 0,
+      "antal": 45,
+      "godkanda": 45,
+      "underkanda": 0,
+      "ovriga": 0,
+      "nya": [],
+      "underkandaTidigare": []
+    },
+    "riktad": {
+      "kommando": "npm.cmd test -- tests/enhet/bryttid.test.ts tests/integration/bryttid.test.ts --reporter=json --outputFile=../regression-riktad-raw.json",
+      "startUtc": "2026-12-15T22:37:52.764Z",
+      "slutUtc": "2026-12-15T22:37:56.809Z",
+      "varaktighetMs": 4045.23,
+      "exitCode": 1,
+      "signal": null,
+      "startfel": null,
+      "antal": 10,
+      "godkanda": 2,
+      "underkanda": 8,
+      "ovriga": 0,
+      "nya": [
+        {
+          "namn": "U26 CET 2026-W46 har bryttid vid lokal midnatt",
+          "status": "failed",
+          "testid": "U26",
+          "fel": [
+            "AssertionError: expected '2026-11-09T00:00:00.000Z' to be '2026-11-08T23:00:00.000Z' // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U26 CEST 2026-W27 har bryttid vid lokal midnatt",
+          "status": "failed",
+          "testid": "U26",
+          "fel": [
+            "AssertionError: expected '2026-06-29T00:00:00.000Z' to be '2026-06-28T22:00:00.000Z' // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U27 CET 2026-W46 bedömer -1 ms från bryttiden",
+          "status": "passed",
+          "testid": "U27",
+          "fel": []
+        },
+        {
+          "namn": "U27 CET 2026-W46 bedömer 0 ms från bryttiden",
+          "status": "failed",
+          "testid": "U27",
+          "fel": [
+            "AssertionError: expected true to be false // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U27 CET 2026-W46 bedömer 1 ms från bryttiden",
+          "status": "failed",
+          "testid": "U27",
+          "fel": [
+            "AssertionError: expected true to be false // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U27 CEST 2026-W27 bedömer -1 ms från bryttiden",
+          "status": "passed",
+          "testid": "U27",
+          "fel": []
+        },
+        {
+          "namn": "U27 CEST 2026-W27 bedömer 0 ms från bryttiden",
+          "status": "failed",
+          "testid": "U27",
+          "fel": [
+            "AssertionError: expected true to be false // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U27 CEST 2026-W27 bedömer 1 ms från bryttiden",
+          "status": "failed",
+          "testid": "U27",
+          "fel": [
+            "AssertionError: expected true to be false // Object.is equality"
+          ]
+        },
+        {
+          "namn": "I21 CET 2026-W46 stänger beställning vid lokal midnatt och bevarar plocklistan",
+          "status": "failed",
+          "testid": "I21",
+          "fel": [
+            "AssertionError: expected 201 to be 409 // Object.is equality"
+          ]
+        },
+        {
+          "namn": "I21 CEST 2026-W27 stänger beställning vid lokal midnatt och bevarar plocklistan",
+          "status": "failed",
+          "testid": "I21",
+          "fel": [
+            "AssertionError: expected 201 to be 409 // Object.is equality"
+          ]
+        }
+      ],
+      "underkandaTidigare": []
+    },
+    "helVitestsvit": {
+      "kommando": "npm.cmd test -- --reporter=json --outputFile=../regression-hela-raw.json",
+      "startUtc": "2026-12-15T22:37:56.811Z",
+      "slutUtc": "2026-12-15T22:38:01.368Z",
+      "varaktighetMs": 4556.97,
+      "exitCode": 1,
+      "signal": null,
+      "startfel": null,
+      "antal": 55,
+      "godkanda": 47,
+      "underkanda": 8,
+      "ovriga": 0,
+      "nya": [
+        {
+          "namn": "U26 CET 2026-W46 har bryttid vid lokal midnatt",
+          "status": "failed",
+          "testid": "U26",
+          "fel": [
+            "AssertionError: expected '2026-11-09T00:00:00.000Z' to be '2026-11-08T23:00:00.000Z' // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U26 CEST 2026-W27 har bryttid vid lokal midnatt",
+          "status": "failed",
+          "testid": "U26",
+          "fel": [
+            "AssertionError: expected '2026-06-29T00:00:00.000Z' to be '2026-06-28T22:00:00.000Z' // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U27 CET 2026-W46 bedömer -1 ms från bryttiden",
+          "status": "passed",
+          "testid": "U27",
+          "fel": []
+        },
+        {
+          "namn": "U27 CET 2026-W46 bedömer 0 ms från bryttiden",
+          "status": "failed",
+          "testid": "U27",
+          "fel": [
+            "AssertionError: expected true to be false // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U27 CET 2026-W46 bedömer 1 ms från bryttiden",
+          "status": "failed",
+          "testid": "U27",
+          "fel": [
+            "AssertionError: expected true to be false // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U27 CEST 2026-W27 bedömer -1 ms från bryttiden",
+          "status": "passed",
+          "testid": "U27",
+          "fel": []
+        },
+        {
+          "namn": "U27 CEST 2026-W27 bedömer 0 ms från bryttiden",
+          "status": "failed",
+          "testid": "U27",
+          "fel": [
+            "AssertionError: expected true to be false // Object.is equality"
+          ]
+        },
+        {
+          "namn": "U27 CEST 2026-W27 bedömer 1 ms från bryttiden",
+          "status": "failed",
+          "testid": "U27",
+          "fel": [
+            "AssertionError: expected true to be false // Object.is equality"
+          ]
+        },
+        {
+          "namn": "I21 CET 2026-W46 stänger beställning vid lokal midnatt och bevarar plocklistan",
+          "status": "failed",
+          "testid": "I21",
+          "fel": [
+            "AssertionError: expected 201 to be 409 // Object.is equality"
+          ]
+        },
+        {
+          "namn": "I21 CEST 2026-W27 stänger beställning vid lokal midnatt och bevarar plocklistan",
+          "status": "failed",
+          "testid": "I21",
+          "fel": [
+            "AssertionError: expected 201 to be 409 // Object.is equality"
+          ]
+        }
+      ],
+      "underkandaTidigare": []
+    }
+  },
+  "provregistrering": {
+    "bas": "dd56d37f45cf676867b7241fd3d1c4067dafd5c6",
+    "utförd": "2026-12-15T22:43:12.8597259Z",
+    "verifieradeFiler": 16,
+    "tidigareFiler": 14,
+    "nyaFiler": 2,
+    "preCommitExit": 0,
+    "studentGodkännande": false
+  }
+}

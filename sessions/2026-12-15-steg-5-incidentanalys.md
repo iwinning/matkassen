@@ -9,3 +9,9 @@ Datum 15 december 2026, Europe/Stockholm. Steg 5 startade på `feature/steg-5-in
 5. Stämde av karantänen för INST-01–INST-05. Kursprojektets student är ansvarig enligt godkännandet, med sista åtgärdsdag 22 december 2026. De befintliga återinförandevillkoren gäller. [Karantän](../docs/karantan.md)
 
 Incidentanalysen och dess underlag finns i [rapporten](../docs/steg-5-incidentanalys.md) och [mätfilen](../docs/matresultat/steg-5.json). Inför inlämningen behöver steg 5 och steg 6 samlas på samma inlämningsunderlag. De autentiska modellförsöken i steg 6 väntar på verifierade kostnadsvillkor.
+
+## Godkänd bryttid och regressionspatch
+
+Studenten godkände Europe/Stockholm för den gemensamma bryttiden och höjde R2 från 6 till 9 P1. Den fullständiga rapporten flyttades till lärarens sökväg `docs/incident.md`. [Incidentrapport](../docs/incident.md) · [Riskmatris](../docs/teststrategi.md#riskmatris)
+
+Patchen med U26, U27 och I21 verifierades i en isolerad kopia av `dd56d37`. Före applicering passerade 45 av 45 Vitest-fall. Med patchen fick de tio nya fallen två gröna och åtta röda utfall. De 45 befintliga fallen passerade fortsatt, och hooken avvisade de två tillagda filerna före hashgodkännande. Huvudarbetskopian innehåller enbart patchförslaget och dokumentationen. Studentens nästa steg är att applicera patchen, dokumentera samma röda fel i den egna arbetskopian och godkänna de två kontrollsummorna före produktionsrättning. [Patch](../Matkassen-5-regression.patch) · [Verifiering och PowerShell-kommandon](../docs/steg-5-regression.md)

@@ -1,0 +1,1103 @@
+{
+  "schemaVersion": 1,
+  "datum": "2026-12-15",
+  "tidszon": "Europe/Stockholm",
+  "enheter": {
+    "körtid": "väggklocksekunder",
+    "procent": "procent",
+    "andelsskillnad": "procentenheter"
+  },
+  "git": {
+    "utgangscommit": "e4629a6d7985ab75fa5fe5e021c70601e7eadd05",
+    "studenttestcommit": "26e00adefef9afc59e236e7544668b29bb9f14cf",
+    "produktionsrattningar": {
+      "frakt": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+      "moms": "15a11ada95de7b9b48617ec8ab01f5d126016235",
+      "dubblett": "e64f361c167a8efbe1a5e6177b0ccff5ce39a310",
+      "avbokning": "64b4e010b0d31736457ed19f53b3e43d5c4d79d2"
+    },
+    "grindcommit": "010aacbc49ad4e94f5d1be962b139fea26b6ab6b",
+    "baslinjecommit": "4c77810fa3801081a5507a46fc1f1a822e919c5c",
+    "gren": "feature/steg-2-kvalitetskontroller",
+    "pr": "https://github.com/iwinning/matkassen/pull/1",
+    "hookshellcommit": "6a85fdf90c99db7ba3abbe10358fe32902ecba87"
+  },
+  "miljo": {
+    "windows": "Windows 10 x64, PowerShell",
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "ci": "Ubuntu, Node 22",
+    "protokoll": "Tre seriella varv: npm test, enhet, integration, E2E. Väggklocka inklusive npm och serverlivscykel. Median av tre. Slutserien kördes med bredare Windows-processbehörighet. Baslinjens första del hade annan processmiljö och möjlig samtidig systemlast."
+  },
+  "studentensTidigareRapport": {
+    "enhet": [
+      21,
+      4
+    ],
+    "integration": [
+      18,
+      2
+    ],
+    "e2e": [
+      2,
+      1
+    ],
+    "e2eSekunder": [
+      14,
+      12.3
+    ],
+    "e2eMoms": {
+      "forvantat": "65,14 kr",
+      "faktiskt": "72,96 kr"
+    }
+  },
+  "rod": {
+    "commit": "26e00adefef9afc59e236e7544668b29bb9f14cf",
+    "testsuiten": [
+      {
+        "id": "rod-enhet",
+        "kommando": "npm.cmd run test:enhet",
+        "start": "2026-12-15T18:50:50.926Z",
+        "slut": "2026-12-15T18:50:56.318Z",
+        "sekunder": 5.385,
+        "exitCode": 1,
+        "signal": null,
+        "startfel": null,
+        "status": "FAIL",
+        "resultat": {
+          "antal": 25,
+          "godkanda": 21,
+          "underkanda": 4,
+          "overhoppade": 0
+        }
+      },
+      {
+        "id": "rod-integration",
+        "kommando": "npm.cmd run test:integration",
+        "start": "2026-12-15T18:50:56.322Z",
+        "slut": "2026-12-15T18:50:58.650Z",
+        "sekunder": 2.327,
+        "exitCode": 1,
+        "signal": null,
+        "startfel": null,
+        "status": "FAIL",
+        "resultat": {
+          "antal": 20,
+          "godkanda": 18,
+          "underkanda": 2,
+          "overhoppade": 0
+        }
+      },
+      {
+        "id": "rod-e2e",
+        "kommando": "npm.cmd run test:e2e",
+        "start": "2026-12-15T18:50:58.651Z",
+        "slut": "2026-12-15T18:51:13.538Z",
+        "sekunder": 14.887,
+        "exitCode": 1,
+        "signal": null,
+        "startfel": null,
+        "status": "FAIL",
+        "resultat": {
+          "antal": 3,
+          "godkanda": 2,
+          "underkanda": 1,
+          "overhoppade": 0
+        }
+      }
+    ],
+    "underkanda": [
+      {
+        "id": "U09",
+        "fil": "tests/enhet/pris.test.ts",
+        "testrad": 22,
+        "assertion": 23,
+        "krav": "US-2.6–7",
+        "risk": "R6",
+        "forvantat": "1 200 öre i 11 200 öre inklusive moms",
+        "faktiskt": "1 344 öre",
+        "grundorsak": "Momsen beräknades med 12/100 av bruttot.",
+        "korning": "rod-enhet",
+        "exitCode": 1
+      },
+      {
+        "id": "U10",
+        "fil": "tests/enhet/pris.test.ts",
+        "testrad": 28,
+        "assertion": 30,
+        "krav": "US-2.5",
+        "risk": "R5",
+        "forvantat": "0 öre vid 80 000 öre",
+        "faktiskt": "5 900 öre",
+        "grundorsak": "Frigränsen jämfördes med > i stället för >=.",
+        "korning": "rod-enhet",
+        "exitCode": 1
+      },
+      {
+        "id": "U11",
+        "fil": "tests/enhet/pris.test.ts",
+        "testrad": 34,
+        "assertion": 35,
+        "krav": "US-2.6–7",
+        "risk": "R6",
+        "forvantat": "6 514 öre moms på kvittot",
+        "faktiskt": "7 296 öre",
+        "grundorsak": "summeringen använde den felaktiga momsdelen.",
+        "korning": "rod-enhet",
+        "exitCode": 1
+      },
+      {
+        "id": "U21",
+        "fil": "tests/enhet/bestallningar.test.ts",
+        "testrad": 99,
+        "assertion": 119,
+        "krav": "US-4.3, samtidighetsprov",
+        "risk": "R3",
+        "forvantat": "1 återbetalningsanrop",
+        "faktiskt": "2 återbetalningsanrop",
+        "grundorsak": "Båda anropen såg BETALD medan första återbetalningen väntade.",
+        "korning": "rod-enhet",
+        "exitCode": 1
+      },
+      {
+        "id": "I03",
+        "fil": "tests/integration/api.test.ts",
+        "testrad": 131,
+        "assertion": 160,
+        "krav": "US-2.6–7",
+        "risk": "R6",
+        "forvantat": "11 764 öre moms i HTTP-svaret",
+        "faktiskt": "13 176 öre",
+        "grundorsak": "API-svaret återgav den felaktiga momsdelen från summeringen.",
+        "korning": "rod-integration",
+        "exitCode": 1
+      },
+      {
+        "id": "I06",
+        "fil": "tests/integration/api.test.ts",
+        "testrad": 96,
+        "assertion": 102,
+        "krav": "US-3.4, POST /kunder",
+        "risk": "R7",
+        "forvantat": "HTTP 409 EPOST_FINNS",
+        "faktiskt": "HTTP 400 EPOST_FINNS",
+        "grundorsak": "Kundregistret kastade rätt felkod med status 400.",
+        "korning": "rod-integration",
+        "exitCode": 1
+      },
+      {
+        "id": "E01",
+        "fil": "tests/e2e/bestall.spec.ts",
+        "testrad": 4,
+        "assertion": 26,
+        "krav": "US-2.6",
+        "risk": "R6",
+        "forvantat": "65,14 kr moms i kvittot",
+        "faktiskt": "72,96 kr",
+        "grundorsak": "Webbsidan visade momsdelen som ordern innehöll.",
+        "korning": "rod-e2e",
+        "exitCode": 1
+      }
+    ]
+  },
+  "riktadeVerifieringar": [
+    {
+      "id": "frakt-vittest",
+      "kommando": "npm.cmd test -- -t U10",
+      "start": "2026-12-15T18:52:12.339Z",
+      "slut": "2026-12-15T18:52:15.521Z",
+      "sekunder": 3.178,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "antal": 45,
+        "godkanda": 1,
+        "underkanda": 0,
+        "overhoppade": 44
+      }
+    },
+    {
+      "id": "pris-vittest",
+      "kommando": "npm.cmd test -- -t \"U09|U10|U11|I03\"",
+      "start": "2026-12-15T18:52:47.478Z",
+      "slut": "2026-12-15T18:52:51.257Z",
+      "sekunder": 3.777,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "antal": 45,
+        "godkanda": 4,
+        "underkanda": 0,
+        "overhoppade": 41
+      }
+    },
+    {
+      "id": "pris-e2e",
+      "kommando": "npm.cmd run test:e2e -- --grep E01",
+      "start": "2026-12-15T18:52:51.266Z",
+      "slut": "2026-12-15T18:53:01.900Z",
+      "sekunder": 10.634,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "antal": 1,
+        "godkanda": 1,
+        "underkanda": 0,
+        "overhoppade": 0
+      }
+    },
+    {
+      "id": "kund-vittest",
+      "kommando": "npm.cmd test -- -t \"I02|I06|I07|I08|I09|U02|U03|U22|U23\"",
+      "start": "2026-12-15T18:53:37.560Z",
+      "slut": "2026-12-15T18:53:41.545Z",
+      "sekunder": 3.982,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "antal": 45,
+        "godkanda": 9,
+        "underkanda": 0,
+        "overhoppade": 36
+      }
+    },
+    {
+      "id": "avboka-vittest",
+      "kommando": "npm.cmd test -- -t \"U18|U19|U20|U21|I16|I17\"",
+      "start": "2026-12-15T18:54:29.088Z",
+      "slut": "2026-12-15T18:54:31.689Z",
+      "sekunder": 2.598,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null,
+      "status": "PASS",
+      "resultat": {
+        "antal": 45,
+        "godkanda": 6,
+        "underkanda": 0,
+        "overhoppade": 39
+      }
+    }
+  ],
+  "isoleratAvbokningsprov": {
+    "id": "avbokningsprov",
+    "kommando": "node --import tsx <temporärt isolerat avbokningsprov>",
+    "exitCode": 0,
+    "start": "2026-12-15T18:54:29.1589652Z",
+    "resultat": "PASS: ett samtidigt försök, separat order, BETALD vid fel, nytt försök och högst en lyckad återbetalning per order.",
+    "sekunder": 0.424,
+    "slut": "2026-12-15T18:54:29.6022094Z"
+  },
+  "statiskKontroll": [
+    {
+      "id": "lint",
+      "kommando": "npm.cmd run lint",
+      "start": "2026-12-15T18:54:52.504Z",
+      "slut": "2026-12-15T18:54:59.174Z",
+      "sekunder": 6.668,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null
+    },
+    {
+      "id": "typecheck",
+      "kommando": "npm.cmd run typecheck",
+      "start": "2026-12-15T18:54:59.183Z",
+      "slut": "2026-12-15T18:55:04.850Z",
+      "sekunder": 5.666,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null
+    },
+    {
+      "id": "lint-slut",
+      "kommando": "npm.cmd run lint",
+      "start": "2026-12-15T19:01:53.249Z",
+      "slut": "2026-12-15T19:01:57.190Z",
+      "sekunder": 3.937,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null
+    },
+    {
+      "id": "typecheck-slut",
+      "kommando": "npm.cmd run typecheck",
+      "start": "2026-12-15T19:01:57.194Z",
+      "slut": "2026-12-15T19:02:00.745Z",
+      "sekunder": 3.552,
+      "exitCode": 0,
+      "signal": null,
+      "startfel": null
+    }
+  ],
+  "testfordelning": {
+    "id": "fordelning",
+    "kommando": "npm.cmd run fordelning",
+    "start": "2026-12-15T18:55:04.852Z",
+    "slut": "2026-12-15T18:55:06.128Z",
+    "sekunder": 1.276,
+    "exitCode": 0,
+    "signal": null,
+    "startfel": null,
+    "matcharUtfordaTester": true,
+    "totalt": {
+      "fore": 29,
+      "efter": 48,
+      "absolut": 19,
+      "relativProcent": 65.52
+    }
+  },
+  "ordinarie": {
+    "enhet": {
+      "antal": {
+        "fore": 11,
+        "efter": 25,
+        "absolut": 14,
+        "relativProcent": 127.27
+      },
+      "tidSekunder": {
+        "fore": 1.786,
+        "efter": 3.367,
+        "absolut": 1.581,
+        "relativProcent": 88.52
+      },
+      "korningar": [
+        {
+          "id": "enhet-1",
+          "kommando": "npm.cmd run test:enhet",
+          "start": "2026-12-15T18:55:08.683Z",
+          "slut": "2026-12-15T18:55:12.051Z",
+          "sekunder": 3.367,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 25,
+            "godkanda": 25,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        },
+        {
+          "id": "enhet-2",
+          "kommando": "npm.cmd run test:enhet",
+          "start": "2026-12-15T18:55:28.257Z",
+          "slut": "2026-12-15T18:55:30.364Z",
+          "sekunder": 2.107,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 25,
+            "godkanda": 25,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        },
+        {
+          "id": "enhet-3",
+          "kommando": "npm.cmd run test:enhet",
+          "start": "2026-12-15T18:55:45.223Z",
+          "slut": "2026-12-15T18:55:50.011Z",
+          "sekunder": 4.788,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 25,
+            "godkanda": 25,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        }
+      ],
+      "andelProcent": {
+        "fore": 37.93,
+        "efter": 52.08,
+        "forandringProcentenheter": 14.15
+      },
+      "fordelningVisadProcent": 52
+    },
+    "integration": {
+      "antal": {
+        "fore": 4,
+        "efter": 20,
+        "absolut": 16,
+        "relativProcent": 400
+      },
+      "tidSekunder": {
+        "fore": 1.716,
+        "efter": 3.094,
+        "absolut": 1.378,
+        "relativProcent": 80.3
+      },
+      "korningar": [
+        {
+          "id": "integration-1",
+          "kommando": "npm.cmd run test:integration",
+          "start": "2026-12-15T18:55:12.053Z",
+          "slut": "2026-12-15T18:55:15.146Z",
+          "sekunder": 3.094,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 20,
+            "godkanda": 20,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        },
+        {
+          "id": "integration-2",
+          "kommando": "npm.cmd run test:integration",
+          "start": "2026-12-15T18:55:30.365Z",
+          "slut": "2026-12-15T18:55:32.822Z",
+          "sekunder": 2.457,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 20,
+            "godkanda": 20,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        },
+        {
+          "id": "integration-3",
+          "kommando": "npm.cmd run test:integration",
+          "start": "2026-12-15T18:55:50.021Z",
+          "slut": "2026-12-15T18:55:53.367Z",
+          "sekunder": 3.346,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 20,
+            "godkanda": 20,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        }
+      ],
+      "andelProcent": {
+        "fore": 13.79,
+        "efter": 41.67,
+        "forandringProcentenheter": 27.87
+      },
+      "fordelningVisadProcent": 42
+    },
+    "e2e": {
+      "antal": {
+        "fore": 14,
+        "efter": 3,
+        "absolut": -11,
+        "relativProcent": -78.57
+      },
+      "tidSekunder": {
+        "fore": 12.996,
+        "efter": 9.975,
+        "absolut": -3.021,
+        "relativProcent": -23.25
+      },
+      "korningar": [
+        {
+          "id": "e2e-1",
+          "kommando": "npm.cmd run test:e2e",
+          "start": "2026-12-15T18:55:15.149Z",
+          "slut": "2026-12-15T18:55:25.673Z",
+          "sekunder": 10.524,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 3,
+            "godkanda": 3,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        },
+        {
+          "id": "e2e-2",
+          "kommando": "npm.cmd run test:e2e",
+          "start": "2026-12-15T18:55:32.823Z",
+          "slut": "2026-12-15T18:55:40.930Z",
+          "sekunder": 8.107,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 3,
+            "godkanda": 3,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        },
+        {
+          "id": "e2e-3",
+          "kommando": "npm.cmd run test:e2e",
+          "start": "2026-12-15T18:55:53.369Z",
+          "slut": "2026-12-15T18:56:03.343Z",
+          "sekunder": 9.975,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 3,
+            "godkanda": 3,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        }
+      ],
+      "andelProcent": {
+        "fore": 48.28,
+        "efter": 6.25,
+        "forandringProcentenheter": -42.03
+      },
+      "fordelningVisadProcent": 6
+    },
+    "test": {
+      "antal": {
+        "fore": 15,
+        "efter": 45,
+        "absolut": 30,
+        "relativProcent": 200
+      },
+      "tidSekunder": {
+        "fore": 2.494,
+        "efter": 2.581,
+        "absolut": 0.087,
+        "relativProcent": 3.49
+      },
+      "korningar": [
+        {
+          "id": "test-1",
+          "kommando": "npm.cmd test",
+          "start": "2026-12-15T18:55:06.129Z",
+          "slut": "2026-12-15T18:55:08.681Z",
+          "sekunder": 2.552,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 45,
+            "godkanda": 45,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        },
+        {
+          "id": "test-2",
+          "kommando": "npm.cmd test",
+          "start": "2026-12-15T18:55:25.674Z",
+          "slut": "2026-12-15T18:55:28.255Z",
+          "sekunder": 2.581,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 45,
+            "godkanda": 45,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        },
+        {
+          "id": "test-3",
+          "kommando": "npm.cmd test",
+          "start": "2026-12-15T18:55:40.932Z",
+          "slut": "2026-12-15T18:55:45.218Z",
+          "sekunder": 4.287,
+          "exitCode": 0,
+          "signal": null,
+          "startfel": null,
+          "status": "PASS",
+          "resultat": {
+            "antal": 45,
+            "godkanda": 45,
+            "underkanda": 0,
+            "overhoppade": 0
+          }
+        }
+      ]
+    }
+  },
+  "kodtackning": {
+    "id": "tackning",
+    "kommando": "npm.cmd run test:tackning",
+    "start": "2026-12-15T18:56:03.345Z",
+    "slut": "2026-12-15T18:56:06.827Z",
+    "sekunder": 3.482,
+    "exitCode": 0,
+    "signal": null,
+    "startfel": null,
+    "status": "PASS",
+    "resultat": {
+      "antal": 45,
+      "godkanda": 45,
+      "underkanda": 0,
+      "overhoppade": 0
+    },
+    "nivaer": [
+      "enhet",
+      "integration"
+    ],
+    "matt": {
+      "statements": {
+        "fore": {
+          "procent": 66.52,
+          "tackta": 157,
+          "antal": 236
+        },
+        "efter": {
+          "procent": 84.08,
+          "tackta": 206,
+          "antal": 245
+        },
+        "forandringProcentenheter": 17.56
+      },
+      "branches": {
+        "fore": {
+          "procent": 51.17,
+          "tackta": 87,
+          "antal": 170
+        },
+        "efter": {
+          "procent": 76.74,
+          "tackta": 132,
+          "antal": 172
+        },
+        "forandringProcentenheter": 25.57
+      },
+      "functions": {
+        "fore": {
+          "procent": 74,
+          "tackta": 37,
+          "antal": 50
+        },
+        "efter": {
+          "procent": 76.47,
+          "tackta": 39,
+          "antal": 51
+        },
+        "forandringProcentenheter": 2.47
+      },
+      "lines": {
+        "fore": {
+          "procent": 71.92,
+          "tackta": 146,
+          "antal": 203
+        },
+        "efter": {
+          "procent": 86.25,
+          "tackta": 182,
+          "antal": 211
+        },
+        "forandringProcentenheter": 14.33
+      }
+    }
+  },
+  "mutation": {
+    "id": "mutation",
+    "kommando": "npm.cmd run test:mutation -- --reporters clear-text,progress,html,json --ignorePatterns incident,sessions,prod-utdrag,.env,.env.*,testdata,docs,.aws,.codex,Matkassen-2B.patch",
+    "start": "2026-12-15T18:56:06.828Z",
+    "slut": "2026-12-15T18:56:30.803Z",
+    "sekunder": 23.975,
+    "exitCode": 0,
+    "signal": null,
+    "startfel": null,
+    "fil": "src/pris.ts",
+    "initialTestantal": 17,
+    "antal": {
+      "fore": 63,
+      "efter": 64,
+      "absolut": 1,
+      "relativProcent": 1.59
+    },
+    "fore": {
+      "poang": 46.43,
+      "status": {
+        "Killed": 26,
+        "Survived": 27,
+        "NoCoverage": 3,
+        "Timeout": 0,
+        "RuntimeError": 7,
+        "CompileError": 0,
+        "Ignored": 0,
+        "Pending": 0
+      }
+    },
+    "efter": {
+      "poang": 81.25,
+      "poangTackta": 85.25,
+      "status": {
+        "Killed": 52,
+        "Survived": 9,
+        "NoCoverage": 3,
+        "Timeout": 0,
+        "RuntimeError": 0,
+        "CompileError": 0,
+        "Ignored": 0,
+        "Pending": 0
+      }
+    },
+    "forandringProcentenheter": 34.82,
+    "ejUpptackta": [
+      {
+        "id": "3",
+        "rad": 18,
+        "kolumn": 24,
+        "mutator": "StringLiteral",
+        "ursprung": "{ id: 'snabb', namn: 'Snabbkassen', prisOre: 40000, portioner: 2 },",
+        "ersattning": "\"\"",
+        "status": "Survived"
+      },
+      {
+        "id": "6",
+        "rad": 19,
+        "kolumn": 23,
+        "mutator": "StringLiteral",
+        "ursprung": "{ id: 'vego', namn: 'Vegokassen', prisOre: 54900, portioner: 4 },",
+        "ersattning": "\"\"",
+        "status": "Survived"
+      },
+      {
+        "id": "9",
+        "rad": 20,
+        "kolumn": 25,
+        "mutator": "StringLiteral",
+        "ursprung": "{ id: 'familj', namn: 'Familjekassen', prisOre: 69900, portioner: 4 },",
+        "ersattning": "\"\"",
+        "status": "Survived"
+      },
+      {
+        "id": "17",
+        "rad": 25,
+        "kolumn": 7,
+        "mutator": "ConditionalExpression",
+        "ursprung": "if (!kasse) throw new Fel('OKAND_KASSE', 400);",
+        "ersattning": "false",
+        "status": "Survived"
+      },
+      {
+        "id": "19",
+        "rad": 25,
+        "kolumn": 29,
+        "mutator": "StringLiteral",
+        "ursprung": "if (!kasse) throw new Fel('OKAND_KASSE', 400);",
+        "ersattning": "\"\"",
+        "status": "NoCoverage"
+      },
+      {
+        "id": "39",
+        "rad": 39,
+        "kolumn": 7,
+        "mutator": "ConditionalExpression",
+        "ursprung": "if (procent < 0 || procent > 100) {",
+        "ersattning": "false",
+        "status": "Survived"
+      },
+      {
+        "id": "40",
+        "rad": 39,
+        "kolumn": 7,
+        "mutator": "LogicalOperator",
+        "ursprung": "if (procent < 0 || procent > 100) {",
+        "ersattning": "procent < 0 && procent > 100",
+        "status": "Survived"
+      },
+      {
+        "id": "41",
+        "rad": 39,
+        "kolumn": 7,
+        "mutator": "ConditionalExpression",
+        "ursprung": "if (procent < 0 || procent > 100) {",
+        "ersattning": "false",
+        "status": "Survived"
+      },
+      {
+        "id": "44",
+        "rad": 39,
+        "kolumn": 22,
+        "mutator": "ConditionalExpression",
+        "ursprung": "if (procent < 0 || procent > 100) {",
+        "ersattning": "false",
+        "status": "Survived"
+      },
+      {
+        "id": "45",
+        "rad": 39,
+        "kolumn": 22,
+        "mutator": "EqualityOperator",
+        "ursprung": "if (procent < 0 || procent > 100) {",
+        "ersattning": "procent >= 100",
+        "status": "Survived"
+      },
+      {
+        "id": "47",
+        "rad": 39,
+        "kolumn": 37,
+        "mutator": "BlockStatement",
+        "ursprung": "if (procent < 0 || procent > 100) {",
+        "ersattning": "{}",
+        "status": "NoCoverage"
+      },
+      {
+        "id": "49",
+        "rad": 40,
+        "kolumn": 19,
+        "mutator": "StringLiteral",
+        "ursprung": "throw new Fel('OGILTIG_RABATT', 400);",
+        "ersattning": "\"\"",
+        "status": "NoCoverage"
+      }
+    ]
+  },
+  "integritet": {
+    "algoritm": "SHA-256 för oförändrade lokala filbytes",
+    "antal": 14,
+    "fore": {
+      "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+      "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+      "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+      "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+      "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+      "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+      "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+      "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+      "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+      "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+      "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+      "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+      "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+      "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237"
+    },
+    "efter": {
+      "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+      "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+      "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+      "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+      "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+      "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+      "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+      "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+      "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+      "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+      "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+      "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+      "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+      "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237"
+    },
+    "identiska": true
+  },
+  "ci": {
+    "rod": {
+      "nr": 49620074758,
+      "commit": "26e00adefef9afc59e236e7544668b29bb9f14cf",
+      "url": "https://github.com/iwinning/matkassen/actions/runs/49620074758",
+      "körning": "failure",
+      "jobb": [
+        {
+          "id": 152812632723,
+          "namn": "Lint, typkoll och enhetstester",
+          "slutsats": "failure",
+          "lint": "success",
+          "typecheck": "success",
+          "testEnhet": "failure"
+        },
+        {
+          "id": 152812842261,
+          "namn": "Integrationstester",
+          "slutsats": "skipped"
+        },
+        {
+          "id": 152812842689,
+          "namn": "E2e-tester",
+          "slutsats": "skipped"
+        }
+      ]
+    },
+    "gronRattning": {
+      "nr": 49621003813,
+      "commit": "64b4e010b0d31736457ed19f53b3e43d5c4d79d2",
+      "url": "https://github.com/iwinning/matkassen/actions/runs/49621003813",
+      "körning": "success",
+      "jobb": [
+        {
+          "id": 152815941886,
+          "namn": "Lint, typkoll och enhetstester",
+          "slutsats": "success",
+          "steg": [
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run typecheck",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:enhet",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 152816210512,
+          "namn": "Integrationstester",
+          "slutsats": "success",
+          "steg": [
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:integration",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 152816375107,
+          "namn": "E2e-tester",
+          "slutsats": "success",
+          "steg": [
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:e2e",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "gronGrind": {
+      "nr": 49621143553,
+      "commit": "010aacbc49ad4e94f5d1be962b139fea26b6ab6b",
+      "url": "https://github.com/iwinning/matkassen/actions/runs/49621143553",
+      "körning": "success",
+      "jobb": [
+        {
+          "id": 152816451067,
+          "namn": "Lint, typkoll och enhetstester",
+          "slutsats": "success",
+          "steg": [
+            {
+              "name": "Kontrollera testintegritet",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run typecheck",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:enhet",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 152816713254,
+          "namn": "Integrationstester",
+          "slutsats": "success",
+          "steg": [
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:integration",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 152816876232,
+          "namn": "E2e-tester",
+          "slutsats": "success",
+          "steg": [
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:e2e",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "mainSkyddad": false,
+    "mergesparrVerifierad": false
+  },
+  "grindar": {
+    "ide": "VS Code 1.150.0",
+    "tillagg": "OpenAI Codex 26.1111.21308",
+    "bundladCli": "0.169.0-alpha.11.1",
+    "hooksFeatureStabil": true,
+    "syntetisktProv": {
+      "nekadeAnrop": 6,
+      "tillatnaKontroller": 3,
+      "testbytesOförandrade": true,
+      "postToolUseKordeProv": true,
+      "stopKordeProv": true,
+      "stopProvExitCode": 7,
+      "gitIndexProvMedAndringExitCode": 1,
+      "gitIndexProvUtanAndringExitCode": 0
+    },
+    "aktivIdeProvad": false,
+    "verifieradGitHook": true,
+    "bundladRuntime": {
+      "verifierad": true,
+      "metod": "Installerad CLI med temporärt syntetiskt Git-repo, lokal förprogrammerad modellsvarstjänst och engångsförtroende i provet.",
+      "preToolUseNekade": true,
+      "syntetiskaTestbytesOförandrade": true,
+      "srcPatchGenomförd": true,
+      "antalSyntetiskaNpmTest": 2,
+      "postToolUseKörde": true,
+      "stopKörde": true,
+      "exitCode": 0,
+      "nekadeVerktyg": [
+        "PowerShell via exec_command",
+        "apply_patch"
+      ]
+    }
+  }
+}

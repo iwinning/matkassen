@@ -52,7 +52,7 @@ export function frakt(summaEfterRabattOre: number): number {
 
 /** Hur stor del av ett belopp som är moms. Visas på kvittot. */
 export function momsDel(beloppOre: number): number {
-  return Math.round((beloppOre * MOMS_PROCENT) / 100);
+  return Math.round((beloppOre * MOMS_PROCENT) / (100 + MOMS_PROCENT));
 }
 
 export type Summering = {

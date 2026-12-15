@@ -28,6 +28,7 @@ export type Bestallning = Summering & {
 
 export class Bestallningar {
   private bestallningar = new Map<string, Bestallning>();
+  private pagaendeAvbokningar = new Map<string, Promise<Bestallning>>();
   private nastaNummer = 5001;
 
   constructor(
@@ -75,10 +76,23 @@ export class Bestallningar {
     if (bestallning.status === 'AVBOKAD') return bestallning;
     if (!arForeBryttid(nu, bestallning.vecka)) throw new Fel('BRYTTID_PASSERAD', 409);
 
-    await this.betaltjanst.aterbetala(bestallning.betalningsreferens);
-    bestallning.status = 'AVBOKAD';
-    void this.aviserare.skicka(bestallning.kundId, `Beställning ${id} är avbokad.`);
-    return bestallning;
+    const pagaende = this.pagaendeAvbokningar.get(id);
+    if (pagaende) return pagaende;
+
+    // Lägg in löftet innan återbetalningsanropet startar.
+    const avbokning = Promise.resolve().then(async () => {
+      await this.betaltjanst.aterbetala(bestallning.betalningsreferens);
+      bestallning.status = 'AVBOKAD';
+      void this.aviserare.skicka(bestallning.kundId, `Beställning ${id} är avbokad.`);
+      return bestallning;
+    });
+    this.pagaendeAvbokningar.set(id, avbokning);
+
+    try {
+      return await avbokning;
+    } finally {
+      this.pagaendeAvbokningar.delete(id);
+    }
   }
 
   hamta(id: string): Bestallning {

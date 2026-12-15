@@ -1,14 +1,14 @@
 {
-  "description": "Skydda den godkända testsviten och kör Vitest efter kodändringar och innan Codex avslutar en tur.",
+  "description": "Skydda produktionsdata och den godkända testsviten. Kör Vitest efter kodändringar och innan Codex avslutar en tur.",
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^(Bash|exec_command|apply_patch|Edit|Write)$",
+        "matcher": "^(Bash|exec_command|apply_patch|Edit|Write|mcp__filesystem__read_(file|text_file|media_file|multiple_files))$",
         "hooks": [
           {
             "type": "command",
             "command": "node \"$(git rev-parse --show-toplevel)/verktyg/codex-kvalitetskontroll.mjs\"",
-            "statusMessage": "Kontrollerar testskyddet",
+            "statusMessage": "Kontrollerar projektets åtkomst- och testskydd",
             "timeout": 10
           }
         ]

@@ -4,6 +4,21 @@ import { Fel } from './fel';
 // Kassarna levereras på tisdagen i leveransveckan.
 
 const VECKOFORMAT = /^(\d{4})-W(\d{2})$/;
+const stockholmsTid = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Stockholm',
+  timeZoneName: 'longOffset',
+});
+
+function stockholmsOffsetMs(tidpunkt: Date): number {
+  const tidszon = stockholmsTid.formatToParts(tidpunkt).find(({ type }) => type === 'timeZoneName');
+  if (tidszon?.value === 'GMT') return 0;
+  const offset = /^GMT([+-])(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(tidszon?.value ?? '');
+  if (!offset) throw new RangeError('Kunde inte läsa UTC-offset för Europe/Stockholm');
+
+  const [, tecken, timmar, minuter, sekunder = '0'] = offset;
+  const antalSekunder = Number(timmar) * 3600 + Number(minuter) * 60 + Number(sekunder);
+  return antalSekunder * (tecken === '-' ? -1000 : 1000);
+}
 
 /** Måndagen i en ISO-vecka. */
 export function mandagIVecka(vecka: string): Date {
@@ -33,11 +48,15 @@ export function isoVecka(datum: Date): string {
 }
 
 /**
- * Bryttiden för en leveransvecka: sista stund att beställa eller avboka.
+ * Måndag kl. 00.00 i Stockholm är bryttid för beställning och avbokning.
  * Efter bryttiden skapas plocklistan och köket börjar packa.
  */
 export function bryttid(vecka: string): Date {
-  return mandagIVecka(vecka);
+  const mandag = mandagIVecka(vecka);
+  const kalenderTid = mandag.getTime();
+  const uppskattadMidnatt = new Date(kalenderTid - stockholmsOffsetMs(mandag));
+  // Läs offset igen vid lokal midnatt ifall den ändrats före midnatt UTC.
+  return new Date(kalenderTid - stockholmsOffsetMs(uppskattadMidnatt));
 }
 
 export function arForeBryttid(nu: Date, vecka: string): boolean {

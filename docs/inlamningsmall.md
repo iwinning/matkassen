@@ -38,16 +38,16 @@ Matkassen, ett kursprojekt i TypeScript på Node.js med ett API och ett beställ
 
 ## 3. SYNTETISK TESTDATA – SIDA 6
 
-- **Generatorns fält, fördelningar och relationer.** Ej genomfört ännu – steg 3.
-- **Kantfall och deras ursprung.** Ej genomfört ännu – steg 3.
-- **Seed, antal rader och andel kantfall.** Ej genomfört ännu – steg 3.
-- **Minst fem procent kantfall.** Ej genomfört ännu – steg 3.
-- **Fel som testdatan hittade och vilket krav som bröts.** Ej genomfört ännu – steg 3.
-- **Dataskyddsbedömning.** Ej genomfört ännu – steg 3.
-- **Vilka uppgifter som är känsliga.** Ej genomfört ännu – steg 3.
-- **Motivering till syntetisk data.** Ej genomfört ännu – steg 3.
-- **Åtkomst, lagringstid och borttagning.** Ej genomfört ännu – steg 3.
-- **Agentens behörigheter och bevis på lässkydd.** Git ignorerade `prod-utdrag/` i kontrollen och katalogen saknade spårade filer. Ej genomfört ännu för bevis på Codex-lässkydd med syntetisk provfil i steg 3. [Kvalitetskontroller](baslinje.md#14-befintliga-kvalitetskontroller)
+- **Generatorns fält, fördelningar och relationer.** Kund- och order-ID, konstruerade namn och testadresser, postnummer, syntetiska allergikoder, kasse, antal, leveransvecka, tid, rabatt och status. Fördelningarna är syntetiska antaganden. Samtliga orderrader pekade på en kund. [Generator och fördelningar](steg-3-testdata.md)
+- **Kantfall och deras ursprung.** Sjutton namngivna kategorier kommer från namnkravet, områdesgränserna samt frakt-, köp- och rabattregler i krav och riskmatris. [Kantfall per körning](steg-3-testdata.md#kantfall-per-körning)
+- **Seed, antal rader och andel kantfall.** 1 000 kundscenarier per körning. Seed 42 användes två gånger och seed 43 en gång. Seed 42 gav 1 173 sparade beställningar och seed 43 gav 1 151. Varje körning hade 11 avvisade orderförsök och 100 kantfall. Samma seed gav byteidentiska filer. [Tre körningar och SHA-256](steg-3-testdata.md#körningar-och-reproducerbarhet)
+- **Minst fem procent kantfall.** 10 % i varje körning. Giltiga kantfall stod för 7,7 % och avsiktligt negativa för 2,3 %. [Mätresultat](matresultat/steg-3.json)
+- **Fel som testdatan hittade och vilket krav som bröts.** Två reproducerade etikettfel under US-3.6. En internationell initial blev en ensam UTF-16-kodenhet och registrerade enordsnamn gav `TypeError`. Det exakta etikettformatet för ett enordsnamn behöver klargöras. [Reproduktion och konsekvens](steg-3-testdata.md#faktiska-avvikelser-i-etikettfunktionen)
+- **Dataskyddsbedömning.** Reproducerbar syntetisk data från kod och seed. Sanerade mätvärden och syntetiska rad-ID:n utgör det delade beviset. [Dataskydd](dataskydd.md)
+- **Vilka uppgifter som är känsliga.** Uppgifter om en identifierbar persons allergier är hälsouppgifter. [Uppgifter som hanteras](dataskydd.md#uppgifter-som-hanteras)
+- **Motivering till syntetisk data.** Konstruerade rader ger styrbara gränsfall och testbara relationer utan tillgång till verkliga kunduppgifter. [Val av data](dataskydd.md#val-av-data)
+- **Åtkomst, lagringstid och borttagning.** Råfiler ligger lokalt i `testdata/`. Förslaget är manuell radering efter verifieringen, senast efter 30 dagar om filerna behöver bevaras för granskning. [Åtkomst och gallring](dataskydd.md#åtkomst-förvaring-och-radering)
+- **Agentens behörigheter och bevis på lässkydd.** Installerad Codex CLI nekade läsning av syntetiska filer vid `prod-utdrag/` och `.env` innan verktyget fick läsa. En tillåten läsning passerade och en syntetisk testskrivning nekades. Den ordinarie VS Code-sessionens aktivering ingick inte i det isolerade provet. [Lässkydd och verifiering](matresultat/steg-3-bevis.md#lässkydd)
 
 ## 4. KAN TESTERNA FALLERA? – SIDA 7
 

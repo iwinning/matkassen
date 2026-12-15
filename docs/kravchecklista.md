@@ -55,16 +55,17 @@ Checklistan bygger på de tillhandahållna kursinstruktionerna. G/VG markerar ge
 | G/VG | Tester körs när agenten säger att den är klar | 2 | Blockerat | [Stop](steg-2-grindar.md) | Hooken körde testkommandot i isolerad Codex CLI. Motsvarande tur i VS Code återstår. | Nej |
 | G/VG | Bevis för att agenten hindras från att ändra tester | 2 | Blockerat | [Grindar och spärrbevis](steg-2-grindar.md) · [Kontrollsummor](matresultat/steg-2.json) | Codex CLI nekade skrivning mot syntetisk testfil. Ett negativt prov via Codex i VS Code återstår. | Nej |
 | G/VG | CI-flödet och en körning som stannat på rött | 2 | Verifierat | [Röd PR-körning](https://github.com/iwinning/matkassen/actions/runs/49620074758) · [Grön PR-körning](https://github.com/iwinning/matkassen/actions/runs/49621143553) | Enhet föll och båda beroende jobb hoppades över. Efter rättningarna passerade alla jobb. Merge-spärr är en separat kontroll. | Nej |
-| G/VG | Generatorns fält, fördelningar och relationer | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Nej |
-| G/VG | Kantfall och deras ursprung | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Nej |
-| G/VG | Seed, antal rader och andel kantfall | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Nej |
-| G/VG | Minst fem procent kantfall | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Nej |
-| G/VG | Fel som testdatan hittade och vilket krav som bröts | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Ja |
-| G/VG | Dataskyddsbedömning | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Ja |
-| G/VG | Vilka uppgifter som är känsliga | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Ja |
-| G/VG | Motivering till syntetisk data | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Ja |
-| G/VG | Åtkomst, lagringstid och borttagning | 3 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 3. | Nej |
-| G/VG | Agentens behörigheter och bevis på lässkydd | 3 | Pågående | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Före-underlag finns. Slutför frågan med eget bevis i steg 3. | Nej |
+| G/VG | Generatorns fält, fördelningar och relationer | 3 | Verifierat | [Testdata](steg-3-testdata.md) · [Mätfil](matresultat/steg-3.json) | Fördelningarna redovisas som syntetiska antaganden. | Nej |
+| G/VG | Kantfall och deras ursprung | 3 | Verifierat | [Kantfall](steg-3-testdata.md#kantfall-per-körning) | Sjutton kategorier kopplade till krav och risker. | Nej |
+| G/VG | Seed, antal rader och andel kantfall | 3 | Verifierat | [Tre körningar](steg-3-testdata.md#körningar-och-reproducerbarhet) | Seed 42, 42 och 43. Samma seed gav samma SHA-256. | Nej |
+| G/VG | Minst fem procent kantfall | 3 | Verifierat | [Mätfil](matresultat/steg-3.json) | 10 % per huvudkörning, varav 7,7 procentenheter giltiga. | Nej |
+| G/VG | Fel som testdatan hittade och vilket krav som bröts | 3 | Verifierat | [Etikettfel och reproduktion](steg-3-testdata.md#faktiska-avvikelser-i-etikettfunktionen) | Två fel enligt US-3.6. Exakt etikettformat för ett namn kräver kravbeslut. | Ja |
+| G/VG | Dataskyddsbedömning | 3 | Genomfört | [Dataskydd](dataskydd.md) | Studenten granskar bedömningen som kursunderlag. | Ja |
+| G/VG | Vilka uppgifter som är känsliga | 3 | Verifierat | [Dataskydd](dataskydd.md#uppgifter-som-hanteras) | Allergiuppgifter hos en identifierbar person bedöms som hälsouppgifter. | Ja |
+| G/VG | Motivering till syntetisk data | 3 | Genomfört | [Val av data](dataskydd.md#val-av-data) | Studenten ska kunna motivera valet muntligt. | Ja |
+| G/VG | Åtkomst, lagringstid och borttagning | 3 | Genomfört | [Åtkomst och gallring](dataskydd.md#åtkomst-förvaring-och-radering) | Den dokumenterade gallringen är manuell. | Nej |
+| G/VG | Agentens behörigheter och bevis på lässkydd | 3 | Verifierat | [Isolerat läsprov](matresultat/steg-3-bevis.md#lässkydd) | Nekat i installerad Codex CLI. Aktivering i den ordinarie VS Code-sessionen är obevisad. | Nej |
+| G/VG | Återanvändbar Codex-skill för testdata | 3 | Verifierat | [Projektskill](../.agents/skills/matkassen-testdata/SKILL.md) · [Praktiskt prov](matresultat/steg-3-bevis.md#codex-skill) | Projektupptäckt och körning med aktiv hook verifierades i installerad Codex. | Nej |
 | G/VG | Tester som inte kunde fallera eller hade fel facit | 4 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 4. | Ja |
 | G/VG | Hur bristerna upptäcktes och rättades | 4 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 4. | Nej |
 | G/VG | Mutationspoäng före | 0 (underlag för 4) | Verifierat | [Baslinje](baslinje.md) · [Mall](inlamningsmall.md) | Ingen för före-värdet. | Nej |

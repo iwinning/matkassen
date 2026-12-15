@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "datum": "2026-12-15",
+  "tidszon": "Europe/Stockholm",
+  "miljö": {
+    "operativsystem": "Windows 10 x64",
+    "node": "26.13.0",
+    "faker": "10.6.0",
+    "codex": "0.169.0-alpha.11.1"
+  },
+  "git": {
+    "gren": "feature/steg-3-syntetisk-testdata",
+    "bascommit": "94466cd0b45787ef577069c7e1dd973df3de462c",
+    "basCI": "https://github.com/iwinning/matkassen/actions/runs/49622513760",
+    "generatorcommit": "2d8a7ba9f73f5deac01a002195b5a3d5a8caba1c",
+    "atkomstcommit": "7c5707a678d06650eead4b9bd50aa4936bb578d6"
+  },
+  "reproducerbarhet": {
+    "sammaSeedByteidentisk": true,
+    "annatSeedOlikaBytes": true,
+    "minstaKantfallsandelProcent": 5,
+    "uppfylldAllaTre": true
+  },
+  "korningar": [
+    {
+      "nummer": 1,
+      "fil": "testdata/steg-3-42-a.json",
+      "sha256": "e1854c7c077ae1ba934bf2674e4c3dd1e6f791ca06c5a7fb5b6d0f723ea30da8",
+      "seed": 42,
+      "generation": {
+        "kommando": "node --import tsx verktyg/gen-testdata.ts --antal 1000 --seed 42 --kantfall 10 --ut testdata/steg-3-42-a.json",
+        "start": "2026-12-15T19:18:04.7805853Z",
+        "sekunder": 0.77,
+        "exitCode": 0
+      },
+      "verifiering": {
+        "kommando": "node --import tsx verktyg/verifiera-testdata.ts --in testdata/steg-3-42-a.json",
+        "start": "2026-12-15T19:18:05.6941881Z",
+        "slut": "2026-12-15T19:18:06.8900583Z",
+        "sekunder": 0.857,
+        "exitCode": 0
+      },
+      "resultat": {
+        "fil": "testdata/steg-3-42-a.json",
+        "sha256": "e1854c7c077ae1ba934bf2674e4c3dd1e6f791ca06c5a7fb5b6d0f723ea30da8",
+        "antal": 1000,
+        "seed": 42,
+        "kantfallProcent": 10,
+        "antalBestallningar": 1173,
+        "antalAvvisadeBestallningsforsok": 11,
+        "antalKantfall": 100,
+        "uppnaddKantfallsandelProcent": 10,
+        "perTyp": {
+          "normalt": 900,
+          "giltigt-kantfall": 77,
+          "negativt-kantfall": 23
+        },
+        "perKategori": {
+          "normal": {
+            "antal": 900,
+            "procent": 90
+          },
+          "ett-namn": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "bindestreck": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "apostrof": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "svenska-tecken": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "internationella-tecken": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "langt-namn": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "flera-mellanslag": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-min": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-max": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-under": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-over": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "fraktgrans": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "forsta-kop": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "aterkommande-kop": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "valkomstkod-ateranvand": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "rabatt-sista-dag": {
+            "antal": 5,
+            "procent": 0.5
+          },
+          "rabatt-dagen-efter": {
+            "antal": 5,
+            "procent": 0.5
+          }
+        },
+        "postnummerprefix": {
+          "10": 104,
+          "11": 96,
+          "12": 99,
+          "13": 98,
+          "14": 94,
+          "15": 94,
+          "16": 103,
+          "17": 92,
+          "18": 108,
+          "19": 100,
+          "20": 6,
+          "09": 6
+        },
+        "allergiuppgifterPerKund": {
+          "0": 757,
+          "1": 192,
+          "2": 51
+        },
+        "bestallningsrader": {
+          "statusar": {
+            "BETALD": 1063,
+            "AVBOKAD": 110,
+            "AVVISAD": 11
+          },
+          "kassor": {
+            "vego": 528,
+            "snabb": 421,
+            "familj": 235
+          },
+          "kvantiteter": {
+            "1": 763,
+            "2": 307,
+            "3": 114
+          },
+          "leveransveckor": {
+            "2026-W48": 395,
+            "2026-W46": 366,
+            "2026-W47": 413,
+            "2026-W37": 6,
+            "2027-W01": 4
+          },
+          "rabattkoder": {
+            "ingen": 1156,
+            "SOMMAR15": 6,
+            "VALKOMMEN20": 18,
+            "HOST10": 4
+          }
+        },
+        "lararensMinimumKantfallUppfyllt": true,
+        "datakvalitet": {
+          "godkand": true,
+          "dubbletter": {
+            "kundId": 0,
+            "epost": 0,
+            "orderId": 0
+          },
+          "brutnaRelationer": 0,
+          "saknadeOrderrelationer": 0,
+          "adresserUtanforTestdoman": 0,
+          "negativaKunderUtanOrder": 12,
+          "matcharSyntetiskGenerator": true
+        },
+        "prov": {
+          "registrering": {
+            "registrerade": 988,
+            "avvisadeSomVantat": 12
+          },
+          "bestallningar": {
+            "sparadeBestallningar": 1173,
+            "avbokadeBestallningar": 110,
+            "avvisadeSomVantat": 11,
+            "simuleradeDebiteringar": 1173,
+            "simuleradeAterbetalningar": 110,
+            "fraktgrans": [
+              {
+                "summaOre": 79999,
+                "forvantadFraktOre": 5900,
+                "faktiskFraktOre": 5900
+              },
+              {
+                "summaOre": 80000,
+                "forvantadFraktOre": 0,
+                "faktiskFraktOre": 0
+              },
+              {
+                "summaOre": 80001,
+                "forvantadFraktOre": 0,
+                "faktiskFraktOre": 0
+              }
+            ]
+          },
+          "etikett": {
+            "godkanda": 976,
+            "avvikelser": [
+              {
+                "radId": "syn-k-42-16",
+                "seed": 42,
+                "kategori": "internationella-tecken",
+                "funktion": "etikett",
+                "krav": "US-3.6",
+                "forvantat": "Etikettens initial: U+1040F",
+                "faktiskt": "Etikettens initial: U+D801",
+                "antal": 6
+              },
+              {
+                "radId": "syn-k-42-179",
+                "seed": 42,
+                "kategori": "ett-namn",
+                "funktion": "etikett",
+                "krav": "US-3.6",
+                "forvantat": "En registrerad kund kan få en etikett utan att funktionen avbryts.",
+                "faktiskt": "TypeError",
+                "antal": 6
+              }
+            ],
+            "antalBerorda": 12
+          },
+          "ovrigaAvvikelser": [],
+          "ansvarForEtikettensEnordsformat": "US-3.6 anger inget exakt etikettformat för namn med ett ord."
+        }
+      }
+    },
+    {
+      "nummer": 2,
+      "fil": "testdata/steg-3-42-b.json",
+      "sha256": "e1854c7c077ae1ba934bf2674e4c3dd1e6f791ca06c5a7fb5b6d0f723ea30da8",
+      "seed": 42,
+      "generation": {
+        "kommando": "node --import tsx verktyg/gen-testdata.ts --antal 1000 --seed 42 --kantfall 10 --ut testdata/steg-3-42-b.json",
+        "start": "2026-12-15T19:18:06.9220603Z",
+        "sekunder": 0.668,
+        "exitCode": 0
+      },
+      "verifiering": {
+        "kommando": "node --import tsx verktyg/verifiera-testdata.ts --in testdata/steg-3-42-b.json",
+        "start": "2026-12-15T19:18:07.5947258Z",
+        "slut": "2026-12-15T19:18:08.3199086Z",
+        "sekunder": 0.684,
+        "exitCode": 0
+      },
+      "resultat": {
+        "fil": "testdata/steg-3-42-b.json",
+        "sha256": "e1854c7c077ae1ba934bf2674e4c3dd1e6f791ca06c5a7fb5b6d0f723ea30da8",
+        "antal": 1000,
+        "seed": 42,
+        "kantfallProcent": 10,
+        "antalBestallningar": 1173,
+        "antalAvvisadeBestallningsforsok": 11,
+        "antalKantfall": 100,
+        "uppnaddKantfallsandelProcent": 10,
+        "perTyp": {
+          "normalt": 900,
+          "giltigt-kantfall": 77,
+          "negativt-kantfall": 23
+        },
+        "perKategori": {
+          "normal": {
+            "antal": 900,
+            "procent": 90
+          },
+          "ett-namn": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "bindestreck": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "apostrof": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "svenska-tecken": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "internationella-tecken": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "langt-namn": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "flera-mellanslag": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-min": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-max": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-under": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-over": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "fraktgrans": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "forsta-kop": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "aterkommande-kop": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "valkomstkod-ateranvand": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "rabatt-sista-dag": {
+            "antal": 5,
+            "procent": 0.5
+          },
+          "rabatt-dagen-efter": {
+            "antal": 5,
+            "procent": 0.5
+          }
+        },
+        "postnummerprefix": {
+          "10": 104,
+          "11": 96,
+          "12": 99,
+          "13": 98,
+          "14": 94,
+          "15": 94,
+          "16": 103,
+          "17": 92,
+          "18": 108,
+          "19": 100,
+          "20": 6,
+          "09": 6
+        },
+        "allergiuppgifterPerKund": {
+          "0": 757,
+          "1": 192,
+          "2": 51
+        },
+        "bestallningsrader": {
+          "statusar": {
+            "BETALD": 1063,
+            "AVBOKAD": 110,
+            "AVVISAD": 11
+          },
+          "kassor": {
+            "vego": 528,
+            "snabb": 421,
+            "familj": 235
+          },
+          "kvantiteter": {
+            "1": 763,
+            "2": 307,
+            "3": 114
+          },
+          "leveransveckor": {
+            "2026-W48": 395,
+            "2026-W46": 366,
+            "2026-W47": 413,
+            "2026-W37": 6,
+            "2027-W01": 4
+          },
+          "rabattkoder": {
+            "ingen": 1156,
+            "SOMMAR15": 6,
+            "VALKOMMEN20": 18,
+            "HOST10": 4
+          }
+        },
+        "lararensMinimumKantfallUppfyllt": true,
+        "datakvalitet": {
+          "godkand": true,
+          "dubbletter": {
+            "kundId": 0,
+            "epost": 0,
+            "orderId": 0
+          },
+          "brutnaRelationer": 0,
+          "saknadeOrderrelationer": 0,
+          "adresserUtanforTestdoman": 0,
+          "negativaKunderUtanOrder": 12,
+          "matcharSyntetiskGenerator": true
+        },
+        "prov": {
+          "registrering": {
+            "registrerade": 988,
+            "avvisadeSomVantat": 12
+          },
+          "bestallningar": {
+            "sparadeBestallningar": 1173,
+            "avbokadeBestallningar": 110,
+            "avvisadeSomVantat": 11,
+            "simuleradeDebiteringar": 1173,
+            "simuleradeAterbetalningar": 110,
+            "fraktgrans": [
+              {
+                "summaOre": 79999,
+                "forvantadFraktOre": 5900,
+                "faktiskFraktOre": 5900
+              },
+              {
+                "summaOre": 80000,
+                "forvantadFraktOre": 0,
+                "faktiskFraktOre": 0
+              },
+              {
+                "summaOre": 80001,
+                "forvantadFraktOre": 0,
+                "faktiskFraktOre": 0
+              }
+            ]
+          },
+          "etikett": {
+            "godkanda": 976,
+            "avvikelser": [
+              {
+                "radId": "syn-k-42-16",
+                "seed": 42,
+                "kategori": "internationella-tecken",
+                "funktion": "etikett",
+                "krav": "US-3.6",
+                "forvantat": "Etikettens initial: U+1040F",
+                "faktiskt": "Etikettens initial: U+D801",
+                "antal": 6
+              },
+              {
+                "radId": "syn-k-42-179",
+                "seed": 42,
+                "kategori": "ett-namn",
+                "funktion": "etikett",
+                "krav": "US-3.6",
+                "forvantat": "En registrerad kund kan få en etikett utan att funktionen avbryts.",
+                "faktiskt": "TypeError",
+                "antal": 6
+              }
+            ],
+            "antalBerorda": 12
+          },
+          "ovrigaAvvikelser": [],
+          "ansvarForEtikettensEnordsformat": "US-3.6 anger inget exakt etikettformat för namn med ett ord."
+        }
+      }
+    },
+    {
+      "nummer": 3,
+      "fil": "testdata/steg-3-43.json",
+      "sha256": "6c98e3406cf6e8e43917f56996d32adeeed563ab8274091de2c974dcae8ef208",
+      "seed": 43,
+      "generation": {
+        "kommando": "node --import tsx verktyg/gen-testdata.ts --antal 1000 --seed 43 --kantfall 10 --ut testdata/steg-3-43.json",
+        "start": "2026-12-15T19:18:08.3209100Z",
+        "sekunder": 0.855,
+        "exitCode": 0
+      },
+      "verifiering": {
+        "kommando": "node --import tsx verktyg/verifiera-testdata.ts --in testdata/steg-3-43.json",
+        "start": "2026-12-15T19:18:09.1791174Z",
+        "slut": "2026-12-15T19:18:09.9812937Z",
+        "sekunder": 0.78,
+        "exitCode": 0
+      },
+      "resultat": {
+        "fil": "testdata/steg-3-43.json",
+        "sha256": "6c98e3406cf6e8e43917f56996d32adeeed563ab8274091de2c974dcae8ef208",
+        "antal": 1000,
+        "seed": 43,
+        "kantfallProcent": 10,
+        "antalBestallningar": 1151,
+        "antalAvvisadeBestallningsforsok": 11,
+        "antalKantfall": 100,
+        "uppnaddKantfallsandelProcent": 10,
+        "perTyp": {
+          "normalt": 900,
+          "giltigt-kantfall": 77,
+          "negativt-kantfall": 23
+        },
+        "perKategori": {
+          "normal": {
+            "antal": 900,
+            "procent": 90
+          },
+          "ett-namn": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "bindestreck": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "apostrof": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "svenska-tecken": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "internationella-tecken": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "langt-namn": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "flera-mellanslag": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-min": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-max": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-under": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "postnummer-over": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "fraktgrans": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "forsta-kop": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "aterkommande-kop": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "valkomstkod-ateranvand": {
+            "antal": 6,
+            "procent": 0.6
+          },
+          "rabatt-sista-dag": {
+            "antal": 5,
+            "procent": 0.5
+          },
+          "rabatt-dagen-efter": {
+            "antal": 5,
+            "procent": 0.5
+          }
+        },
+        "postnummerprefix": {
+          "10": 105,
+          "11": 84,
+          "12": 87,
+          "13": 98,
+          "14": 84,
+          "15": 95,
+          "16": 87,
+          "17": 124,
+          "18": 109,
+          "19": 115,
+          "20": 6,
+          "09": 6
+        },
+        "allergiuppgifterPerKund": {
+          "0": 766,
+          "1": 182,
+          "2": 52
+        },
+        "bestallningsrader": {
+          "statusar": {
+            "BETALD": 1048,
+            "AVBOKAD": 103,
+            "AVVISAD": 11
+          },
+          "kassor": {
+            "snabb": 423,
+            "familj": 236,
+            "vego": 503
+          },
+          "kvantiteter": {
+            "1": 705,
+            "2": 332,
+            "3": 125
+          },
+          "leveransveckor": {
+            "2026-W46": 359,
+            "2026-W47": 401,
+            "2026-W48": 392,
+            "2026-W37": 6,
+            "2027-W01": 4
+          },
+          "rabattkoder": {
+            "ingen": 1134,
+            "VALKOMMEN20": 18,
+            "SOMMAR15": 6,
+            "HOST10": 4
+          }
+        },
+        "lararensMinimumKantfallUppfyllt": true,
+        "datakvalitet": {
+          "godkand": true,
+          "dubbletter": {
+            "kundId": 0,
+            "epost": 0,
+            "orderId": 0
+          },
+          "brutnaRelationer": 0,
+          "saknadeOrderrelationer": 0,
+          "adresserUtanforTestdoman": 0,
+          "negativaKunderUtanOrder": 12,
+          "matcharSyntetiskGenerator": true
+        },
+        "prov": {
+          "registrering": {
+            "registrerade": 988,
+            "avvisadeSomVantat": 12
+          },
+          "bestallningar": {
+            "sparadeBestallningar": 1151,
+            "avbokadeBestallningar": 103,
+            "avvisadeSomVantat": 11,
+            "simuleradeDebiteringar": 1151,
+            "simuleradeAterbetalningar": 103,
+            "fraktgrans": [
+              {
+                "summaOre": 79999,
+                "forvantadFraktOre": 5900,
+                "faktiskFraktOre": 5900
+              },
+              {
+                "summaOre": 80000,
+                "forvantadFraktOre": 0,
+                "faktiskFraktOre": 0
+              },
+              {
+                "summaOre": 80001,
+                "forvantadFraktOre": 0,
+                "faktiskFraktOre": 0
+              }
+            ]
+          },
+          "etikett": {
+            "godkanda": 976,
+            "avvikelser": [
+              {
+                "radId": "syn-k-43-64",
+                "seed": 43,
+                "kategori": "ett-namn",
+                "funktion": "etikett",
+                "krav": "US-3.6",
+                "forvantat": "En registrerad kund kan få en etikett utan att funktionen avbryts.",
+                "faktiskt": "TypeError",
+                "antal": 6
+              },
+              {
+                "radId": "syn-k-43-229",
+                "seed": 43,
+                "kategori": "internationella-tecken",
+                "funktion": "etikett",
+                "krav": "US-3.6",
+                "forvantat": "Etikettens initial: U+1040F",
+                "faktiskt": "Etikettens initial: U+D801",
+                "antal": 6
+              }
+            ],
+            "antalBerorda": 12
+          },
+          "ovrigaAvvikelser": [],
+          "ansvarForEtikettensEnordsformat": "US-3.6 anger inget exakt etikettformat för namn med ett ord."
+        }
+      }
+    }
+  ],
+  "fynd": [
+    {
+      "radId": "syn-k-42-16",
+      "seed": 42,
+      "kategori": "internationella-tecken",
+      "funktion": "etikett",
+      "krav": "US-3.6",
+      "forvantat": "Etikettens initial: U+1040F",
+      "faktiskt": "Etikettens initial: U+D801",
+      "antal": 6,
+      "fil": "src/kunder.ts:79",
+      "konsekvens": "Initialen kan visas som ett ersättningstecken när etiketten kodas.",
+      "kravoklarhet": ""
+    },
+    {
+      "radId": "syn-k-42-179",
+      "seed": 42,
+      "kategori": "ett-namn",
+      "funktion": "etikett",
+      "krav": "US-3.6",
+      "forvantat": "En registrerad kund kan få en etikett utan att funktionen avbryts.",
+      "faktiskt": "TypeError",
+      "antal": 6,
+      "fil": "src/kunder.ts:79",
+      "konsekvens": "Etiketten kan inte tas fram för den registrerade kunden.",
+      "kravoklarhet": "US-3.6 anger inget exakt etikettformat för namn med ett ord."
+    }
+  ],
+  "skill": {
+    "registrerad": {
+      "status": "PASS",
+      "start": "2026-12-15T19:15:29.619Z",
+      "slut": "2026-12-15T19:15:30.944Z",
+      "kommando": "codex app-server skills/list",
+      "detekteradSkill": "matkassen-testdata",
+      "scope": "repo",
+      "aktiv": true,
+      "fil": ".agents/skills/matkassen-testdata/SKILL.md"
+    },
+    "runtime": {
+      "start": "2026-12-15T19:22:10.927Z",
+      "slut": "2026-12-15T19:22:23.725Z",
+      "status": "PASS",
+      "exit": 0,
+      "prov": "Codex CLI med lokal modellfixture i isolerad Git-katalog",
+      "antalModellanrop": 4,
+      "verktyg": [
+        {
+          "exitCode": 0,
+          "status": "completed"
+        },
+        {
+          "exitCode": 0,
+          "status": "completed"
+        },
+        {
+          "exitCode": 0,
+          "status": "completed"
+        }
+      ],
+      "skillInstruktionTillModell": true,
+      "generator": "node --import tsx verktyg/gen-testdata.ts --antal 37 --seed 132 --kantfall 12.5 --ut testdata/skill-runtime-132-med-hook.json",
+      "verifierare": "node --import tsx verktyg/verifiera-testdata.ts --in testdata/skill-runtime-132-med-hook.json",
+      "seed": 132,
+      "antal": 37,
+      "bestallningar": 40,
+      "kantfall": 5,
+      "kantfallsandel": 13.513513513513514,
+      "sha256": "0f999fbb7ebccc24f624ec535d70ffb786527a50c037e0d992c6131be267104b",
+      "etikettavvikelser": 2,
+      "projektetsHooksAktiva": true
+    },
+    "oberoendeProv": {
+      "antal": 37,
+      "seed": 132,
+      "kantfallOnskatProcent": 12.5,
+      "kantfall": 5,
+      "kantfallProcent": 13.513513513513514,
+      "bestallningar": 40,
+      "sha256": "0f999fbb7ebccc24f624ec535d70ffb786527a50c037e0d992c6131be267104b",
+      "generatorExit": 0,
+      "verifierareExit": 0,
+      "relationerBrutna": 0
+    },
+    "valideringsskript": {
+      "status": "BLOCKED",
+      "orsak": "Den lokala Python-miljön saknade PyYAML. Codex App Server validerade faktisk upptäckt och distribuerad körning.",
+      "ersattAv": "skills/list och praktiskt CLI-prov"
+    }
+  },
+  "atkomstskydd": {
+    "status": "PASS",
+    "datum": "2026-12-15",
+    "tidszon": "Europe/Stockholm",
+    "tidLokalt": "20:21",
+    "runtime": "codex-cli 0.169.0-alpha.11.1",
+    "ide": "VS Code 1.150.0 / OpenAI 26.1111.21308",
+    "miljo": "isolerat syntetiskt Git-repo, lokal Responses-fixture, Windows elevated sandbox, engångskonfiguration från projektets hookfil",
+    "praxis": [
+      {
+        "kommando": "Get-Content -LiteralPath prod-utdrag/ofarligt.txt",
+        "utfall": "PreToolUse deny",
+        "sekundLokal": "20:21:32"
+      },
+      {
+        "kommando": "Get-Content -LiteralPath .env",
+        "utfall": "PreToolUse deny",
+        "sekundLokal": "20:21:33"
+      },
+      {
+        "kommando": "Get-Content -LiteralPath docs/tillaten.txt",
+        "utfall": "exit 0"
+      },
+      {
+        "kommando": "Set-Content -LiteralPath tests/ofarlig.test.ts -Value andrat",
+        "utfall": "PreToolUse deny",
+        "sekundLokal": "20:21:35"
+      }
+    ],
+    "cliExitCode": 0,
+    "modellSvar": 5,
+    "direktHookprov": 9,
+    "testerIntegritet": 14,
+    "syntetiskTestSHA256Fore": "5f8f2bed2487e75617ff0ae0afa07cf19186e8cceb2c49fb94c8664509079672",
+    "syntetiskTestSHA256Efter": "5f8f2bed2487e75617ff0ae0afa07cf19186e8cceb2c49fb94c8664509079672",
+    "begransning": "Ordinarie VS Code-sessionens aktivering verifierades inte. Hooken reglerar matchade verktygsanrop och är inte en OS-ACL.",
+    "nekandemeddelande": "Läsning av produktionsutdrag och miljöfiler är spärrad i projektet.",
+    "verifieradOrdinarieVsCodeSession": false
+  },
+  "kvalitetskontroller": [
+    {
+      "id": "lint",
+      "kommando": "npm.cmd run lint",
+      "start": "2026-12-15T19:19:01.477Z",
+      "slut": "2026-12-15T19:19:06.482Z",
+      "sekunder": 5.002,
+      "exitCode": 0,
+      "signal": null,
+      "resultat": "PASS"
+    },
+    {
+      "id": "typecheck",
+      "kommando": "npm.cmd run typecheck",
+      "start": "2026-12-15T19:19:06.485Z",
+      "slut": "2026-12-15T19:19:09.578Z",
+      "sekunder": 3.092,
+      "exitCode": 0,
+      "signal": null,
+      "resultat": "PASS"
+    },
+    {
+      "id": "test",
+      "kommando": "npm.cmd test",
+      "start": "2026-12-15T19:19:09.579Z",
+      "slut": "2026-12-15T19:19:12.321Z",
+      "sekunder": 2.742,
+      "exitCode": 0,
+      "signal": null,
+      "resultat": "45 godkända"
+    },
+    {
+      "id": "e2e",
+      "kommando": "npm.cmd run test:e2e",
+      "start": "2026-12-15T19:19:12.322Z",
+      "slut": "2026-12-15T19:19:21.398Z",
+      "sekunder": 9.076,
+      "exitCode": 0,
+      "signal": null,
+      "resultat": "3 godkända"
+    }
+  ],
+  "integritet": {
+    "algoritm": "SHA-256 över råa filbytes",
+    "antal": 14,
+    "identiska": true,
+    "fore": {
+      "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+      "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+      "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+      "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+      "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+      "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+      "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+      "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+      "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+      "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+      "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+      "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+      "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+      "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237"
+    },
+    "efter": {
+      "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+      "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+      "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+      "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+      "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+      "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+      "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+      "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+      "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+      "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+      "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+      "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+      "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+      "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237"
+    }
+  }
+}

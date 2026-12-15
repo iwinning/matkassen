@@ -1,0 +1,1105 @@
+diff --git a/tests/e2e/bestall.spec.ts b/tests/e2e/bestall.spec.ts
+index 02bc754..742ab28 100644
+--- a/tests/e2e/bestall.spec.ts
++++ b/tests/e2e/bestall.spec.ts
+@@ -1,35 +1,42 @@
+-import { expect, test } from '@playwright/test';
++import { expect } from '@playwright/test';
++import { fyllI, kvittorad, skicka, test } from './hjalp';
+ 
+-import { bestall, kvittorad } from './hjalp';
++test('E01 registrerar efter rättad e-post, beställer och visar komplett kvitto', async ({ butik }) => {
++  await fyllI(butik, { epost: 'felaktig-adress' });
++  await skicka(butik);
+ 
+-test('en kund kan beställa en kasse och får ett kvitto', async ({ page }) => {
+-  await bestall(page);
+-  await expect(page.getByRole('heading', { name: 'Tack för din beställning' })).toBeVisible();
+-  await expect(kvittorad(page, 'status')).toHaveText('Betald');
+-});
++  const varning = butik.getByRole('alert');
++  const kvitto = butik.getByRole('heading', { name: 'Tack för din beställning' });
++  await expect(varning).toBeVisible();
++  await expect(varning).toHaveText('E-postadressen ser inte ut att stämma.');
++  await expect(kvitto).toBeHidden();
+ 
+-test('en beställning går att avboka', async ({ page }) => {
+-  await bestall(page);
+-  await page.getByRole('button', { name: 'Avboka' }).click();
+-  await expect(kvittorad(page, 'status')).toHaveText('Avbokad');
+-});
++  await butik.getByLabel('E-post').fill('butik@example.invalid');
++  await skicka(butik);
+ 
+-test('en felaktig e-postadress ger ett felmeddelande', async ({ page }) => {
+-  await bestall(page, { epost: 'anna.example.com' });
+-  await expect(page.getByRole('alert')).toHaveText('E-postadressen ser inte ut att stämma.');
++  await expect(kvitto).toBeVisible();
++  await expect(varning).toBeHidden();
++  await expect(kvittorad(butik, 'id')).toHaveText(/\S/);
++  await expect(kvittorad(butik, 'vecka')).toHaveText('2026-W46');
++  await expect(kvittorad(butik, 'status')).toHaveText('Betald');
++  await expect(kvittorad(butik, 'delsumma')).toHaveText('549,00 kr');
++  await expect(kvittorad(butik, 'rabatt')).toHaveText('0,00 kr');
++  await expect(kvittorad(butik, 'frakt')).toHaveText('59,00 kr');
++  await expect(kvittorad(butik, 'attBetala')).toHaveText('608,00 kr');
++  await expect(kvittorad(butik, 'moms')).toHaveText('65,14 kr');
+ });
+ 
+-test('ett postnummer utanför leveransområdet ger ett felmeddelande', async ({ page }) => {
+-  await bestall(page, { postnummer: '90325' });
+-  await expect(page.getByRole('alert')).toHaveText('Vi levererar tyvärr inte till det postnumret.');
+-});
++test('E02 beställer och avbokar samma order genom formuläret', async ({ butik }) => {
++  await fyllI(butik);
++  await skicka(butik);
+ 
+-test('fyra kassar går inte att beställa', async ({ page }) => {
+-  await bestall(page, { antal: 4 });
+-  await expect(page.getByRole('alert')).toHaveText('Du kan beställa mellan 1 och 3 kassar.');
+-});
++  await expect(kvittorad(butik, 'status')).toHaveText('Betald');
++  const idRad = kvittorad(butik, 'id');
++  await expect(idRad).toHaveText(/\S/);
++  const orderId = await idRad.innerText();
++
++  await butik.getByRole('button', { name: 'Avboka', exact: true }).click();
+ 
+-test('en rabattkod som inte finns ger ett felmeddelande', async ({ page }) => {
+-  await bestall(page, { rabattkod: 'GRATIS' });
+-  await expect(page.getByRole('alert')).toHaveText('Rabattkoden finns inte.');
++  await expect(idRad).toHaveText(orderId);
++  await expect(kvittorad(butik, 'status')).toHaveText('Avbokad');
+ });
+diff --git a/tests/e2e/hjalp.ts b/tests/e2e/hjalp.ts
+index c0b1fbe..ce7bfa0 100644
+--- a/tests/e2e/hjalp.ts
++++ b/tests/e2e/hjalp.ts
+@@ -1,38 +1,40 @@
+-import { expect, type Page } from '@playwright/test';
++import { expect, test as playwright, type Page } from '@playwright/test';
++import { startaTestserver } from '../integration/hjalp';
+ 
+-export type Ifyllnad = {
+-  namn?: string;
+-  epost?: string;
+-  postnummer?: string;
+-  kasse?: 'snabb' | 'vego' | 'familj';
+-  antal?: number;
+-  rabattkod?: string;
+-};
++export const test = playwright.extend<{ butik: Page }>({
++  butik: async ({ page }, use) => {
++    const server = await startaTestserver({
++      klocka: () => new Date('2026-11-04T10:00:00Z'),
++    });
+ 
+-let lopnummer = 0;
++    try {
++      await page.goto(server.basUrl);
++      const vecka = page.getByLabel('Leveransvecka');
++      await expect(vecka.locator('option[value="2026-W46"]')).toHaveCount(1);
++      await vecka.selectOption('2026-W46');
++      await use(page);
++    } finally {
++      await server.stang();
++    }
++  },
++});
+ 
+-/** En e-postadress som ingen annan test har använt. */
+-export function nyEpost(): string {
+-  lopnummer += 1;
+-  return `kund-${Date.now()}-${lopnummer}@example.com`;
++export async function fyllI(
++  page: Page,
++  val: { epost?: string; rabattkod?: string } = {},
++) {
++  await page.getByLabel('Namn').fill('Test Kund');
++  await page.getByLabel('E-post').fill(val.epost ?? 'butik@example.invalid');
++  await page.getByLabel('Postnummer').fill('11455');
++  await page.getByLabel('Kasse').selectOption('vego');
++  await page.getByLabel('Antal').fill('1');
++  await page.getByLabel('Rabattkod').fill(val.rabattkod ?? '');
+ }
+ 
+-/** Öppnar sidan, fyller i formuläret och trycker på Beställ. */
+-export async function bestall(page: Page, ifyllnad: Ifyllnad = {}): Promise<void> {
+-  await page.goto('/');
+-  await expect(page.getByLabel('Leveransvecka').locator('option')).not.toHaveCount(0);
+-
+-  await page.getByLabel('Namn').fill(ifyllnad.namn ?? 'Anna Svensson');
+-  await page.getByLabel('E-post').fill(ifyllnad.epost ?? nyEpost());
+-  await page.getByLabel('Postnummer').fill(ifyllnad.postnummer ?? '11455');
+-  await page.getByLabel('Kasse').selectOption(ifyllnad.kasse ?? 'vego');
+-  await page.getByLabel('Antal').fill(String(ifyllnad.antal ?? 1));
+-  if (ifyllnad.rabattkod) await page.getByLabel('Rabattkod').fill(ifyllnad.rabattkod);
+-
+-  await page.getByRole('button', { name: 'Beställ' }).click();
++export function skicka(page: Page) {
++  return page.getByRole('button', { name: 'Beställ', exact: true }).click();
+ }
+ 
+-/** Värdet på en rad i kvittot, till exempel kvittorad(page, 'attBetala'). */
+ export function kvittorad(page: Page, falt: string) {
+   return page.locator(`#kvitto [data-falt="${falt}"]`);
+ }
+diff --git a/tests/e2e/pris.spec.ts b/tests/e2e/pris.spec.ts
+index 266140d..435d9e7 100644
+--- a/tests/e2e/pris.spec.ts
++++ b/tests/e2e/pris.spec.ts
+@@ -1,47 +1,13 @@
+-import { expect, test } from '@playwright/test';
+-
+-import { bestall, kvittorad } from './hjalp';
+-
+-test('en snabbkasse kostar 400 kr plus frakt', async ({ page }) => {
+-  await bestall(page, { kasse: 'snabb', antal: 1 });
+-  await expect(kvittorad(page, 'delsumma')).toHaveText('400,00 kr');
+-  await expect(kvittorad(page, 'attBetala')).toHaveText('459,00 kr');
+-});
+-
+-test('en vegokasse kostar 549 kr plus frakt', async ({ page }) => {
+-  await bestall(page, { kasse: 'vego', antal: 1 });
+-  await expect(kvittorad(page, 'delsumma')).toHaveText('549,00 kr');
+-  await expect(kvittorad(page, 'attBetala')).toHaveText('608,00 kr');
+-});
+-
+-test('en familjekasse kostar 699 kr plus frakt', async ({ page }) => {
+-  await bestall(page, { kasse: 'familj', antal: 1 });
+-  await expect(kvittorad(page, 'delsumma')).toHaveText('699,00 kr');
+-  await expect(kvittorad(page, 'attBetala')).toHaveText('758,00 kr');
+-});
+-
+-test('två vegokassar kostar 1 098 kr', async ({ page }) => {
+-  await bestall(page, { kasse: 'vego', antal: 2 });
+-  await expect(kvittorad(page, 'delsumma')).toHaveText('1098,00 kr');
+-});
+-
+-test('tre familjekassar kostar 2 097 kr', async ({ page }) => {
+-  await bestall(page, { kasse: 'familj', antal: 3 });
+-  await expect(kvittorad(page, 'delsumma')).toHaveText('2097,00 kr');
+-});
+-
+-test('frakten är fri för två vegokassar', async ({ page }) => {
+-  await bestall(page, { kasse: 'vego', antal: 2 });
+-  await expect(kvittorad(page, 'frakt')).toHaveText('0,00 kr');
+-});
+-
+-test('rabattkoden VALKOMMEN20 ger 20 procent', async ({ page }) => {
+-  await bestall(page, { kasse: 'vego', antal: 1, rabattkod: 'VALKOMMEN20' });
+-  await expect(kvittorad(page, 'rabatt')).toHaveText('109,80 kr');
+-  await expect(kvittorad(page, 'attBetala')).toHaveText('498,20 kr');
+-});
+-
+-test('momsen visas på kvittot', async ({ page }) => {
+-  await bestall(page, { kasse: 'vego', antal: 1 });
+-  await expect(kvittorad(page, 'moms')).toHaveText('72,96 kr');
++import { expect } from '@playwright/test';
++import { fyllI, kvittorad, skicka, test } from './hjalp';
++
++test('E13 köper med VALKOMMEN20 och ser rabatten på kvittot', async ({ butik }) => {
++  await fyllI(butik, { rabattkod: 'VALKOMMEN20' });
++  await skicka(butik);
++
++  await expect(kvittorad(butik, 'status')).toHaveText('Betald');
++  await expect(kvittorad(butik, 'delsumma')).toHaveText('549,00 kr');
++  await expect(kvittorad(butik, 'rabatt')).toHaveText('109,80 kr');
++  await expect(kvittorad(butik, 'frakt')).toHaveText('59,00 kr');
++  await expect(kvittorad(butik, 'attBetala')).toHaveText('498,20 kr');
+ });
+diff --git a/tests/enhet/bestallningar.test.ts b/tests/enhet/bestallningar.test.ts
+index d9e02f8..00ba483 100644
+--- a/tests/enhet/bestallningar.test.ts
++++ b/tests/enhet/bestallningar.test.ts
+@@ -1,15 +1,121 @@
+-import { describe, expect, test, vi } from 'vitest';
++import { expect, test, vi } from 'vitest';
++import { Bestallningar } from '../../src/bestallningar';
++import { Fel } from '../../src/fel';
++import { Kundregister } from '../../src/kunder';
+ 
+-describe('beställningar', () => {
+-  test('kunden debiteras när beställningen läggs', async () => {
+-    const betaltjanst = {
+-      debitera: vi.fn().mockResolvedValue({ referens: 'bet-1' }),
+-      aterbetala: vi.fn(),
+-    };
++function skapaFall() {
++  const kunder = new Kundregister();
++  const kund = kunder.registrera({
++    namn: 'Test Kund',
++    epost: 'enhet@example.invalid',
++    postnummer: '11455',
++  });
++
++  const debitera = vi.fn((_kundId: string, _beloppOre: number) =>
++    Promise.resolve({ referens: 'test-bet-1' }),
++  );
++  const aterbetala = vi.fn((_referens: string) => Promise.resolve());
++  const skicka = vi.fn((_kundId: string, _text: string) => Promise.resolve());
++
++  const ordrar = new Bestallningar(kunder, { debitera, aterbetala }, { skicka });
++  const fore = new Date('2026-11-04T10:00:00Z');
++  const efter = new Date('2026-11-09T12:00:00Z');
++  const indata = { kundId: kund.id, kasse: 'vego', antal: 1, vecka: '2026-W46' };
++
++  return { kund, ordrar, debitera, aterbetala, skicka, fore, efter, indata };
++}
++
++test('U01 lägger ordern med rätt debitering, referens och avisering', async () => {
++  const { kund, ordrar, debitera, skicka, fore, indata } = skapaFall();
++  const order = await ordrar.lagg(indata, fore);
++
++  expect(debitera).toHaveBeenCalledTimes(1);
++  expect(debitera).toHaveBeenCalledWith(kund.id, 60800);
++  expect(order).toMatchObject({
++    kundId: kund.id,
++    status: 'BETALD',
++    attBetalaOre: 60800,
++    betalningsreferens: 'test-bet-1',
++  });
++  expect(ordrar.hamta(order.id)).toEqual(order);
++  expect(skicka).toHaveBeenCalledTimes(1);
++  expect(skicka).toHaveBeenCalledWith(kund.id, expect.stringMatching(/tisdag.*46/i));
++});
++
++test('U17 betalningsfel lämnar kunden utan ny order eller avisering', async () => {
++  const { kund, ordrar, debitera, skicka, fore, indata } = skapaFall();
++  debitera.mockRejectedValueOnce(new Fel('BETALTJANST_SVARAR_INTE', 502));
++
++  await expect(ordrar.lagg(indata, fore)).rejects.toMatchObject({
++    kod: 'BETALTJANST_SVARAR_INTE',
++    status: 502,
++  });
++  expect(debitera).toHaveBeenCalledTimes(1);
++  expect(ordrar.forKund(kund.id)).toEqual([]);
++  expect(skicka).not.toHaveBeenCalled();
++});
++
++test('U18 avbokar, återbetalar rätt referens och aviserar kunden', async () => {
++  const { kund, ordrar, aterbetala, skicka, fore, indata } = skapaFall();
++  const order = await ordrar.lagg(indata, fore);
++  skicka.mockClear();
+ 
+-    const kvitto = await betaltjanst.debitera('k-1001', 54900);
++  const avbokad = await ordrar.avboka(order.id, fore);
+ 
+-    expect(betaltjanst.debitera).toHaveBeenCalledWith('k-1001', 54900);
+-    expect(kvitto.referens).toBe('bet-1');
++  expect(avbokad).toMatchObject({ id: order.id, status: 'AVBOKAD' });
++  expect(ordrar.hamta(order.id).status).toBe('AVBOKAD');
++  expect(aterbetala).toHaveBeenCalledTimes(1);
++  expect(aterbetala).toHaveBeenCalledWith('test-bet-1');
++  expect(skicka).toHaveBeenCalledTimes(1);
++  expect(skicka).toHaveBeenCalledWith(kund.id, expect.stringContaining(order.id));
++});
++
++test('U19 en andra avbokning återbetalar inte igen', async () => {
++  const { ordrar, aterbetala, fore, indata } = skapaFall();
++  const order = await ordrar.lagg(indata, fore);
++
++  await ordrar.avboka(order.id, fore);
++  const andra = await ordrar.avboka(order.id, fore);
++
++  expect(andra).toMatchObject({ id: order.id, status: 'AVBOKAD' });
++  expect(aterbetala).toHaveBeenCalledTimes(1);
++  expect(aterbetala).toHaveBeenCalledWith('test-bet-1');
++});
++
++test('U20 avvisar en sen avbokning utan återbetalning eller avisering', async () => {
++  const { ordrar, aterbetala, skicka, fore, efter, indata } = skapaFall();
++  const order = await ordrar.lagg(indata, fore);
++  skicka.mockClear();
++
++  await expect(ordrar.avboka(order.id, efter)).rejects.toMatchObject({
++    kod: 'BRYTTID_PASSERAD',
++    status: 409,
+   });
++  expect(ordrar.hamta(order.id).status).toBe('BETALD');
++  expect(aterbetala).not.toHaveBeenCalled();
++  expect(skicka).not.toHaveBeenCalled();
++});
++
++test('U21 överlappande avbokningar återbetalar samma order högst en gång', async () => {
++  const { ordrar, aterbetala, fore, indata } = skapaFall();
++  const order = await ordrar.lagg(indata, fore);
++
++  let slapp: () => void = () => {
++    throw new Error('Återbetalningsprovet saknar en styrd signal');
++  };
++  const hallOppet = new Promise<void>((klart) => {
++    slapp = klart;
++  });
++  aterbetala.mockReturnValue(hallOppet);
++
++  const forsta = ordrar.avboka(order.id, fore);
++  const andra = ordrar.avboka(order.id, fore);
++  const utfall = Promise.allSettled([forsta, andra]);
++  slapp();
++  const resultat = await utfall;
++
++  expect(resultat.some((svar) => svar.status === 'fulfilled')).toBe(true);
++  expect(ordrar.hamta(order.id).status).toBe('AVBOKAD');
++  expect(aterbetala).toHaveBeenCalledTimes(1);
++  expect(aterbetala).toHaveBeenCalledWith('test-bet-1');
+ });
+diff --git a/tests/enhet/kunder.test.ts b/tests/enhet/kunder.test.ts
+index 0c0dd1c..67f5546 100644
+--- a/tests/enhet/kunder.test.ts
++++ b/tests/enhet/kunder.test.ts
+@@ -1,25 +1,59 @@
+-import { describe, expect, test } from 'vitest';
+-
++import { expect, test } from 'vitest';
+ import { Kundregister, etikett } from '../../src/kunder';
+ 
+-describe('kunder', () => {
+-  test('en ny kund får ett kundnummer', () => {
++const kunddata = {
++  namn: 'Test Kund',
++  epost: 'kund@example.invalid',
++  postnummer: '11455',
++};
++
++test('U02 sparar giltiga kunder med skilda kundnummer', () => {
++  const register = new Kundregister();
++  const forsta = register.registrera(kunddata);
++  const andra = register.registrera({ ...kunddata, epost: 'annan@example.invalid' });
++
++  expect(forsta.id).toMatch(/\S/);
++  expect(andra.id).toMatch(/\S/);
++  expect(andra.id).not.toBe(forsta.id);
++  expect(register.hamta(forsta.id)).toMatchObject(kunddata);
++  expect(register.hamta(andra.id).epost).toBe('annan@example.invalid');
++  expect(register.antal()).toBe(2);
++});
++
++test('U03 etiketten visar initial, efternamn och postnummer', () => {
++  const kund = new Kundregister().registrera(kunddata);
++
++  expect(etikett(kund)).toBe('T. KUND, 11455');
++});
++
++test('U22 godtar gränserna 10–19 och avvisar närmaste prefix utanför', () => {
++  for (const postnummer of ['10000', '19999']) {
++    const kund = new Kundregister().registrera({ ...kunddata, postnummer });
++    expect(kund.postnummer).toBe(postnummer);
++  }
++
++  for (const postnummer of ['09999', '20000']) {
+     const register = new Kundregister();
+-    const kund = register.registrera({
+-      namn: 'Anna Svensson',
+-      epost: 'anna@example.com',
+-      postnummer: '11455',
+-    });
+-    expect(kund.id).toBe('k-1001');
+-  });
+-
+-  test('etiketten visar initial, efternamn och postnummer', () => {
++    expect(() => register.registrera({ ...kunddata, postnummer })).toThrow(
++      expect.objectContaining({ kod: 'UTANFOR_LEVERANSOMRADE', status: 400 }),
++    );
++    expect(register.antal()).toBe(0);
++  }
++});
++
++test('U23 avvisar ogiltiga kundfält med rätt kod utan att spara', () => {
++  const fall = [
++    { andring: { namn: '' }, kod: 'NAMN_SAKNAS' },
++    { andring: { epost: 'felaktig-adress' }, kod: 'OGILTIG_EPOST' },
++    { andring: { postnummer: '9999' }, kod: 'OGILTIGT_POSTNUMMER' },
++    { andring: { postnummer: '100000' }, kod: 'OGILTIGT_POSTNUMMER' },
++  ];
++
++  for (const { andring, kod } of fall) {
+     const register = new Kundregister();
+-    const kund = register.registrera({
+-      namn: 'Anna Svensson',
+-      epost: 'anna@example.com',
+-      postnummer: '11455',
+-    });
+-    expect(etikett(kund)).toBe('A. SVENSSON, 11455');
+-  });
++    expect(() => register.registrera({ ...kunddata, ...andring }), kod).toThrow(
++      expect.objectContaining({ kod, status: 400 }),
++    );
++    expect(register.antal()).toBe(0);
++  }
+ });
+diff --git a/tests/enhet/pris.test.ts b/tests/enhet/pris.test.ts
+index 5286b7b..f227f11 100644
+--- a/tests/enhet/pris.test.ts
++++ b/tests/enhet/pris.test.ts
+@@ -1,45 +1,87 @@
+-import { describe, expect, test } from 'vitest';
+-
+-import {
+-  MOMS_PROCENT,
+-  delsumma,
+-  frakt,
+-  hittaKasse,
+-  momsDel,
+-  rabatt,
+-  summera,
+-} from '../../src/pris';
+-
+-const vego = hittaKasse('vego');
+-
+-describe('pris', () => {
+-  test('två vegokassar kostar 1 098 kr', () => {
+-    expect(delsumma(vego, 2)).toBe(109800);
+-  });
++import { expect, test } from 'vitest';
++import { delsumma, frakt, hittaKasse, momsDel, rabatt, summera } from '../../src/pris';
+ 
+-  test('noll kassar går inte att beställa', () => {
+-    try {
+-      delsumma(vego, 0);
+-    } catch (fel) {
+-      expect(fel).toBeInstanceOf(Error);
+-    }
+-  });
++test('U06 två Vegokassar har delsumman 109 800 öre', () => {
++  expect(delsumma(hittaKasse('vego'), 2)).toBe(109800);
++});
++
++test('U07 avvisar antal utanför 1–3 och antal som inte är heltal', () => {
++  const kasse = hittaKasse('snabb');
++
++  for (const antal of [-1, 0, 4, 1.5]) {
++    expect(() => delsumma(kasse, antal), `antal ${antal}`).toThrow(
++      expect.objectContaining({ kod: 'OGILTIGT_ANTAL', status: 400 }),
++    );
++  }
++});
++
++test('U08 20 procent av 54 900 öre ger 10 980 öre rabatt', () => {
++  expect(rabatt(54900, 20)).toBe(10980);
++});
++
++test('U09 räknar ut momsdelen ur ett belopp inklusive moms', () => {
++  expect(momsDel(11200)).toBe(1200);
++  expect(momsDel(54900)).toBe(5882);
++  expect(momsDel(14)).toBe(2);
++});
++
++test('U10 fri frakt börjar vid exakt 80 000 öre', () => {
++  expect(frakt(79999)).toBe(5900);
++  expect(frakt(80000)).toBe(0);
++  expect(frakt(80001)).toBe(0);
++});
+ 
+-  test('20 procent rabatt på en vegokasse är 109,80 kr', () => {
+-    expect(rabatt(54900, 20)).toBe(10980);
++test('U11 summerar hela kvittot för en Vegokasse utan rabatt', () => {
++  expect(summera(hittaKasse('vego'), 1, 0)).toEqual({
++    delsummaOre: 54900,
++    rabattOre: 0,
++    fraktOre: 5900,
++    attBetalaOre: 60800,
++    momsOre: 6514,
+   });
++});
++
++test('U12 räknar frakt efter att rabatten har dragits av', () => {
++  const syntetiskKasse = {
++    id: 'testkasse',
++    namn: 'Testkasse',
++    prisOre: 85000,
++    portioner: 2,
++  };
+ 
+-  test('momsen räknas på beloppet', () => {
+-    expect(momsDel(54900)).toBe(Math.round((54900 * MOMS_PROCENT) / 100));
++  expect(summera(syntetiskKasse, 1, 10)).toMatchObject({
++    delsummaOre: 85000,
++    rabattOre: 8500,
++    fraktOre: 5900,
++    attBetalaOre: 82400,
+   });
++});
++
++test('U13 tillåter en till tre Snabbkassar och summerar en med frakt', () => {
++  const snabb = hittaKasse('snabb');
++
++  expect([1, 2, 3].map((antal) => delsumma(snabb, antal)))
++    .toEqual([40000, 80000, 120000]);
+ 
+-  test('frakten är 59 kr för små beställningar och fri för stora', () => {
+-    expect(frakt(50000)).toBe(5900);
+-    expect(frakt(100000)).toBe(0);
++  expect(summera(snabb, 1, 0)).toMatchObject({
++    delsummaOre: 40000,
++    fraktOre: 5900,
++    attBetalaOre: 45900,
+   });
++});
+ 
+-  test('en beställning går att summera', () => {
+-    const summering = summera(vego, 1, 0);
+-    expect(summering).toBeDefined();
++test('U14 en Familjekasse kostar 75 800 öre inklusive frakt', () => {
++  expect(summera(hittaKasse('familj'), 1, 0)).toMatchObject({
++    delsummaOre: 69900,
++    fraktOre: 5900,
++    attBetalaOre: 75800,
+   });
+ });
++
++test('U15 tre Familjekassar har delsumman 209 700 öre', () => {
++  expect(delsumma(hittaKasse('familj'), 3)).toBe(209700);
++});
++
++test('U16 avrundar rabatten till närmaste öre vid ett halvt öre', () => {
++  expect(rabatt(54905, 10)).toBe(5491);
++});
+diff --git b/tests/enhet/rabattkoder.test.ts b/tests/enhet/rabattkoder.test.ts
+new file mode 100644
+index 0000000..df71fe7
+--- /dev/null
++++ b/tests/enhet/rabattkoder.test.ts
+@@ -0,0 +1,25 @@
++import { expect, test } from 'vitest';
++import { rabattprocent } from '../../src/rabattkoder';
++
++test('U24 välkomstrabatt gäller före, men inte efter, ett betalt köp', () => {
++  const nu = new Date('2026-11-04T12:00:00Z');
++
++  expect(rabattprocent('VALKOMMEN20', 0, nu)).toBe(20);
++  expect(() => rabattprocent('VALKOMMEN20', 1, nu)).toThrow(
++    expect.objectContaining({ kod: 'RABATTKOD_BARA_FORSTA', status: 400 }),
++  );
++});
++
++test('U25 båda tidsbegränsade koderna gäller sin sista dag men inte dagen efter', () => {
++  const fall = [
++    { kod: 'HOST10', procent: 10, sista: '2026-12-31', efter: '2027-01-01' },
++    { kod: 'SOMMAR15', procent: 15, sista: '2026-08-31', efter: '2026-09-01' },
++  ];
++
++  for (const { kod, procent, sista, efter } of fall) {
++    expect(rabattprocent(kod, 0, new Date(`${sista}T12:00:00Z`))).toBe(procent);
++    expect(() => rabattprocent(kod, 0, new Date(`${efter}T12:00:00Z`))).toThrow(
++      expect.objectContaining({ kod: 'RABATTKOD_UTGANGEN', status: 400 }),
++    );
++  }
++});
+diff --git a/tests/integration/api.test.ts b/tests/integration/api.test.ts
+index bd88743..21755df 100644
+--- a/tests/integration/api.test.ts
++++ b/tests/integration/api.test.ts
+@@ -1,57 +1,332 @@
+-import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+-
++import { afterEach, beforeEach, expect, test, vi } from 'vitest';
++import { Fel } from '../../src/fel';
++import { Kundregister } from '../../src/kunder';
+ import { startaTestserver, type Testserver } from './hjalp';
+ 
+-// Onsdag 4 november 2026. Vecka 46 går fortfarande att beställa till.
+-const klocka = () => new Date('2026-11-04T10:00:00Z');
++const kunddata = {
++  namn: 'Test Kund',
++  epost: 'api@example.invalid',
++  postnummer: '11455',
++};
++const orderdata = { kasse: 'vego', antal: 1, vecka: '2026-W46' };
++type IdSvar = { id: string };
+ 
+-describe('API', () => {
+-  let server: Testserver;
++async function startaFall() {
++  const tid = { nu: new Date('2026-11-04T10:00:00Z') };
++  const kunder = new Kundregister();
++  const debitera = vi.fn((_kundId: string, _beloppOre: number) =>
++    Promise.resolve({ referens: 'test-bet-api' }),
++  );
++  const aterbetala = vi.fn((_referens: string) => Promise.resolve());
++  const skicka = vi.fn((_kundId: string, _text: string) => Promise.resolve());
+ 
+-  beforeAll(async () => {
+-    server = await startaTestserver({ klocka });
++  const server = await startaTestserver({
++    klocka: () => tid.nu,
++    kunder,
++    betaltjanst: { debitera, aterbetala },
++    aviserare: { skicka },
+   });
+ 
+-  afterAll(async () => {
+-    await server.stang();
+-  });
++  return { server, tid, kunder, debitera, aterbetala, skicka };
++}
+ 
+-  test('GET /kassar listar de tre kassarna', async () => {
+-    const { status, svar } = await server.anropa('GET', '/kassar');
+-    expect(status).toBe(200);
+-    expect(svar).toHaveLength(3);
+-  });
++let fall: Awaited<ReturnType<typeof startaFall>>;
++beforeEach(async () => { fall = await startaFall(); });
++afterEach(async () => { await fall?.server.stang(); });
++
++async function kontrolleraFel(
++  anrop: ReturnType<Testserver['anropa']>,
++  status: number,
++  fel: string,
++) {
++  const svar = await anrop;
++  expect(svar.status, `HTTP-status för ${fel}`).toBe(status);
++  expect(svar.svar).toMatchObject({ fel });
++}
+ 
+-  test('POST /kunder skapar en kund', async () => {
+-    const { status, svar } = await server.anropa('POST', '/kunder', {
+-      namn: 'Anna Svensson',
+-      epost: 'anna@example.com',
+-      postnummer: '11455',
+-    });
+-    expect(status).toBe(201);
+-    expect(svar.id).toMatch(/^k-\d+$/);
++async function registreraKund() {
++  const svar = await fall.server.anropa<IdSvar>('POST', '/kunder', kunddata);
++  expect(svar.status).toBe(201);
++  expect(svar.svar.id).toMatch(/\S/);
++  return svar.svar.id;
++}
++
++async function laggOrder(kundId: string, vecka = orderdata.vecka) {
++  const svar = await fall.server.anropa<IdSvar>('POST', '/bestallningar', {
++    ...orderdata,
++    kundId,
++    vecka,
+   });
++  expect(svar.status).toBe(201);
++  expect(svar.svar.id).toMatch(/\S/);
++  return svar.svar.id;
++}
++
++test('I01 GET /kassar svarar 200 med alla tre kompletta kassor', async () => {
++  const { status, svar } = await fall.server.anropa('GET', '/kassar');
++
++  expect(status).toBe(200);
++  expect(svar).toHaveLength(3);
++  expect(svar).toEqual(expect.arrayContaining([
++    expect.objectContaining({ id: 'snabb', namn: 'Snabbkassen', prisOre: 40000, portioner: 2 }),
++    expect.objectContaining({ id: 'vego', namn: 'Vegokassen', prisOre: 54900, portioner: 4 }),
++    expect.objectContaining({ id: 'familj', namn: 'Familjekassen', prisOre: 69900, portioner: 4 }),
++  ]));
++});
++
++test('I05 GET /leveransveckor ger tre beställningsbara veckor i ordning', async () => {
++  const { status, svar } = await fall.server.anropa('GET', '/leveransveckor');
++
++  expect(status).toBe(200);
++  expect(svar).toEqual(['2026-W46', '2026-W47', '2026-W48']);
++});
++
++test('I02 POST /kunder skapar en kund som kan hämtas med sitt ID', async () => {
++  const skapad = await fall.server.anropa<IdSvar>('POST', '/kunder', kunddata);
++
++  expect(skapad.status).toBe(201);
++  expect(skapad.svar.id).toMatch(/\S/);
++  expect(skapad.svar).toMatchObject(kunddata);
++
++  const hamtad = await fall.server.anropa('GET', `/kunder/${skapad.svar.id}`);
++  expect(hamtad.status).toBe(200);
++  expect(hamtad.svar).toMatchObject({ ...kunddata, id: skapad.svar.id });
++});
++
++test('I06 dubblettregistrering ger 409 EPOST_FINNS och lämnar en kund', async () => {
++  await registreraKund();
++  const dubblett = await fall.server.anropa('POST', '/kunder', kunddata);
+ 
+-  test('POST /bestallningar skapar en betald beställning', async () => {
+-    const kund = await server.anropa('POST', '/kunder', {
+-      namn: 'Bo Lind',
+-      epost: 'bo@example.com',
+-      postnummer: '12630',
+-    });
+-    const { status, svar } = await server.anropa('POST', '/bestallningar', {
+-      kundId: kund.svar.id,
+-      kasse: 'vego',
+-      antal: 2,
+-      vecka: '2026-W46',
+-    });
+-    expect(status).toBe(201);
+-    expect(svar.status).toBe('BETALD');
+-    expect(svar.attBetalaOre).toBe(109800);
++  expect(dubblett.svar).toMatchObject({ fel: 'EPOST_FINNS' });
++  expect(fall.kunder.antal()).toBe(1);
++  expect(dubblett.status).toBe(409);
++});
++
++test('I07 ogiltiga kundfält ger 400 med rätt felkod', async () => {
++  const prov = [
++    { andring: { namn: undefined }, fel: 'NAMN_SAKNAS' },
++    { andring: { epost: 'felaktig-adress' }, fel: 'OGILTIG_EPOST' },
++    { andring: { postnummer: '1234' }, fel: 'OGILTIGT_POSTNUMMER' },
++  ];
++
++  for (const { andring, fel } of prov) {
++    await kontrolleraFel(
++      fall.server.anropa('POST', '/kunder', { ...kunddata, ...andring }),
++      400,
++      fel,
++    );
++  }
++  expect(fall.kunder.antal()).toBe(0);
++});
++
++test('I08 giltigt postnummer utanför området ger 400 UTANFOR_LEVERANSOMRADE', async () => {
++  await kontrolleraFel(
++    fall.server.anropa('POST', '/kunder', { ...kunddata, postnummer: '20000' }),
++    400,
++    'UTANFOR_LEVERANSOMRADE',
++  );
++  expect(fall.kunder.antal()).toBe(0);
++});
++
++test('I03 POST /bestallningar returnerar ett komplett betalt kvitto', async () => {
++  const kundId = await registreraKund();
++  const order = await fall.server.anropa<IdSvar>('POST', '/bestallningar', {
++    ...orderdata,
++    kundId,
++    antal: 2,
+   });
+ 
+-  test('GET /bestallningar/{id} svarar 404 för en beställning som inte finns', async () => {
+-    const { status, svar } = await server.anropa('GET', '/bestallningar/b-9999');
+-    expect(status).toBe(404);
+-    expect(svar.fel).toBe('BESTALLNING_SAKNAS');
++  expect(order.status).toBe(201);
++  expect(order.svar.id).toMatch(/\S/);
++  expect(fall.debitera).toHaveBeenCalledTimes(1);
++  expect(fall.debitera).toHaveBeenCalledWith(kundId, 109800);
++  expect(order.svar).toMatchObject({
++    id: order.svar.id,
++    kundId,
++    kasse: 'vego',
++    antal: 2,
++    vecka: '2026-W46',
++    status: 'BETALD',
++    delsummaOre: 109800,
++    rabattOre: 0,
++    fraktOre: 0,
++    attBetalaOre: 109800,
++    betalningsreferens: 'test-bet-api',
++    skapad: '2026-11-04T10:00:00.000Z',
+   });
++
++  const hamtad = await fall.server.anropa('GET', `/bestallningar/${order.svar.id}`);
++  expect(hamtad).toEqual({ status: 200, svar: order.svar });
++  expect(order.svar).toMatchObject({ momsOre: 11764 });
++});
++
++test('I04 saknad order ger samma 404 vid uppslag och avbokning', async () => {
++  for (const metod of ['GET', 'DELETE']) {
++    await kontrolleraFel(
++      fall.server.anropa(metod, '/bestallningar/b-saknas'),
++      404,
++      'BESTALLNING_SAKNAS',
++    );
++  }
++  expect(fall.aterbetala).not.toHaveBeenCalled();
++});
++
++test('I09 saknad kund ger 404 vid uppslag och beställning', async () => {
++  const kundId = 'k-saknas';
++
++  await kontrolleraFel(fall.server.anropa('GET', `/kunder/${kundId}`), 404, 'KUND_SAKNAS');
++  await kontrolleraFel(
++    fall.server.anropa('POST', '/bestallningar', { ...orderdata, kundId }),
++    404,
++    'KUND_SAKNAS',
++  );
++  expect(fall.debitera).not.toHaveBeenCalled();
++});
++
++test('I10 antal 0, 4 och 1,5 ger 400 OGILTIGT_ANTAL', async () => {
++  const kundId = await registreraKund();
++
++  for (const antal of [0, 4, 1.5]) {
++    await kontrolleraFel(
++      fall.server.anropa('POST', '/bestallningar', { ...orderdata, kundId, antal }),
++      400,
++      'OGILTIGT_ANTAL',
++    );
++  }
++  expect(fall.debitera).not.toHaveBeenCalled();
++});
++
++test('I11 ogiltig vecka och okänd kasse ger respektive 400-fel', async () => {
++  const kundId = await registreraKund();
++  const prov = [
++    { andring: { vecka: '2026-W00' }, fel: 'OGILTIG_VECKA' },
++    { andring: { kasse: 'saknas' }, fel: 'OKAND_KASSE' },
++  ];
++
++  for (const { andring, fel } of prov) {
++    await kontrolleraFel(
++      fall.server.anropa('POST', '/bestallningar', { ...orderdata, kundId, ...andring }),
++      400,
++      fel,
++    );
++  }
++  expect(fall.debitera).not.toHaveBeenCalled();
++});
++
++test('I12 betalningsfel ger 502, tom plocklista och ingen avisering', async () => {
++  const kundId = await registreraKund();
++  fall.debitera.mockRejectedValueOnce(new Fel('BETALTJANST_SVARAR_INTE', 502));
++
++  await kontrolleraFel(
++    fall.server.anropa('POST', '/bestallningar', { ...orderdata, kundId }),
++    502,
++    'BETALTJANST_SVARAR_INTE',
++  );
++  expect(fall.debitera).toHaveBeenCalledTimes(1);
++  expect(await fall.server.anropa('GET', '/plocklista?vecka=2026-W46'))
++    .toEqual({ status: 200, svar: [] });
++  expect(fall.skicka).not.toHaveBeenCalled();
++});
++
++test('I13 okänd rabattkod ger 400 OKAND_RABATTKOD före debitering', async () => {
++  const kundId = await registreraKund();
++
++  await kontrolleraFel(
++    fall.server.anropa('POST', '/bestallningar', { ...orderdata, kundId, rabattkod: 'SAKNAS' }),
++    400,
++    'OKAND_RABATTKOD',
++  );
++  expect(fall.debitera).not.toHaveBeenCalled();
++});
++
++test('I14 utgången SOMMAR15 ger 400 RABATTKOD_UTGANGEN före debitering', async () => {
++  const kundId = await registreraKund();
++
++  await kontrolleraFel(
++    fall.server.anropa('POST', '/bestallningar', { ...orderdata, kundId, rabattkod: 'SOMMAR15' }),
++    400,
++    'RABATTKOD_UTGANGEN',
++  );
++  expect(fall.debitera).not.toHaveBeenCalled();
++});
++
++test('I15 tidigare betald order stoppar VALKOMMEN20 för samma kund', async () => {
++  const kundId = await registreraKund();
++  await laggOrder(kundId);
++
++  await kontrolleraFel(
++    fall.server.anropa('POST', '/bestallningar', {
++      ...orderdata,
++      kundId,
++      rabattkod: 'VALKOMMEN20',
++    }),
++    400,
++    'RABATTKOD_BARA_FORSTA',
++  );
++  expect(fall.debitera).toHaveBeenCalledTimes(1);
++});
++
++test('I16 DELETE avbokar och återbetalar rätt order', async () => {
++  const id = await laggOrder(await registreraKund());
++  const sokvag = `/bestallningar/${id}`;
++  fall.skicka.mockClear();
++
++  const avbokning = await fall.server.anropa('DELETE', sokvag);
++  expect(avbokning).toMatchObject({ status: 200, svar: { id, status: 'AVBOKAD' } });
++  expect(await fall.server.anropa('GET', sokvag))
++    .toMatchObject({ status: 200, svar: { id, status: 'AVBOKAD' } });
++  expect(fall.aterbetala).toHaveBeenCalledTimes(1);
++  expect(fall.aterbetala).toHaveBeenCalledWith('test-bet-api');
++  expect(fall.skicka).toHaveBeenCalledTimes(1);
++});
++
++test('I17 upprepad DELETE ger samma avbokade order och endast en återbetalning', async () => {
++  const id = await laggOrder(await registreraKund());
++  const sokvag = `/bestallningar/${id}`;
++
++  const forsta = await fall.server.anropa('DELETE', sokvag);
++  const andra = await fall.server.anropa('DELETE', sokvag);
++
++  expect(forsta).toMatchObject({ status: 200, svar: { id, status: 'AVBOKAD' } });
++  expect(andra).toEqual(forsta);
++  expect(fall.aterbetala).toHaveBeenCalledTimes(1);
++  expect(fall.aterbetala).toHaveBeenCalledWith('test-bet-api');
++});
++
++test('I18 plocklistan innehåller exakt de betalda ordrarna för målveckan', async () => {
++  const kundId = await registreraKund();
++  const betald = await laggOrder(kundId, '2026-W46');
++  const avbokad = await laggOrder(kundId, '2026-W46');
++  await laggOrder(kundId, '2026-W47');
++
++  expect(await fall.server.anropa('DELETE', `/bestallningar/${avbokad}`))
++    .toMatchObject({ status: 200, svar: { status: 'AVBOKAD' } });
++
++  const { status, svar } = await fall.server.anropa('GET', '/plocklista?vecka=2026-W46');
++  expect(status).toBe(200);
++  expect(svar).toEqual([
++    expect.objectContaining({ id: betald, vecka: '2026-W46', status: 'BETALD' }),
++  ]);
++});
++
++test('I19 efter bryttiden nekas både köp och avbokning utan betalningseffekter', async () => {
++  const kundId = await registreraKund();
++  const id = await laggOrder(kundId);
++  fall.tid.nu = new Date('2026-11-09T12:00:00Z');
++
++  await kontrolleraFel(
++    fall.server.anropa('POST', '/bestallningar', { ...orderdata, kundId }),
++    409,
++    'BRYTTID_PASSERAD',
++  );
++  await kontrolleraFel(
++    fall.server.anropa('DELETE', `/bestallningar/${id}`),
++    409,
++    'BRYTTID_PASSERAD',
++  );
++
++  expect(fall.debitera).toHaveBeenCalledTimes(1);
++  expect(fall.aterbetala).not.toHaveBeenCalled();
++  expect(await fall.server.anropa('GET', `/bestallningar/${id}`))
++    .toMatchObject({ status: 200, svar: { id, status: 'BETALD' } });
+ });
+diff --git b/tests/integration/feltexter.test.ts b/tests/integration/feltexter.test.ts
+new file mode 100644
+index 0000000..2d12d3c
+--- /dev/null
++++ b/tests/integration/feltexter.test.ts
+@@ -0,0 +1,60 @@
++import { readFile } from 'node:fs/promises';
++import { runInNewContext } from 'node:vm';
++import { expect, test, vi } from 'vitest';
++
++type Skicka = (handelse: { preventDefault(): void }) => Promise<void>;
++
++test('I20 API-felkoder visas med rätt meddelande i formuläret', async () => {
++  const app = await readFile(new URL('../../public/app.js', import.meta.url), 'utf8');
++  const prov = [
++    ['/kunder', 'OGILTIG_EPOST', 'E-postadressen ser inte ut att stämma.'],
++    ['/kunder', 'UTANFOR_LEVERANSOMRADE', 'Vi levererar tyvärr inte till det postnumret.'],
++    ['/bestallningar', 'OGILTIGT_ANTAL', 'Du kan beställa mellan 1 och 3 kassar.'],
++    ['/bestallningar', 'OKAND_RABATTKOD', 'Rabattkoden finns inte.'],
++  ] as const;
++
++  for (const [felvag, fel, text] of prov) {
++    const alert = { hidden: true, textContent: '' };
++    const kvitto = { hidden: true };
++    const lyssnare = vi.fn<(_handelse: string, _hantera: Skicka) => void>();
++    const formular = {
++      addEventListener: lyssnare,
++      kasse: { replaceChildren: vi.fn() },
++      vecka: { replaceChildren: vi.fn() },
++    };
++    const element: Record<string, unknown> = {
++      '#bestall': formular,
++      '#felmeddelande': alert,
++      '#kvitto': kvitto,
++      '#avboka': { addEventListener: vi.fn() },
++    };
++
++    await runInNewContext(app, {
++      document: { querySelector: (selektor: string) => element[selektor] },
++      FormData: class {
++        *[Symbol.iterator]() {
++          yield* Object.entries({
++            namn: 'Test Kund',
++            epost: 'ui@example.invalid',
++            postnummer: '11455',
++            kasse: 'vego',
++            antal: '1',
++            vecka: '2026-W46',
++          });
++        }
++      },
++      fetch: async (sokvag: string) => {
++        if (sokvag === felvag) return { ok: false, json: async () => ({ fel }) };
++        if (sokvag === '/kunder') return { ok: true, json: async () => ({ id: 'k-test' }) };
++        return { ok: true, json: async () => [] };
++      },
++    });
++
++    const skicka = lyssnare.mock.calls.find(([handelse]) => handelse === 'submit')?.[1];
++    if (!skicka) throw new Error('Formuläret saknar submit-hanterare');
++
++    await skicka({ preventDefault: vi.fn() });
++    expect(alert, fel).toEqual({ hidden: false, textContent: text });
++    expect(kvitto.hidden).toBe(true);
++  }
++});
+diff --git a/tests/integration/hjalp.ts b/tests/integration/hjalp.ts
+index 5e378dd..216e201 100644
+--- a/tests/integration/hjalp.ts
++++ b/tests/integration/hjalp.ts
+@@ -1,30 +1,52 @@
+-import { createServer, type Server } from 'node:http';
++import { createServer } from 'node:http';
+ import type { AddressInfo } from 'node:net';
+-
+ import { skapaApp, type Beroenden } from '../../src/app';
+ 
+ export type Testserver = {
+-  /** Skickar ett anrop till API:et och ger tillbaka status och svar. */
+-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- svaret är JSON vars form testet själv kontrollerar
+-  anropa(metod: string, sokvag: string, data?: unknown): Promise<{ status: number; svar: any }>;
++  basUrl: string;
++  anropa<T = unknown>(
++    metod: string,
++    sokvag: string,
++    data?: unknown,
++  ): Promise<{ status: number; svar: T }>;
+   stang(): Promise<void>;
+ };
+ 
+-/** Startar API:et på en ledig port, med de beroenden testet vill byta ut. */
+ export async function startaTestserver(beroenden: Beroenden = {}): Promise<Testserver> {
+-  const server: Server = createServer(skapaApp(beroenden));
+-  await new Promise<void>((klar) => server.listen(0, klar));
++  const server = createServer(skapaApp(beroenden));
++
++  await new Promise<void>((klart, misslyckades) => {
++    server.once('error', misslyckades);
++    server.listen(0, '127.0.0.1', () => {
++      server.off('error', misslyckades);
++      klart();
++    });
++  });
++
+   const { port } = server.address() as AddressInfo;
++  const basUrl = `http://127.0.0.1:${port}`;
+ 
+   return {
+-    async anropa(metod, sokvag, data) {
+-      const svar = await fetch(`http://localhost:${port}${sokvag}`, {
++    basUrl,
++    async anropa<T = unknown>(metod: string, sokvag: string, data?: unknown) {
++      const svar = await fetch(new URL(sokvag, basUrl), {
+         method: metod,
+-        headers: data ? { 'content-type': 'application/json' } : {},
+-        body: data ? JSON.stringify(data) : undefined,
++        headers: data === undefined ? undefined : { 'content-type': 'application/json' },
++        body: data === undefined ? undefined : JSON.stringify(data),
+       });
+-      return { status: svar.status, svar: await svar.json() };
++      return { status: svar.status, svar: (await svar.json()) as T };
+     },
+-    stang: () => new Promise<void>((klar) => server.close(() => klar())),
++    stang: () =>
++      new Promise<void>((klart, misslyckades) => {
++        if (!server.listening) {
++          klart();
++          return;
++        }
++
++        server.close((fel) => {
++          if (fel) misslyckades(fel);
++          else klart();
++        });
++      }),
+   };
+ }

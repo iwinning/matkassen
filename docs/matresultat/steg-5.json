@@ -1,0 +1,1581 @@
+{
+  "schemaVersion": 1,
+  "datum": "2026-12-15",
+  "tidszon": "Europe/Stockholm",
+  "status": "PASS",
+  "git": {
+    "bas": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+    "gren": "feature/steg-5-incidentanalys",
+    "steg6Parkering": "922c21a96c5cfee28e78e8ef65af742b99194895"
+  },
+  "tidslinje": {
+    "typ": "KORRELERAD_INCIDENTTIDSLINJE",
+    "underlag": {
+      "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+      "kallor": [
+        "incident/README.md",
+        "incident/api.jsonl",
+        "incident/avisering.jsonl",
+        "incident/betalning.jsonl",
+        "incident/order.jsonl"
+      ],
+      "loggrader": 1177,
+      "tidszon": "UTC i ts, Europe/Stockholm UTC+01:00 vid incidenten"
+    },
+    "tidsglapp": {
+      "listjobbLokal": "2026-11-09T00:00:00+01:00",
+      "listjobbUtc": "2026-11-08T23:00:00.000Z",
+      "orderkontrollUtc": "2026-11-09T00:00:00.000Z",
+      "orderkontrollLokal": "2026-11-09T01:00:00+01:00",
+      "glappSekunder": 3600
+    },
+    "volym": {
+      "fore": {
+        "bestallningar": 44,
+        "kassar": 68,
+        "antalPerOrdre": {
+          "1": 25,
+          "2": 14,
+          "3": 5
+        }
+      },
+      "efter": {
+        "bestallningar": 7,
+        "kassar": 13,
+        "antalPerOrdre": {
+          "1": 3,
+          "2": 2,
+          "3": 2
+        }
+      },
+      "totalt": {
+        "bestallningar": 51,
+        "kassar": 81,
+        "antalPerOrdre": {
+          "1": 28,
+          "2": 16,
+          "3": 7
+        }
+      }
+    },
+    "centralaHandelser": [
+      {
+        "fil": "order.jsonl",
+        "rad": 96,
+        "ts": "2026-11-08T22:41:04.900Z",
+        "tjanst": "order",
+        "handelse": "tjanst_stoppas",
+        "korrelationsId": "drift",
+        "version": "2.14.0"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 97,
+        "ts": "2026-11-08T22:41:07.000Z",
+        "tjanst": "order",
+        "handelse": "tjanst_startad",
+        "korrelationsId": "drift",
+        "version": "2.14.1",
+        "andring": "Snabbare utskrift av plocklistan"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 121,
+        "ts": "2026-11-08T23:00:00.120Z",
+        "tjanst": "order",
+        "handelse": "plocklista_startad",
+        "korrelationsId": "jobb-plocklista-2026-W46",
+        "vecka": "2026-W46",
+        "schema": "måndag 00:00 Europe/Stockholm"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 122,
+        "ts": "2026-11-08T23:00:00.480Z",
+        "tjanst": "order",
+        "handelse": "plocklista_skapad",
+        "korrelationsId": "jobb-plocklista-2026-W46",
+        "vecka": "2026-W46",
+        "antalBestallningar": 44,
+        "sistaBestallning": "b-7457"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 123,
+        "ts": "2026-11-08T23:00:00.900Z",
+        "tjanst": "order",
+        "handelse": "plocklista_skickad_till_kok",
+        "korrelationsId": "jobb-plocklista-2026-W46",
+        "vecka": "2026-W46"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 243,
+        "ts": "2026-11-09T06:00:12.000Z",
+        "tjanst": "order",
+        "handelse": "packning_startad",
+        "korrelationsId": "kok",
+        "vecka": "2026-W46",
+        "antalBestallningar": 44
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 117,
+        "ts": "2026-11-08T22:55:04.296Z",
+        "tjanst": "betalning",
+        "handelse": "debitering_avbruten",
+        "korrelationsId": "req-906135",
+        "debiterat": false,
+        "orsak": "bank_gateway_svarar_inte"
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 130,
+        "ts": "2026-11-08T22:57:32.248Z",
+        "tjanst": "betalning",
+        "handelse": "debitering_avbruten",
+        "korrelationsId": "req-d8369e",
+        "debiterat": false,
+        "orsak": "bank_gateway_svarar_inte"
+      }
+    ],
+    "sistaBestallningFoereLista": {
+      "fil": "order.jsonl",
+      "rad": 120,
+      "ts": "2026-11-08T22:59:13.858Z",
+      "tjanst": "order",
+      "handelse": "bestallning_skapad",
+      "korrelationsId": "req-be5648",
+      "bestallningId": "b-7457",
+      "vecka": "2026-W46",
+      "antal": 1
+    },
+    "saknadeOrdrar": [
+      {
+        "korrelationsId": "req-52240d",
+        "bestallningId": "b-7458",
+        "antal": 3,
+        "betalningsreferensMatcharOrder": true,
+        "handelser": [
+          {
+            "fil": "api.jsonl",
+            "rad": 138,
+            "ts": "2026-11-08T23:03:41.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-52240d",
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 125,
+            "ts": "2026-11-08T23:03:41.007Z",
+            "tjanst": "order",
+            "handelse": "bryttid_kontroll",
+            "korrelationsId": "req-52240d",
+            "vecka": "2026-W46",
+            "bryttid": "2026-11-09T00:00:00.000Z",
+            "resultat": "fore_bryttid"
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 140,
+            "ts": "2026-11-08T23:03:41.011Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_begard",
+            "korrelationsId": "req-52240d",
+            "forsok": 1
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 141,
+            "ts": "2026-11-08T23:03:44.011Z",
+            "tjanst": "betalning",
+            "handelse": "bank_gateway_timeout",
+            "korrelationsId": "req-52240d",
+            "forsok": 1,
+            "vantadeMs": 3000
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 142,
+            "ts": "2026-11-08T23:03:44.346Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_begard",
+            "korrelationsId": "req-52240d",
+            "forsok": 2
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 143,
+            "ts": "2026-11-08T23:03:44.566Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_klar",
+            "korrelationsId": "req-52240d",
+            "forsok": 2
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 126,
+            "ts": "2026-11-08T23:03:44.569Z",
+            "tjanst": "order",
+            "handelse": "bestallning_skapad",
+            "korrelationsId": "req-52240d",
+            "bestallningId": "b-7458",
+            "vecka": "2026-W46",
+            "antal": 3
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 139,
+            "ts": "2026-11-08T23:03:44.572Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-52240d",
+            "bestallningId": "b-7458",
+            "status": 201,
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "avisering.jsonl",
+            "rad": 74,
+            "ts": "2026-11-08T23:03:45.395Z",
+            "tjanst": "avisering",
+            "handelse": "meddelande_skickat",
+            "korrelationsId": "req-52240d"
+          }
+        ],
+        "uppslag": [
+          {
+            "fil": "api.jsonl",
+            "rad": 374,
+            "ts": "2026-11-09T08:12:20.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-a2baf3",
+            "sokvag": "/bestallningar/b-7458",
+            "metod": "GET",
+            "kalla": "kundtjanst"
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 375,
+            "ts": "2026-11-09T08:12:20.004Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-a2baf3",
+            "sokvag": "/bestallningar/b-7458",
+            "metod": "GET",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "korrelationsId": "req-f83605",
+        "bestallningId": "b-7460",
+        "antal": 1,
+        "betalningsreferensMatcharOrder": true,
+        "handelser": [
+          {
+            "fil": "api.jsonl",
+            "rad": 146,
+            "ts": "2026-11-08T23:11:09.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-f83605",
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 131,
+            "ts": "2026-11-08T23:11:09.006Z",
+            "tjanst": "order",
+            "handelse": "bryttid_kontroll",
+            "korrelationsId": "req-f83605",
+            "vecka": "2026-W46",
+            "bryttid": "2026-11-09T00:00:00.000Z",
+            "resultat": "fore_bryttid"
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 150,
+            "ts": "2026-11-08T23:11:09.011Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_begard",
+            "korrelationsId": "req-f83605",
+            "forsok": 1
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 151,
+            "ts": "2026-11-08T23:11:09.524Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_klar",
+            "korrelationsId": "req-f83605",
+            "forsok": 1
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 132,
+            "ts": "2026-11-08T23:11:09.527Z",
+            "tjanst": "order",
+            "handelse": "bestallning_skapad",
+            "korrelationsId": "req-f83605",
+            "bestallningId": "b-7460",
+            "vecka": "2026-W46",
+            "antal": 1
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 147,
+            "ts": "2026-11-08T23:11:09.530Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-f83605",
+            "bestallningId": "b-7460",
+            "status": 201,
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "avisering.jsonl",
+            "rad": 78,
+            "ts": "2026-11-08T23:11:11.012Z",
+            "tjanst": "avisering",
+            "handelse": "meddelande_skickat",
+            "korrelationsId": "req-f83605"
+          }
+        ],
+        "uppslag": [
+          {
+            "fil": "api.jsonl",
+            "rad": 376,
+            "ts": "2026-11-09T08:13:01.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-86acc3",
+            "sokvag": "/bestallningar/b-7460",
+            "metod": "GET",
+            "kalla": "kundtjanst"
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 377,
+            "ts": "2026-11-09T08:13:01.004Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-86acc3",
+            "sokvag": "/bestallningar/b-7460",
+            "metod": "GET",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "korrelationsId": "req-fc962e",
+        "bestallningId": "b-7462",
+        "antal": 1,
+        "betalningsreferensMatcharOrder": true,
+        "handelser": [
+          {
+            "fil": "api.jsonl",
+            "rad": 153,
+            "ts": "2026-11-08T23:19:52.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-fc962e",
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 136,
+            "ts": "2026-11-08T23:19:52.004Z",
+            "tjanst": "order",
+            "handelse": "bryttid_kontroll",
+            "korrelationsId": "req-fc962e",
+            "vecka": "2026-W46",
+            "bryttid": "2026-11-09T00:00:00.000Z",
+            "resultat": "fore_bryttid"
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 155,
+            "ts": "2026-11-08T23:19:52.006Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_begard",
+            "korrelationsId": "req-fc962e",
+            "forsok": 1
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 156,
+            "ts": "2026-11-08T23:19:52.584Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_klar",
+            "korrelationsId": "req-fc962e",
+            "forsok": 1
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 137,
+            "ts": "2026-11-08T23:19:52.589Z",
+            "tjanst": "order",
+            "handelse": "bestallning_skapad",
+            "korrelationsId": "req-fc962e",
+            "bestallningId": "b-7462",
+            "vecka": "2026-W46",
+            "antal": 1
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 154,
+            "ts": "2026-11-08T23:19:52.594Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-fc962e",
+            "bestallningId": "b-7462",
+            "status": 201,
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "avisering.jsonl",
+            "rad": 82,
+            "ts": "2026-11-08T23:19:54.310Z",
+            "tjanst": "avisering",
+            "handelse": "meddelande_skickat",
+            "korrelationsId": "req-fc962e"
+          }
+        ],
+        "uppslag": [
+          {
+            "fil": "api.jsonl",
+            "rad": 378,
+            "ts": "2026-11-09T08:14:19.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-31e796",
+            "sokvag": "/bestallningar/b-7462",
+            "metod": "GET",
+            "kalla": "kundtjanst"
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 379,
+            "ts": "2026-11-09T08:14:19.004Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-31e796",
+            "sokvag": "/bestallningar/b-7462",
+            "metod": "GET",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "korrelationsId": "req-429882",
+        "bestallningId": "b-7463",
+        "antal": 2,
+        "betalningsreferensMatcharOrder": true,
+        "handelser": [
+          {
+            "fil": "api.jsonl",
+            "rad": 159,
+            "ts": "2026-11-08T23:27:30.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-429882",
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 140,
+            "ts": "2026-11-08T23:27:30.003Z",
+            "tjanst": "order",
+            "handelse": "bryttid_kontroll",
+            "korrelationsId": "req-429882",
+            "vecka": "2026-W46",
+            "bryttid": "2026-11-09T00:00:00.000Z",
+            "resultat": "fore_bryttid"
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 159,
+            "ts": "2026-11-08T23:27:30.006Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_begard",
+            "korrelationsId": "req-429882",
+            "forsok": 1
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 160,
+            "ts": "2026-11-08T23:27:30.496Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_klar",
+            "korrelationsId": "req-429882",
+            "forsok": 1
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 141,
+            "ts": "2026-11-08T23:27:30.499Z",
+            "tjanst": "order",
+            "handelse": "bestallning_skapad",
+            "korrelationsId": "req-429882",
+            "bestallningId": "b-7463",
+            "vecka": "2026-W46",
+            "antal": 2
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 160,
+            "ts": "2026-11-08T23:27:30.501Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-429882",
+            "bestallningId": "b-7463",
+            "status": 201,
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "avisering.jsonl",
+            "rad": 85,
+            "ts": "2026-11-08T23:27:32.632Z",
+            "tjanst": "avisering",
+            "handelse": "meddelande_skickat",
+            "korrelationsId": "req-429882"
+          }
+        ],
+        "uppslag": [
+          {
+            "fil": "api.jsonl",
+            "rad": 381,
+            "ts": "2026-11-09T08:15:49.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-bad031",
+            "sokvag": "/bestallningar/b-7463",
+            "metod": "GET",
+            "kalla": "kundtjanst"
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 382,
+            "ts": "2026-11-09T08:15:49.004Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-bad031",
+            "sokvag": "/bestallningar/b-7463",
+            "metod": "GET",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "korrelationsId": "req-9c8d0b",
+        "bestallningId": "b-7464",
+        "antal": 3,
+        "betalningsreferensMatcharOrder": true,
+        "handelser": [
+          {
+            "fil": "api.jsonl",
+            "rad": 163,
+            "ts": "2026-11-08T23:38:14.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-9c8d0b",
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 144,
+            "ts": "2026-11-08T23:38:14.006Z",
+            "tjanst": "order",
+            "handelse": "bryttid_kontroll",
+            "korrelationsId": "req-9c8d0b",
+            "vecka": "2026-W46",
+            "bryttid": "2026-11-09T00:00:00.000Z",
+            "resultat": "fore_bryttid"
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 163,
+            "ts": "2026-11-08T23:38:14.009Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_begard",
+            "korrelationsId": "req-9c8d0b",
+            "forsok": 1
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 164,
+            "ts": "2026-11-08T23:38:14.275Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_klar",
+            "korrelationsId": "req-9c8d0b",
+            "forsok": 1
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 145,
+            "ts": "2026-11-08T23:38:14.282Z",
+            "tjanst": "order",
+            "handelse": "bestallning_skapad",
+            "korrelationsId": "req-9c8d0b",
+            "bestallningId": "b-7464",
+            "vecka": "2026-W46",
+            "antal": 3
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 164,
+            "ts": "2026-11-08T23:38:14.286Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-9c8d0b",
+            "bestallningId": "b-7464",
+            "status": 201,
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "avisering.jsonl",
+            "rad": 88,
+            "ts": "2026-11-08T23:38:14.991Z",
+            "tjanst": "avisering",
+            "handelse": "meddelande_skickat",
+            "korrelationsId": "req-9c8d0b"
+          }
+        ],
+        "uppslag": [
+          {
+            "fil": "api.jsonl",
+            "rad": 383,
+            "ts": "2026-11-09T08:17:31.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-63dd8b",
+            "sokvag": "/bestallningar/b-7464",
+            "metod": "GET",
+            "kalla": "kundtjanst"
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 384,
+            "ts": "2026-11-09T08:17:31.004Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-63dd8b",
+            "sokvag": "/bestallningar/b-7464",
+            "metod": "GET",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "korrelationsId": "req-1e4146",
+        "bestallningId": "b-7466",
+        "antal": 2,
+        "betalningsreferensMatcharOrder": true,
+        "handelser": [
+          {
+            "fil": "api.jsonl",
+            "rad": 171,
+            "ts": "2026-11-08T23:46:03.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-1e4146",
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 150,
+            "ts": "2026-11-08T23:46:03.004Z",
+            "tjanst": "order",
+            "handelse": "bryttid_kontroll",
+            "korrelationsId": "req-1e4146",
+            "vecka": "2026-W46",
+            "bryttid": "2026-11-09T00:00:00.000Z",
+            "resultat": "fore_bryttid"
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 169,
+            "ts": "2026-11-08T23:46:03.008Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_begard",
+            "korrelationsId": "req-1e4146",
+            "forsok": 1
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 170,
+            "ts": "2026-11-08T23:46:03.524Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_klar",
+            "korrelationsId": "req-1e4146",
+            "forsok": 1
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 151,
+            "ts": "2026-11-08T23:46:03.532Z",
+            "tjanst": "order",
+            "handelse": "bestallning_skapad",
+            "korrelationsId": "req-1e4146",
+            "bestallningId": "b-7466",
+            "vecka": "2026-W46",
+            "antal": 2
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 172,
+            "ts": "2026-11-08T23:46:03.534Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-1e4146",
+            "bestallningId": "b-7466",
+            "status": 201,
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "avisering.jsonl",
+            "rad": 92,
+            "ts": "2026-11-08T23:46:04.745Z",
+            "tjanst": "avisering",
+            "handelse": "meddelande_skickat",
+            "korrelationsId": "req-1e4146"
+          }
+        ],
+        "uppslag": [
+          {
+            "fil": "api.jsonl",
+            "rad": 385,
+            "ts": "2026-11-09T08:19:45.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-b816fc",
+            "sokvag": "/bestallningar/b-7466",
+            "metod": "GET",
+            "kalla": "kundtjanst"
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 386,
+            "ts": "2026-11-09T08:19:45.004Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-b816fc",
+            "sokvag": "/bestallningar/b-7466",
+            "metod": "GET",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "korrelationsId": "req-303a45",
+        "bestallningId": "b-7467",
+        "antal": 1,
+        "betalningsreferensMatcharOrder": true,
+        "handelser": [
+          {
+            "fil": "api.jsonl",
+            "rad": 177,
+            "ts": "2026-11-08T23:57:48.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-303a45",
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 154,
+            "ts": "2026-11-08T23:57:48.003Z",
+            "tjanst": "order",
+            "handelse": "bryttid_kontroll",
+            "korrelationsId": "req-303a45",
+            "vecka": "2026-W46",
+            "bryttid": "2026-11-09T00:00:00.000Z",
+            "resultat": "fore_bryttid"
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 173,
+            "ts": "2026-11-08T23:57:48.009Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_begard",
+            "korrelationsId": "req-303a45",
+            "forsok": 1
+          },
+          {
+            "fil": "betalning.jsonl",
+            "rad": 174,
+            "ts": "2026-11-08T23:57:48.251Z",
+            "tjanst": "betalning",
+            "handelse": "debitering_klar",
+            "korrelationsId": "req-303a45",
+            "forsok": 1
+          },
+          {
+            "fil": "order.jsonl",
+            "rad": 155,
+            "ts": "2026-11-08T23:57:48.258Z",
+            "tjanst": "order",
+            "handelse": "bestallning_skapad",
+            "korrelationsId": "req-303a45",
+            "bestallningId": "b-7467",
+            "vecka": "2026-W46",
+            "antal": 1
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 178,
+            "ts": "2026-11-08T23:57:48.260Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-303a45",
+            "bestallningId": "b-7467",
+            "status": 201,
+            "metod": "POST",
+            "sokvag": "/bestallningar"
+          },
+          {
+            "fil": "avisering.jsonl",
+            "rad": 95,
+            "ts": "2026-11-08T23:57:49.108Z",
+            "tjanst": "avisering",
+            "handelse": "meddelande_skickat",
+            "korrelationsId": "req-303a45"
+          }
+        ],
+        "uppslag": [
+          {
+            "fil": "api.jsonl",
+            "rad": 388,
+            "ts": "2026-11-09T08:20:57.000Z",
+            "tjanst": "api",
+            "handelse": "anrop",
+            "korrelationsId": "req-0e9267",
+            "sokvag": "/bestallningar/b-7467",
+            "metod": "GET",
+            "kalla": "kundtjanst"
+          },
+          {
+            "fil": "api.jsonl",
+            "rad": 389,
+            "ts": "2026-11-09T08:20:57.004Z",
+            "tjanst": "api",
+            "handelse": "svar",
+            "korrelationsId": "req-0e9267",
+            "sokvag": "/bestallningar/b-7467",
+            "metod": "GET",
+            "status": 200
+          }
+        ]
+      }
+    ],
+    "senaKontrollfall": [
+      {
+        "fil": "api.jsonl",
+        "rad": 124,
+        "ts": "2026-11-08T22:54:58.000Z",
+        "tjanst": "api",
+        "handelse": "anrop",
+        "korrelationsId": "req-906135",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 110,
+        "ts": "2026-11-08T22:54:58.003Z",
+        "tjanst": "order",
+        "handelse": "bryttid_kontroll",
+        "korrelationsId": "req-906135",
+        "vecka": "2026-W46",
+        "bryttid": "2026-11-09T00:00:00.000Z",
+        "resultat": "fore_bryttid"
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 112,
+        "ts": "2026-11-08T22:54:58.009Z",
+        "tjanst": "betalning",
+        "handelse": "debitering_begard",
+        "korrelationsId": "req-906135",
+        "forsok": 1
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 113,
+        "ts": "2026-11-08T22:55:01.009Z",
+        "tjanst": "betalning",
+        "handelse": "bank_gateway_timeout",
+        "korrelationsId": "req-906135",
+        "forsok": 1
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 114,
+        "ts": "2026-11-08T22:55:01.282Z",
+        "tjanst": "betalning",
+        "handelse": "debitering_begard",
+        "korrelationsId": "req-906135",
+        "forsok": 2
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 116,
+        "ts": "2026-11-08T22:55:04.282Z",
+        "tjanst": "betalning",
+        "handelse": "bank_gateway_timeout",
+        "korrelationsId": "req-906135",
+        "forsok": 2
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 117,
+        "ts": "2026-11-08T22:55:04.296Z",
+        "tjanst": "betalning",
+        "handelse": "debitering_avbruten",
+        "korrelationsId": "req-906135",
+        "debiterat": false,
+        "orsak": "bank_gateway_svarar_inte"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 125,
+        "ts": "2026-11-08T22:55:04.299Z",
+        "tjanst": "api",
+        "handelse": "svar",
+        "korrelationsId": "req-906135",
+        "status": 502,
+        "fel": "BETALTJANST_SVARAR_INTE",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 131,
+        "ts": "2026-11-08T22:57:26.000Z",
+        "tjanst": "api",
+        "handelse": "anrop",
+        "korrelationsId": "req-d8369e",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 116,
+        "ts": "2026-11-08T22:57:26.007Z",
+        "tjanst": "order",
+        "handelse": "bryttid_kontroll",
+        "korrelationsId": "req-d8369e",
+        "vecka": "2026-W46",
+        "bryttid": "2026-11-09T00:00:00.000Z",
+        "resultat": "fore_bryttid"
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 126,
+        "ts": "2026-11-08T22:57:26.010Z",
+        "tjanst": "betalning",
+        "handelse": "debitering_begard",
+        "korrelationsId": "req-d8369e",
+        "forsok": 1
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 127,
+        "ts": "2026-11-08T22:57:29.010Z",
+        "tjanst": "betalning",
+        "handelse": "bank_gateway_timeout",
+        "korrelationsId": "req-d8369e",
+        "forsok": 1
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 128,
+        "ts": "2026-11-08T22:57:29.240Z",
+        "tjanst": "betalning",
+        "handelse": "debitering_begard",
+        "korrelationsId": "req-d8369e",
+        "forsok": 2
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 129,
+        "ts": "2026-11-08T22:57:32.240Z",
+        "tjanst": "betalning",
+        "handelse": "bank_gateway_timeout",
+        "korrelationsId": "req-d8369e",
+        "forsok": 2
+      },
+      {
+        "fil": "betalning.jsonl",
+        "rad": 130,
+        "ts": "2026-11-08T22:57:32.248Z",
+        "tjanst": "betalning",
+        "handelse": "debitering_avbruten",
+        "korrelationsId": "req-d8369e",
+        "debiterat": false,
+        "orsak": "bank_gateway_svarar_inte"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 132,
+        "ts": "2026-11-08T22:57:32.252Z",
+        "tjanst": "api",
+        "handelse": "svar",
+        "korrelationsId": "req-d8369e",
+        "status": 502,
+        "fel": "BETALTJANST_SVARAR_INTE",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 180,
+        "ts": "2026-11-09T00:04:17.000Z",
+        "tjanst": "api",
+        "handelse": "anrop",
+        "korrelationsId": "req-38f553",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 157,
+        "ts": "2026-11-09T00:04:17.007Z",
+        "tjanst": "order",
+        "handelse": "bryttid_kontroll",
+        "korrelationsId": "req-38f553",
+        "vecka": "2026-W46",
+        "bryttid": "2026-11-09T00:00:00.000Z",
+        "resultat": "efter_bryttid"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 181,
+        "ts": "2026-11-09T00:04:17.008Z",
+        "tjanst": "api",
+        "handelse": "svar",
+        "korrelationsId": "req-38f553",
+        "status": 409,
+        "fel": "BRYTTID_PASSERAD",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 192,
+        "ts": "2026-11-09T00:31:55.000Z",
+        "tjanst": "api",
+        "handelse": "anrop",
+        "korrelationsId": "req-c43493",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 164,
+        "ts": "2026-11-09T00:31:55.004Z",
+        "tjanst": "order",
+        "handelse": "bryttid_kontroll",
+        "korrelationsId": "req-c43493",
+        "vecka": "2026-W46",
+        "bryttid": "2026-11-09T00:00:00.000Z",
+        "resultat": "efter_bryttid"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 193,
+        "ts": "2026-11-09T00:31:55.005Z",
+        "tjanst": "api",
+        "handelse": "svar",
+        "korrelationsId": "req-c43493",
+        "status": 409,
+        "fel": "BRYTTID_PASSERAD",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 208,
+        "ts": "2026-11-09T01:12:08.000Z",
+        "tjanst": "api",
+        "handelse": "anrop",
+        "korrelationsId": "req-70d68b",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 175,
+        "ts": "2026-11-09T01:12:08.004Z",
+        "tjanst": "order",
+        "handelse": "bryttid_kontroll",
+        "korrelationsId": "req-70d68b",
+        "vecka": "2026-W46",
+        "bryttid": "2026-11-09T00:00:00.000Z",
+        "resultat": "efter_bryttid"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 209,
+        "ts": "2026-11-09T01:12:08.007Z",
+        "tjanst": "api",
+        "handelse": "svar",
+        "korrelationsId": "req-70d68b",
+        "status": 409,
+        "fel": "BRYTTID_PASSERAD",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 339,
+        "ts": "2026-11-09T06:48:30.000Z",
+        "tjanst": "api",
+        "handelse": "anrop",
+        "korrelationsId": "req-b5a9d7",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 258,
+        "ts": "2026-11-09T06:48:30.004Z",
+        "tjanst": "order",
+        "handelse": "bryttid_kontroll",
+        "korrelationsId": "req-b5a9d7",
+        "vecka": "2026-W46",
+        "bryttid": "2026-11-09T00:00:00.000Z",
+        "resultat": "efter_bryttid"
+      },
+      {
+        "fil": "api.jsonl",
+        "rad": 342,
+        "ts": "2026-11-09T06:48:30.007Z",
+        "tjanst": "api",
+        "handelse": "svar",
+        "korrelationsId": "req-b5a9d7",
+        "status": 409,
+        "fel": "BRYTTID_PASSERAD",
+        "metod": "POST",
+        "sokvag": "/bestallningar"
+      }
+    ],
+    "hypoteser": [
+      {
+        "hypotes": "Ordervalideringen och listjobbet använde olika absoluta bryttider",
+        "slutsats": "bekraftad",
+        "underlag": "Alla sju W46-ordrar skapades efter att listan skickats och före ordervalideringens UTC-gräns. Listjobbet kördes en timme tidigare i absolut tid."
+      },
+      {
+        "hypotes": "Utebliven debitering på grund av bankgateway",
+        "slutsats": "avfardad-for-sju-ordrar",
+        "underlag": "Alla sju har debitering_klar och identisk betalningsreferens i ordertjänsten. Ett timeout följdes av lyckat andra försök. Två slutliga avbrott är andra korrelations-ID."
+      },
+      {
+        "hypotes": "Skapad order försvann ur orderregistret",
+        "slutsats": "avfardad-for-sju-ordrar",
+        "underlag": "Samtliga sju orderskapanden fick 201 och senare separata GET-anrop fick 200."
+      },
+      {
+        "hypotes": "Ordrarna lades på fel leveransvecka",
+        "slutsats": "avfardad-for-sju-ordrar",
+        "underlag": "Både bryttidskontroll och orderskapande anger 2026-W46 för samtliga sju. W47-ordrar förekommer separat med andra ID."
+      },
+      {
+        "hypotes": "Deploy 2.14.1 introducerade tidsavvikelsen",
+        "slutsats": "inte-styrkt",
+        "underlag": "Omstarten och ändringsbeskrivningen är loggade. Samma UTC-bryttid syns före och efter omstarten. Underlaget saknar produktionsdiff och versionshistorik för schemat."
+      }
+    ],
+    "begransningar": [
+      "Loggarna innehåller antal och sista order-ID för plocklistan. Individuella exporterade listrader saknas.",
+      "Larmets 44 packade kassar kan inte verifieras som fysisk mängd. Orderloggen anger 44 beställningar på plocklistan. De 44 W46-ordrar som skapades före listjobbet summerar till 68 begärda kassar.",
+      "Meddelande skickat styrker att aviseringstjänsten skickade meddelandet. Det finns inget separat leverans- eller läskvitto i loggen.",
+      "Den schemalagda plocklistans produktionsimplementation ingår inte i övningsrepots synkrona GET /plocklista. Källkoden visar samma UTC-bryttid, men kan inte ensam bevisa en specifik driftsatt kodrevision."
+    ],
+    "kontrollOmstart": [
+      {
+        "fil": "order.jsonl",
+        "rad": 93,
+        "ts": "2026-11-08T22:40:54.611Z",
+        "tjanst": "order",
+        "korrelationsId": "req-9e80bb",
+        "handelse": "bryttid_kontroll",
+        "vecka": "2026-W46",
+        "bryttid": "2026-11-09T00:00:00.000Z",
+        "resultat": "fore_bryttid"
+      },
+      {
+        "fil": "order.jsonl",
+        "rad": 99,
+        "ts": "2026-11-08T22:47:54.748Z",
+        "tjanst": "order",
+        "korrelationsId": "req-3081dd",
+        "handelse": "bryttid_kontroll",
+        "vecka": "2026-W46",
+        "bryttid": "2026-11-09T00:00:00.000Z",
+        "resultat": "fore_bryttid"
+      }
+    ]
+  },
+  "reproduktion": {
+    "metod": "Lokal HTTP-server med fast klocka och syntetiska kunder i en arkiverad kopia av bascommitten.",
+    "korinstruktion": "steg-5-bevis.md#kör-om-i-en-separat-kopia",
+    "harledareSha256": "c66bec17681b5c3933740b49b3f77d0d50b5413d889262e8ca7a97108aec00e4",
+    "styrktGrundorsak": "Listjobbet tog en ögonblicksbild vid lokal midnatt. Orderkontrollen stängde för samma vecka vid midnatt UTC, en timme senare.",
+    "original": {
+      "schemaVersion": 1,
+      "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+      "node": "v26.13.0",
+      "startUtc": "2026-12-15T22:20:18.008Z",
+      "slutUtc": "2026-12-15T22:20:18.300Z",
+      "varaktighetMs": 288.67,
+      "exitkod": 0,
+      "indataSha256": "21dc579dad191ef1bfeb5352c4b4b22a4ad9c5014c25ee25ceb8ac0e01b3fd04",
+      "provkodSha256": "03995e80642c2395394e76bea03411b68f0e26b85596ee29bd1d7413d8da8a20",
+      "bryttidUtc": "2026-11-09T00:00:00.000Z",
+      "handelseforlopp": {
+        "bokadeFore": {
+          "vecka46": 44,
+          "vecka47": 2
+        },
+        "koketsSnapshot": {
+          "utc": "2026-11-08T23:00:00.480Z",
+          "skickadUtc": "2026-11-08T23:00:00.900Z",
+          "bestallningar": 44,
+          "antalKassar": 68
+        },
+        "sena": {
+          "vecka46": 7,
+          "vecka47": 3,
+          "vecka46AntalKassar": 13,
+          "betalda": 7,
+          "aviserade": 7,
+          "hamtningsbaraHttp200": 7,
+          "saknasIOriginalSnapshot": 7
+        },
+        "kontrollForskjutetSnapshot": {
+          "utc": "2026-11-09T00:00:00.000Z",
+          "bestallningar": 51,
+          "antalKassar": 81,
+          "saknadeAvDeSju": 0
+        },
+        "kontrollLevandeVidPackstart": {
+          "utc": "2026-11-09T06:00:12.000Z",
+          "bestallningar": 51
+        },
+        "betalningarTotalt": 56,
+        "aviseringarTotalt": 56,
+        "aterbetalningar": 0
+      },
+      "gransprovSeparatInstans": [
+        {
+          "utc": "2026-11-08T22:59:59.999Z",
+          "vecka": "2026-W46",
+          "status": 201,
+          "fel": null,
+          "debiteringar": 1,
+          "aviseringar": 1
+        },
+        {
+          "utc": "2026-11-08T23:00:00.000Z",
+          "vecka": "2026-W46",
+          "status": 201,
+          "fel": null,
+          "debiteringar": 1,
+          "aviseringar": 1
+        },
+        {
+          "utc": "2026-11-08T23:59:59.999Z",
+          "vecka": "2026-W46",
+          "status": 201,
+          "fel": null,
+          "debiteringar": 1,
+          "aviseringar": 1
+        },
+        {
+          "utc": "2026-11-09T00:00:00.000Z",
+          "vecka": "2026-W46",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        },
+        {
+          "utc": "2026-11-09T00:00:00.000Z",
+          "vecka": "2026-W47",
+          "status": 201,
+          "fel": null,
+          "debiteringar": 1,
+          "aviseringar": 1
+        }
+      ],
+      "avgransning": "Plocklistans loggade ögonblicksbild modelleras med ett enda GET-anrop på loggad tid. Ingen produktionsschemaläggare, bank, SMTP eller produktionsdata körs."
+    },
+    "omkorning": {
+      "schemaVersion": 1,
+      "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+      "node": "v26.13.0",
+      "startUtc": "2026-12-15T22:26:05.350Z",
+      "slutUtc": "2026-12-15T22:26:05.614Z",
+      "varaktighetMs": 262.6,
+      "exitkod": 0,
+      "indataSha256": "21dc579dad191ef1bfeb5352c4b4b22a4ad9c5014c25ee25ceb8ac0e01b3fd04",
+      "provkodSha256": "03995e80642c2395394e76bea03411b68f0e26b85596ee29bd1d7413d8da8a20",
+      "bryttidUtc": "2026-11-09T00:00:00.000Z",
+      "handelseforlopp": {
+        "bokadeFore": {
+          "vecka46": 44,
+          "vecka47": 2
+        },
+        "koketsSnapshot": {
+          "utc": "2026-11-08T23:00:00.480Z",
+          "skickadUtc": "2026-11-08T23:00:00.900Z",
+          "bestallningar": 44,
+          "antalKassar": 68
+        },
+        "sena": {
+          "vecka46": 7,
+          "vecka47": 3,
+          "vecka46AntalKassar": 13,
+          "betalda": 7,
+          "aviserade": 7,
+          "hamtningsbaraHttp200": 7,
+          "saknasIOriginalSnapshot": 7
+        },
+        "kontrollForskjutetSnapshot": {
+          "utc": "2026-11-09T00:00:00.000Z",
+          "bestallningar": 51,
+          "antalKassar": 81,
+          "saknadeAvDeSju": 0
+        },
+        "kontrollLevandeVidPackstart": {
+          "utc": "2026-11-09T06:00:12.000Z",
+          "bestallningar": 51
+        },
+        "betalningarTotalt": 56,
+        "aviseringarTotalt": 56,
+        "aterbetalningar": 0
+      },
+      "gransprovSeparatInstans": [
+        {
+          "utc": "2026-11-08T22:59:59.999Z",
+          "vecka": "2026-W46",
+          "status": 201,
+          "fel": null,
+          "debiteringar": 1,
+          "aviseringar": 1
+        },
+        {
+          "utc": "2026-11-08T23:00:00.000Z",
+          "vecka": "2026-W46",
+          "status": 201,
+          "fel": null,
+          "debiteringar": 1,
+          "aviseringar": 1
+        },
+        {
+          "utc": "2026-11-08T23:59:59.999Z",
+          "vecka": "2026-W46",
+          "status": 201,
+          "fel": null,
+          "debiteringar": 1,
+          "aviseringar": 1
+        },
+        {
+          "utc": "2026-11-09T00:00:00.000Z",
+          "vecka": "2026-W46",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        },
+        {
+          "utc": "2026-11-09T00:00:00.000Z",
+          "vecka": "2026-W47",
+          "status": 201,
+          "fel": null,
+          "debiteringar": 1,
+          "aviseringar": 1
+        }
+      ],
+      "avgransning": "Plocklistans loggade ögonblicksbild modelleras med ett enda GET-anrop på loggad tid. Ingen produktionsschemaläggare, bank, SMTP eller produktionsdata körs."
+    },
+    "initialtDokumentprov": {
+      "exitkod": 1,
+      "status": "Stopp före provstart på grund av felaktig extraktion av PowerShell-kodblocket. Extraktionen korrigerades och kördes om."
+    }
+  },
+  "karantan": {
+    "instabilaId": [
+      "INST-01",
+      "INST-02",
+      "INST-03",
+      "INST-04",
+      "INST-05"
+    ],
+    "ansvarig": "Kursprojektets student",
+    "sistaAtgardsdatum": "2026-12-22",
+    "atervillkorBevarade": true
+  },
+  "slutkontroll": {
+    "skyddadeFiler": 53,
+    "testfiler": 14,
+    "sha256Fore": {
+      ".agents/skills/matkassen-testdata/SKILL.md": "be7c047e288dd55697fa3c0f9402ec58592a4d14741b5dbb718907fac7a1efed",
+      ".codex/hooks.json": "d24b69655ecbefa8e11fbd2571e75d5b0d17e7ccbcd61bf32b8f3b4a40375fcd",
+      ".githooks/pre-commit": "1aab09802eb59e3b5ae9b9e1201494ff18c186aae888f344e52d1960f20f9fbb",
+      ".github/workflows/test.yml": "ea4d6aea234287426066026ee06149f44470ed62b7fe85c053a67b83709e09a2",
+      ".gitignore": "f045f285c3428129282dc6c6a052b942dc90e23f093b40b0772228eb90edb88f",
+      "docs/matresultat/baslinje-bevis.md": "f7a70f5587e230fd1554eea3dabc8275c37b226435e0c068b876a7b84853689e",
+      "docs/matresultat/baslinje.json": "81914e9297258a98749b2a81e50949fe927c0bdb2ef5df71e18baf5f42c387d6",
+      "docs/matresultat/steg-2-bevis.md": "a240e00151beca669a696a545aaa2b9e21365bedefede9ba9420a18bd9f2e21c",
+      "docs/matresultat/steg-2.json": "24f379281db675d6d60e783a1d0cd62ee5dc949fc561e29b6ab97b4971170e47",
+      "docs/matresultat/steg-3-bevis.md": "1e3cd4737f82bb77d580ef819f0a3ae003a5f2ae5562019f796948da08cb3237",
+      "docs/matresultat/steg-3.json": "4f3bf499014d5a4e1213b176eed62f9df62200e5bbca0982b3ef707d57572106",
+      "docs/matresultat/steg-4-bevis.md": "be9e5a793951d8d3619c6e0b44331187425f9ae7010c8e3ddb709d36f6625792",
+      "docs/matresultat/steg-4.json": "10e23ae13ce6d7dd9b4168674193b3f050f9ed3484c08b1d5acc884c6e663d51",
+      "docs/teststrategi.md": "b423c3d149ba91ff3dd08086232adbb4f1794a072f1188ff4a46c19dae84d6fe",
+      "incident/README.md": "10edb4312791279c81d163ad9f57fd46dc88af1c837808372478ea1c631f4cdb",
+      "incident/api.jsonl": "978354c8b31b9f4f6a8e29213fefca2995fb4e3f68cbb58034a158df1aec23c1",
+      "incident/avisering.jsonl": "2b076941bb5a45d58ed065d7766d60e6aa2266b3c3acfa02f524b24c18f4050c",
+      "incident/betalning.jsonl": "b10359f65ff858a25e4699dd876b050324aca1ed4e2c1c6a57437afa28a886b3",
+      "incident/order.jsonl": "db0a5c29969d8c9766f54485cc90da4176ea84a187816f57e83a74a4eccaa0a6",
+      "krav/user-stories.md": "780f9b61acf41424f9ecc84d358d22d84d7407e24370266781c44411275a4366",
+      "openapi.yaml": "078e5f2d4c01a66acac75d7117fe25b8d8158b349f1abc747b805a431c6695e2",
+      "package-lock.json": "b1901a0233a471384e4db753ef7e51d45c45388b92e8f49c6408a18bbd83199f",
+      "package.json": "23aa8136ae97319d9cf735b45687a0ac8e6d755e79d35dce7a8ccf8a74ba5e03",
+      "public/app.js": "19cdec50fb2547e998504ff95bf6aba95d42642b949761e6ade72cf85fa371f1",
+      "public/index.html": "a2ed54ed7af06bc9431fe2fb9e51295748c22f848b7a0c74e2fa92560e478a79",
+      "public/stil.css": "b756dcce7489503f77cc7c486bd26e8a3c8d20602354540f3a89267119faf6e0",
+      "src/app.ts": "1478b96cd720e93f744f25435c4880ab76bd82b1befe74e548408e2f28787bd5",
+      "src/avisering.ts": "8cc0454af8f35627a417c16a5062557d73d0cc5c49a12083484cde658709b40d",
+      "src/bestallningar.ts": "38dceab0e2f0eaca35e82fdc057f127a10ec62525f5fcc0714a74297eb1b1911",
+      "src/betalning.ts": "32618721bdbdd582f8705f511b80f0e7c31b6bd629efad090b681af48fcdd476",
+      "src/fel.ts": "6b78e3359782636a654ee0290767e09ca5fc8029c8015ad1e70920265a0127d1",
+      "src/kunder.ts": "f6131329eb098c53e6047f9422a85a2a6b307f111a0a635575aa2627952ba5e9",
+      "src/leverans.ts": "2559fe67658956932992790318c700acda708793f903ec2c1c50009465f2079d",
+      "src/logg.ts": "444e13169e477198abb53bb2f556445d7a37412748d6447c9a83fd1b607491cb",
+      "src/pris.ts": "3d502e01dad50ec13d866c3ebc7453dc080dde90ba0f9d0ad3467debee2c1d6c",
+      "src/rabattkoder.ts": "2ead582d1171a7cd9e2c2e43c49bf22aaa6bef5ca5434c6295a9971bdb34fcc2",
+      "src/server.ts": "1c45dc220f6b0b488692ce18f91b27d46d43d9ee54b433a3009209a011026b0b",
+      "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+      "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+      "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+      "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+      "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+      "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+      "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+      "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+      "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+      "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+      "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+      "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+      "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+      "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237",
+      "verktyg/testintegritet.json": "130f49287a77f1e995784373672565887138bd014bd47547eb2dba6396025f51",
+      "verktyg/verifiera-testintegritet.mjs": "8707ab9abff013648f7bc15ddd02647151c914f1c8327082337ac8ffb1c9f66e"
+    },
+    "sha256Efter": {
+      ".agents/skills/matkassen-testdata/SKILL.md": "be7c047e288dd55697fa3c0f9402ec58592a4d14741b5dbb718907fac7a1efed",
+      ".codex/hooks.json": "d24b69655ecbefa8e11fbd2571e75d5b0d17e7ccbcd61bf32b8f3b4a40375fcd",
+      ".githooks/pre-commit": "1aab09802eb59e3b5ae9b9e1201494ff18c186aae888f344e52d1960f20f9fbb",
+      ".github/workflows/test.yml": "ea4d6aea234287426066026ee06149f44470ed62b7fe85c053a67b83709e09a2",
+      ".gitignore": "f045f285c3428129282dc6c6a052b942dc90e23f093b40b0772228eb90edb88f",
+      "docs/matresultat/baslinje-bevis.md": "f7a70f5587e230fd1554eea3dabc8275c37b226435e0c068b876a7b84853689e",
+      "docs/matresultat/baslinje.json": "81914e9297258a98749b2a81e50949fe927c0bdb2ef5df71e18baf5f42c387d6",
+      "docs/matresultat/steg-2-bevis.md": "a240e00151beca669a696a545aaa2b9e21365bedefede9ba9420a18bd9f2e21c",
+      "docs/matresultat/steg-2.json": "24f379281db675d6d60e783a1d0cd62ee5dc949fc561e29b6ab97b4971170e47",
+      "docs/matresultat/steg-3-bevis.md": "1e3cd4737f82bb77d580ef819f0a3ae003a5f2ae5562019f796948da08cb3237",
+      "docs/matresultat/steg-3.json": "4f3bf499014d5a4e1213b176eed62f9df62200e5bbca0982b3ef707d57572106",
+      "docs/matresultat/steg-4-bevis.md": "be9e5a793951d8d3619c6e0b44331187425f9ae7010c8e3ddb709d36f6625792",
+      "docs/matresultat/steg-4.json": "10e23ae13ce6d7dd9b4168674193b3f050f9ed3484c08b1d5acc884c6e663d51",
+      "docs/teststrategi.md": "b423c3d149ba91ff3dd08086232adbb4f1794a072f1188ff4a46c19dae84d6fe",
+      "incident/README.md": "10edb4312791279c81d163ad9f57fd46dc88af1c837808372478ea1c631f4cdb",
+      "incident/api.jsonl": "978354c8b31b9f4f6a8e29213fefca2995fb4e3f68cbb58034a158df1aec23c1",
+      "incident/avisering.jsonl": "2b076941bb5a45d58ed065d7766d60e6aa2266b3c3acfa02f524b24c18f4050c",
+      "incident/betalning.jsonl": "b10359f65ff858a25e4699dd876b050324aca1ed4e2c1c6a57437afa28a886b3",
+      "incident/order.jsonl": "db0a5c29969d8c9766f54485cc90da4176ea84a187816f57e83a74a4eccaa0a6",
+      "krav/user-stories.md": "780f9b61acf41424f9ecc84d358d22d84d7407e24370266781c44411275a4366",
+      "openapi.yaml": "078e5f2d4c01a66acac75d7117fe25b8d8158b349f1abc747b805a431c6695e2",
+      "package-lock.json": "b1901a0233a471384e4db753ef7e51d45c45388b92e8f49c6408a18bbd83199f",
+      "package.json": "23aa8136ae97319d9cf735b45687a0ac8e6d755e79d35dce7a8ccf8a74ba5e03",
+      "public/app.js": "19cdec50fb2547e998504ff95bf6aba95d42642b949761e6ade72cf85fa371f1",
+      "public/index.html": "a2ed54ed7af06bc9431fe2fb9e51295748c22f848b7a0c74e2fa92560e478a79",
+      "public/stil.css": "b756dcce7489503f77cc7c486bd26e8a3c8d20602354540f3a89267119faf6e0",
+      "src/app.ts": "1478b96cd720e93f744f25435c4880ab76bd82b1befe74e548408e2f28787bd5",
+      "src/avisering.ts": "8cc0454af8f35627a417c16a5062557d73d0cc5c49a12083484cde658709b40d",
+      "src/bestallningar.ts": "38dceab0e2f0eaca35e82fdc057f127a10ec62525f5fcc0714a74297eb1b1911",
+      "src/betalning.ts": "32618721bdbdd582f8705f511b80f0e7c31b6bd629efad090b681af48fcdd476",
+      "src/fel.ts": "6b78e3359782636a654ee0290767e09ca5fc8029c8015ad1e70920265a0127d1",
+      "src/kunder.ts": "f6131329eb098c53e6047f9422a85a2a6b307f111a0a635575aa2627952ba5e9",
+      "src/leverans.ts": "2559fe67658956932992790318c700acda708793f903ec2c1c50009465f2079d",
+      "src/logg.ts": "444e13169e477198abb53bb2f556445d7a37412748d6447c9a83fd1b607491cb",
+      "src/pris.ts": "3d502e01dad50ec13d866c3ebc7453dc080dde90ba0f9d0ad3467debee2c1d6c",
+      "src/rabattkoder.ts": "2ead582d1171a7cd9e2c2e43c49bf22aaa6bef5ca5434c6295a9971bdb34fcc2",
+      "src/server.ts": "1c45dc220f6b0b488692ce18f91b27d46d43d9ee54b433a3009209a011026b0b",
+      "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+      "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+      "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+      "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+      "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+      "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+      "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+      "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+      "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+      "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+      "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+      "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+      "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+      "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237",
+      "verktyg/testintegritet.json": "130f49287a77f1e995784373672565887138bd014bd47547eb2dba6396025f51",
+      "verktyg/verifiera-testintegritet.mjs": "8707ab9abff013648f7bc15ddd02647151c914f1c8327082337ac8ffb1c9f66e"
+    },
+    "skyddadGitDiff": [],
+    "testintegritet": "Testintegritet godkänd för 14 filer.",
+    "hooksPath": ".githooks",
+    "kvalitetskontroller": {
+      "lint": {
+        "kommando": "npm.cmd run lint",
+        "exitkod": 0
+      },
+      "typkontroll": {
+        "kommando": "npm.cmd run typecheck",
+        "exitkod": 0
+      },
+      "vitest": {
+        "kommando": "npm.cmd test",
+        "exitkod": 0,
+        "godkanda": 45
+      },
+      "e2e": {
+        "kommando": "npm.cmd run test:e2e (CI=true)",
+        "start": "2026-12-15T22:26:08.1765049Z",
+        "slut": "2026-12-15T22:26:20.6252145Z",
+        "sekunder": 12.449,
+        "exitkod": 0,
+        "resultat": [
+          "  3 passed (10.0s)"
+        ],
+        "godkanda": 3
+      }
+    }
+  }
+}

@@ -59,19 +59,19 @@ Matkassen, ett kursprojekt i TypeScript på Node.js med ett API och ett beställ
 - **En överlevande mutation som lämnats och varför.** Den exakta gränsen 100 % kan bevakas eftersom dagens rabattkoder använder 10, 15 eller 20 %. Ett framtida sådant rabattvärde motiverar ett gränsprov. [Motivering](steg-4-testkvalitet.md)
 - **Instabila tester och andelen röda körningar.** I steg 4 föll avisering i 4/20, betalning i 6/20 och registret i 0/20 helfiler. Kunduppslag och antal föll i 20/20 isolerade körningar vardera. [Mätfil](matresultat/steg-4.json)
 - **Orsak, bevis och åtgärd.** Styrd väntetid och betalningsslump samt isolering och ändrad registerordning prövar de tre orsakerna var för sig. [Diagnos](karantan.md)
-- **Karantän med orsak, ansvarig och senaste åtgärdsdatum.** Testfallen ligger i den separata sviten med återinförandevillkor. Föreslagen ansvarig och ett åtgärdsdatum ska bekräftas av studenten. [Karantän](karantan.md)
+- **Karantän med orsak, ansvarig och senaste åtgärdsdatum.** Kursprojektets student ansvarar för INST-01–INST-05. Sista åtgärdsdag är 22 december 2026. Återinförandevillkoren gäller för varje fall. [Karantän](karantan.md)
 
 ## 5. INCIDENTANALYS – SIDA 8
 
-- **Tidslinje med tidpunkt, tjänst, händelse och korrelations-id.** Ej genomfört ännu – steg 5.
-- **Minst tre hypoteser.** Ej genomfört ännu – steg 5.
-- **Vad som bekräftar och avfärdar varje hypotes.** Ej genomfört ännu – steg 5.
-- **Minst ett avfärdat spår.** Ej genomfört ännu – steg 5.
-- **Verifierad grundorsak.** Ej genomfört ännu – steg 5.
-- **Hur felet återskapades.** Ej genomfört ännu – steg 5.
-- **Regressionstest och motivering av testnivå.** Ej genomfört ännu – steg 5.
-- **Uppdatering av riskmatrisen.** Ej genomfört ännu – steg 5.
-- **Filer och commit.** Ej genomfört ännu – steg 5.
+- **Tidslinje med tidpunkt, tjänst, händelse och korrelations-id.** Listjobbet, de sju orderkedjorna och kundtjänstens uppslag är källkopplade. [Tidslinje](steg-5-incidentanalys.md#tidslinje-med-korrelations-id) · [Mätfil](matresultat/steg-5.json)
+- **Minst tre hypoteser.** Fyra hypoteser prövades mot incidentloggarna och den reproducerade tidsgränsen. [Hypoteser](steg-5-incidentanalys.md#hypoteser)
+- **Vad som bekräftar och avfärdar varje hypotes.** Tidsgränser, betalningsreferenser, orderuppslag och loggar före och efter omstart visar respektive utfall. [Bevis](steg-5-incidentanalys.md#hypoteser)
+- **Minst ett avfärdat spår.** Alla sju berörda beställningar debiterades. Två slutliga betalningsavbrott hörde till andra anrop. [Hypotes H2](steg-5-incidentanalys.md#hypoteser)
+- **Verifierad grundorsak.** Listjobbet kördes kl. 00.00 i Stockholm. Ordertjänstens UTC-gräns inföll kl. 01.00 svensk tid. [Grundorsak](steg-5-incidentanalys.md#grundorsak-och-reproduktion)
+- **Hur felet återskapades.** I en isolerad API-körning gav loggarnas listtid 44 beställningar och en fördröjd läsning 51. [Reproduktionsbevis](matresultat/steg-5-bevis.md)
+- **Regressionstest och motivering av testnivå.** Förslaget I21 provar köpgränsen och plocklistan via HTTP i CET och CEST, inklusive utebliven betalning vid avslag. [Testförslag](steg-5-incidentanalys.md#förslag-till-regressionstest)
+- **Uppdatering av riskmatrisen.** Förslaget preciserar R1 och höjer R2 till 9 P1. Den historiska matrisen och R13 bevaras. [Matrisförslag](steg-5-incidentanalys.md#förslag-till-uppdaterad-riskmatris)
+- **Filer och commit.** Underlaget finns på `feature/steg-5-incidentanalys` med `7156a90` som bas. Sessionsloggen länkar rapport och körbevis. [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md)
 
 ## 6. UTVÄRDERING AV AGENTEN – SIDA 9
 

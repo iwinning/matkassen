@@ -20,7 +20,7 @@ Tidsprovet styrde aviserarens väntan på båda sidor om testets fasta 120 ms. B
 
 ## Uppföljning
 
-**Ansvarig och sista åtgärdsdatum för INST-01–INST-05:** öppna för studentens godkännande. Förslaget är att kursprojektets student äger åtgärderna och sätter sista åtgärdsdatum när rättningspasset planeras. Senaste utförda åtgärd i denna rapport är diagnosen den 15 december 2026.
+Kursprojektets student är godkänd ansvarig för INST-01–INST-05. Sista åtgärdsdag är **22 december 2026**. Senaste utförda diagnostik var den 15 december 2026. Testfallen ligger kvar i den separata sviten tills respektive återinförandevillkor är uppfyllt.
 
 | Test-ID | Villkor för återinförande |
 |---|---|

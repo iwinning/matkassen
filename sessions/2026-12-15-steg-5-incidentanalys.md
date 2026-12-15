@@ -1,0 +1,11 @@
+# Sessionslogg – steg 5, incidentanalys
+
+Datum 15 december 2026, Europe/Stockholm. Steg 5 startade på `feature/steg-5-incidentanalys` från `7156a90`. Steg 6 parkerades på sin befintliga gren. Den ordinarie testintegriteten godkändes vid start och vid granskningen inför commit.
+
+1. Korrelerade 1 177 spårade loggrader från API, order, betalning och avisering. AI-agenten identifierade de sju orderkedjorna, det lokala listjobbet och ordertjänstens UTC-gräns. Separata GET-anrop styrkte att de sju beställningarna fanns kvar.
+2. Prövade hypoteser om betalning, fel vecka, borttappad order, versionsbyte och olika bryttider. Banktimeout fanns både för en order i listan och en sen order som saknades. Orderloggens 44 orderrader skiljdes från larmets uppgift om fysisk packning.
+3. Återskapade utfallet via den riktiga HTTP-koden i en isolerad Git-arkivkopia. Första listan gav 44 beställningar och en ny lista vid ordertjänstens bryttid gav 51. Ett första försök att köra dokumentets kodblock stoppades av hur kodstaketet extraherades. Extraktionen rättades och samma metod kontrollerades på nytt. [Körbevis](../docs/matresultat/steg-5-bevis.md)
+4. Dokumenterade I21 som förslag och kopplade incidenten till R1 och R2. Studenten behöver bekräfta gemensam tidszon, tidsgräns för pågående betalningar och riskändringarna innan förslagen införs.
+5. Stämde av karantänen för INST-01–INST-05. Kursprojektets student är ansvarig enligt godkännandet, med sista åtgärdsdag 22 december 2026. De befintliga återinförandevillkoren gäller. [Karantän](../docs/karantan.md)
+
+Incidentanalysen och dess underlag finns i [rapporten](../docs/steg-5-incidentanalys.md) och [mätfilen](../docs/matresultat/steg-5.json). Inför inlämningen behöver steg 5 och steg 6 samlas på samma inlämningsunderlag. De autentiska modellförsöken i steg 6 väntar på verifierade kostnadsvillkor.

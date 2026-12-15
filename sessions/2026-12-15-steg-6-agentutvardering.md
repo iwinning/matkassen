@@ -16,3 +16,10 @@ Efter studentens diskrensning verifierades cirka 14,90 GB ledigt, en ren arbetsg
 ## Efter studentens ChatGPT-inloggning
 
 Den angivna CLI:n `0.171.0-alpha.13.2` gav exit 0 för ChatGPT-inloggning i den inloggade Windows-kontexten. Samma autentisering bekräftades i experimentprofilens A-, B- och rättningskopior. App Server redovisade tillgänglig inkluderad användning och noll kreditsaldo vid mättillfället. Automatisk påfyllning kunde inte verifieras, och alla elva modellförsök stod kvar som ej startade. Uppdrag, kriterier och modellförsökens ordning i protokollet bevarades. [Verifiering](../docs/matresultat/steg-6-bevis.md#förkontroll-efter-chatgpt-inloggning)
+
+## 16 december 2026 – serieverktyg
+
+1. Återupptog `feature/steg-6-agentutvardering` vid `922c21a`. Steg 5 var verifierat separat vid `245b511`. Protokollet och de tidigare mätposterna bevarades.
+2. Förberedde seriell körning, låst journal, efemär insamling, åtkomstprov och separat rättningsbedömning. Lokala kontroller verifierade spärr mot omkörning och stopp före något modellanrop när 0 kr extra saknade teknisk garanti. ChatGPT-inloggningens tidigare förprov återanvändes.
+3. Behöll de historiska dolda resultaten 0/2 och 2/2 som kalibrering. Den gamla verifieraren kräver de kvalificerade källbyten via stdin. Själva källan kunde inte styrkas i de tillgängliga utvärderarkatalogerna.
+4. Verifierade 11 källkopior, 45 ordinarie Vitest-fall, lint, typkontroll och 14 skyddade testfiler. Antalet autentiska agentförsök är 0. [Körbevis och kvarvarande villkor](../docs/matresultat/steg-6-bevis.md#automatisering-utan-modellturer)

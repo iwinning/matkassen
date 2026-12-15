@@ -67,3 +67,22 @@ Studenten loggade in i den angivna Codex CLI:n, version `0.171.0-alpha.13.2`. `l
 Läsprovet med samma nya CLI-version och den namngivna profilen gav exit 0 i den egna rättningskopian och nekad läsning från utvärderarytan, det ordinarie repot och en annan arbetskopia. Testhooken nekade en syntetisk testredigering. SHA-256 för den berörda testfilen bevarades.
 
 `account/rateLimits/read` rapporterade `ordinaryUsageAllowed=true`, noll kreditsaldo och varken en bekräftad uppnådd kostnadsgräns eller någon individuell kostnadsgräns. Svaret saknade uppgift om automatisk påfyllning. Ett försök att öppna användningssidan stoppades när det lokala gränssnittsverktyget inte kunde initialiseras. Automatisk påfyllning kan köpa krediter när inkluderad användning tar slut. Den återstående kontrollen gäller därför att påfyllningen är avstängd på samma konto. Alla kontoanrop i förkontrollen läste metadata och antalet modellturer är fortfarande noll. [OpenAI om automatisk påfyllning](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) · [Sanerad mätfil](steg-6.json)
+
+## Automatisering utan modellturer
+
+Den 16 december 2026 verifierades den låsta ordningen A1, B1, B2, A2, A3, B3, R1–R5 och tidsramen 4 800 000 ms. Utan en auktoritativ spärr mot kredituttag och kreditpåfyllning gav körkommandot exitkod 2 före agentstart. Det befintliga kontoförprovet återanvändes. Antalet startade försök är 0. [Körverktyg](../../matning/README.md)
+
+| Lokal kontroll | Verifierat utfall |
+| --- | --- |
+| Försöksordning och tidsram | 11 planerade rundor, 80 minuter |
+| Avgränsade källkopior | 11 förberedda utan egna beroendeträd |
+| Testintegritet | 14 filer godkända i arbetskopia och Git-index |
+| Låst protokoll | SHA-256 `965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1` |
+| Kontrollpunkter och mått | Exklusivt lås, återupptagning, spärr mot omkörning av påbörjat ID och tomma nämnare prövade |
+| Insamling och åtkomstprov | Kontrollerade lokalt med processfixturer. Åtkomstprovet avvisade även en verklig osandlådad körning där markörerna gick att öppna. |
+| Befintlig data- och diffbedömare | Lokal verifieringsfixtur godkänd. Den gav inget agentgodkännande. |
+| Historisk rättningsbedömning | Oförändrad målfil avvisades. Den privata tidigare verifieraren och en saknad källfil avvisades som provkälla. |
+| Ordinarie `npm test` | 45 av 45 gröna |
+| Lint och typkontroll | Godkända |
+
+Det dolda testets tidigare resultat är två röda mot `b2f40a1` och två gröna mot `15a11ad`. Den kvarvarande privata verifieraren tar emot källan via stdin. Den kvalificerade källan kunde inte återfinnas i de tillgängliga utvärderarkatalogerna. Förkontrollen för R kräver att rätt SHA-256 kan verifieras innan en kandidat startar. Faktiska agentprocesser och den slutliga Windows- och utvärderarprofilen behöver provas tillsammans när kostnadsvillkoren är uppfyllda. Inga granskningsflaggor, tokental eller godkännanden för verkliga kandidater har uppmätts. [Historisk kalibrering](#historisk-kalibrering) · [Mätfil](steg-6.json)

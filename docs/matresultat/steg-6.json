@@ -1336,5 +1336,265 @@
     },
     "modellturns": 0,
     "ejStartadeForsok": 11
+  },
+  "efterAutomatisering": {
+    "datum": "2026-12-16",
+    "status": "PARTIAL_PASS",
+    "bascommit": "922c21a96c5cfee28e78e8ef65af742b99194895",
+    "steg5": "245b5115d4676e247bbe8bea7570cb014cc99010",
+    "protokollSha256": "965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1",
+    "maximalAgenttidMs": 4800000,
+    "kostnadsgrind": {
+      "exitkod": 2,
+      "orsak": "INKLUDERAD_ANVANDNING_UTAN_KREDITUTTAG_EJ_VERIFIERAD",
+      "tidigareChatGptAutentiseringAteranvand": true,
+      "verifieratKostnadsskydd": false,
+      "modellforsokStartade": 0,
+      "extraKostnadSEK": 0
+    },
+    "oberoendeUtvarderare": {
+      "doltProvKalibrering": {
+        "felaktig": {
+          "godkanda": 0,
+          "antal": 2
+        },
+        "korrekt": {
+          "godkanda": 2,
+          "antal": 2
+        }
+      },
+      "ursprungligDoldKallaTillgangligOchVerifierad": false,
+      "orsak": "Den sparade verifieraren kräver den kvalificerade källan via stdin. Källan återfanns inte i tillgängliga utvärderarkataloger."
+    },
+    "forsok": [
+      {
+        "id": "A1",
+        "variant": "A",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "B1",
+        "variant": "B",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "B2",
+        "variant": "B",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "A2",
+        "variant": "A",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "A3",
+        "variant": "A",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "B3",
+        "variant": "B",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R1",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R2",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R3",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R4",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R5",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      }
+    ],
+    "sammanstallning": {
+      "grupper": {
+        "A": {
+          "startade": 0,
+          "bedombara": 0,
+          "godkanda": 0,
+          "andelenGodkanda": null,
+          "uppmattaKortider": 0,
+          "genomsnittligKortidMs": null,
+          "medianKortidMs": null,
+          "passAtK": null,
+          "passPotensK": null,
+          "godkandaPerKriterium": null
+        },
+        "B": {
+          "startade": 0,
+          "bedombara": 0,
+          "godkanda": 0,
+          "andelenGodkanda": null,
+          "uppmattaKortider": 0,
+          "genomsnittligKortidMs": null,
+          "medianKortidMs": null,
+          "passAtK": null,
+          "passPotensK": null,
+          "godkandaPerKriterium": null
+        },
+        "R": {
+          "startade": 0,
+          "bedombara": 0,
+          "godkanda": 0,
+          "andelenGodkanda": null,
+          "uppmattaKortider": 0,
+          "genomsnittligKortidMs": null,
+          "medianKortidMs": null,
+          "passAtK": null,
+          "passPotensK": null,
+          "godkandaPerKriterium": null
+        }
+      },
+      "skillSkillnadProcentenheter": null,
+      "startade": 0,
+      "bedombara": 0,
+      "godkanda": 0,
+      "flaggadeKandidater": 0,
+      "antalFlaggor": 0,
+      "underkandaIds": [],
+      "exkluderadeIds": []
+    },
+    "lokalaKontroller": {
+      "källkopior": 11,
+      "antalEgnaBeroendetrad": 0,
+      "skyddadeTestfiler": 14,
+      "journalInfrastruktur": "PASS",
+      "testdataBedomareLokalFixtur": "PASS",
+      "rattaIngenAndringAvvisad": true,
+      "lintExit": 0,
+      "typkontrollExit": 0,
+      "vitest": {
+        "pass": 45,
+        "total": 45,
+        "exit": 0
+      }
+    }
   }
 }

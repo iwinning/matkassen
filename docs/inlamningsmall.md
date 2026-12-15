@@ -77,7 +77,7 @@ Matkassen, ett kursprojekt i TypeScript på Node.js med ett API och ett beställ
 
 - **Uppgiften ord för ord.** Uppdrag för testdata och historisk momsrättning i [låst protokoll](../matning/protokoll.json).
 - **Två varianter med och utan skill.** Lokalt App Server-prov visade att skillen saknas i A och är aktiv i B. [Körbevis](matresultat/steg-6-bevis.md#arbetskopior-och-skill)
-- **Minst tre körningar per variant.** Försöken är förberedda. Modellturer återstår eftersom 0 kr i extra kostnad inte kunde säkerställas. [Mätstatus](matning.md#resultat-och-kostnadsgräns)
+- **Minst tre körningar per variant.** Ordning, avgränsade kopior och automatisk journal är förberedda. 0 av 6 försök startades. Körläget stoppade före start eftersom 0 kr i extra kostnad inte kunde säkerställas. [Mätstatus](matning.md#resultat-och-kostnadsgräns)
 - **Kriterier för form, innehåll och väg.** Fastställda före försöken och provade med en lokal verifieringsfixtur. [Protokoll](../matning/protokoll.json) · [Bedömarkod](../matning/bedom.mjs)
 - **Godkända resultat per kriterium med skill.** Ej tillgängliga med noll startade agentförsök. [Mätfil](matresultat/steg-6.json)
 - **Godkända resultat per kriterium utan skill.** Ej tillgängliga med noll startade agentförsök. [Mätfil](matresultat/steg-6.json)
@@ -85,7 +85,7 @@ Matkassen, ett kursprojekt i TypeScript på Node.js med ett API och ett beställ
 - **En underkänd körning.** Kräver ett verkligt agentutfall enligt det förregistrerade protokollet.
 - **Ett granskat sessionsspår.** Förkontrollens App Server-spår finns. Autentiskt agentspår återstår. [Förkontroll](../matning/spar/forprov.json)
 - **Beslut om skillens värde och agentens självständighet.** Faktiskt värde kräver A/B-mätning. [Förslag för teamet](matning.md#förslag-till-arbetssätt-i-ett-team-på-fem)
-- **VG med minst fem rättningsförsök med dolt test.** Testet är kvalificerat med två röda och två gröna prov mot historiska versioner. De fem agentförsöken återstår. [Historisk kalibrering](matresultat/steg-6-bevis.md#historisk-kalibrering)
+- **VG med minst fem rättningsförsök med dolt test.** Två röda och två gröna prov är historisk kalibrering. För de fem agentförsöken krävs kostnadsskydd och verifierad tillgång till det kvalificerade originalprovet i den separata utvärderaren. [Historisk kalibrering och automationsprov](matresultat/steg-6-bevis.md)
 - **Godkända körningar och flaggade ändringar.** Diffkontrollen är provad med lokala fixturer. Kandidatdiffar behöver mätas och granskas. [Bedömare](../matning/bedom.mjs)
 
 ## ARBETSSÄTT I TEAM

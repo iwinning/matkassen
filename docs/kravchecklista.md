@@ -90,11 +90,11 @@ Checklistan bygger på de tillhandahållna kursinstruktionerna. G/VG markerar ge
 | G/VG | Kriterier för form, innehåll och väg | 6 | Verifierat | [Protokoll](../matning/protokoll.json) · [Bedömare](../matning/bedom.mjs) | Kriterierna är låsta och bedömaren har ett lokalt kontrollprov. | Ja |
 | G/VG | Godkända resultat per kriterium med skill | 6 | Blockerat | [Mätfil](matresultat/steg-6.json) | Kör variant B och bedöm autentiska utfall. | Nej |
 | G/VG | Godkända resultat per kriterium utan skill | 6 | Blockerat | [Mätfil](matresultat/steg-6.json) | Kör variant A och bedöm autentiska utfall. | Nej |
-| G/VG | Körningar, tid och kostnad | 6 | Pågående | [Körbevis](matresultat/steg-6-bevis.md) | Komplettera med modellförsök så snart kostnadsgränsen kan säkerställas. | Nej |
+| G/VG | Körningar, tid och kostnad | 6 | Blockerat | [Automationsprov](matresultat/steg-6-bevis.md#automatisering-utan-modellturer) | Den seriella körningen stoppar före första av 11 försök vid okänd kostnadsspärr. Mät autentiska försök efter verifierad nollkostnadsgräns. | Nej |
 | G/VG | En underkänd körning | 6 | Blockerat | [Protokoll](../matning/protokoll.json) | Analysera ett verkligt underkänt utfall eller föreslå ett förregistrerat svårare experiment. | Nej |
 | G/VG | Ett granskat sessionsspår | 6 | Blockerat | [Förkontroll](../matning/spar/forprov.json) | Granska och sanera ett autentiskt agentspår. | Ja |
 | G/VG | Beslut om skillens värde och agentens självständighet | 6 | Pågående | [Analys](matning.md) | Dra slutsats med verkliga A/B-resultat som underlag. | Ja |
-| VG | VG: minst fem rättningsförsök med dolt test | 6 | Pågående | [Historisk kalibrering](matresultat/steg-6-bevis.md#historisk-kalibrering) | Testet kvalificerat. Fem autentiska försök återstår. | Nej |
+| VG | VG: minst fem rättningsförsök med dolt test | 6 | Blockerat | [Historisk kalibrering](matresultat/steg-6-bevis.md#historisk-kalibrering) | Verifiera kostnadsskydd och återfå det kvalificerade originalprovet med samma SHA-256 i den separata utvärderaren. Kör och bedöm fem autentiska rättningsförsök. | Nej |
 | VG | Godkända körningar och flaggade ändringar | 6 | Pågående | [Bedömare](../matning/bedom.mjs) | Bedöm och presentera verkliga kandidatdiffar för studentens granskning. | Ja |
 | G/VG | Första steget i ett team på fem personer | 6 / avslut | Genomfört | [Teamförslag](matning.md#förslag-till-arbetssätt-i-ett-team-på-fem) | Studenten tar ställning till förslaget. | Ja |
 | G/VG | Vad som bör vänta | 6 / avslut | Genomfört | [Teamförslag](matning.md#förslag-till-arbetssätt-i-ett-team-på-fem) | Studenten tar ställning till förslaget. | Ja |

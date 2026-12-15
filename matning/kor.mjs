@@ -6,6 +6,7 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  statfsSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,6 +22,36 @@ const protokolltext = readFileSync(protokollfil);
 if (sha256(protokolltext) !== lastSha256)
   throw new Error('Protokollet avviker från den låsta versionen.');
 const protokoll = JSON.parse(protokolltext);
+export const lasProtokoll = () => ({ protokoll: JSON.parse(protokolltext), sha256: lastSha256 });
+
+export function serieplan() {
+  const grupp = (del) =>
+    del.ordning.map((id) => ({
+      id,
+      variant: id[0],
+      tidsgransMs: del.tidsgransMinuter * 60_000,
+    }));
+  const forsok = [...grupp(protokoll.testdata), ...grupp(protokoll.rattning)];
+  const totalMs = forsok.reduce((summa, { tidsgransMs }) => summa + tidsgransMs, 0);
+  if (totalMs !== protokoll.villkor.agentminuter * 60_000) {
+    throw new Error('Försökens tidsgränser avviker från protokollet.');
+  }
+  return { protokollSha256: lastSha256, totalMs, forsok };
+}
+
+export function lokalSerieStatus() {
+  const { forsok, totalMs, protokollSha256 } = serieplan();
+  // Installerad klient visar kvot och saldo men saknar verifierad spärr
+  // mot kredituttag och automatisk påfyllning.
+  return {
+    status: 'BLOCKED',
+    orsak: 'INKLUDERAD_ANVANDNING_UTAN_KREDITUTTAG_EJ_VERIFIERAD',
+    protokollSha256,
+    totalMs,
+    modellforsokStartade: 0,
+    forsok: forsok.map((rad) => ({ ...rad, status: 'ej-startat' })),
+  };
+}
 
 function kommando(program, argument, cwd = projekt) {
   return execFileSync(program, argument, { cwd, windowsHide: true });
@@ -117,9 +148,21 @@ function skapaKopia(lokalRot, id) {
   };
 }
 
-function forbered() {
-  const lokalRot = mkdtempSync(join(tmpdir(), 'matkassen-steg6-arbetskopior-'));
+export function forbered(lokalRot = mkdtempSync(join(tmpdir(), 'matkassen-steg6-arbetskopior-'))) {
+  const volym = statfsSync(lokalRot, { bigint: true });
+  if (volym.bavail * volym.bsize < 1024n * 1024n * 1024n) {
+    throw new Error('Mindre än 1 GiB ledigt för arbetskopior och körfiler.');
+  }
   for (const [variant, { commit, filer }] of Object.entries(arkivtyper)) {
+    const urval = kommando('git', ['ls-tree', '-r', '-z', '--name-only', commit, '--', ...filer]);
+    if (
+      urval
+        .toString()
+        .split('\0')
+        .some((fil) => /(?:^|\/)(?:prod-utdrag|\.env(?:\.[^/]+)?)(?:\/|$)/i.test(fil))
+    ) {
+      throw new Error('Arkivurvalet innehåller en skyddad sökväg.');
+    }
     kommando('git', [
       'archive',
       '--format=tar',
@@ -151,13 +194,37 @@ function forbered() {
     join(lokalRot, 'forberedelser.json'),
     JSON.stringify(sammanfattning, null, 2) + '\n',
   );
-  process.stdout.write(`Lokala arbetskopior: ${lokalRot}\n`);
-  process.stdout.write(`Förberett ${kopior.length} kopior. Modellsessioner startade: 0.\n`);
+  return { lokalRot, sammanfattning };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (process.argv.length !== 3 || process.argv[2] !== '--forbered') {
-    throw new Error('Använd node matning/kor.mjs --forbered för förkontroll utan modell.');
+  const kommando = process.argv[2];
+  if (process.argv.length !== 3) {
+    throw new Error('Använd --forbered, --planera-serie eller --kor-serie.');
   }
-  forbered();
+  if (kommando === '--forbered') {
+    const { lokalRot, sammanfattning } = forbered();
+    process.stdout.write(`Lokala arbetskopior: ${lokalRot}\n`);
+    process.stdout.write(
+      `Förberett ${sammanfattning.kopior.length} kopior. Modellsessioner startade: 0.\n`,
+    );
+  } else if (kommando === '--planera-serie') {
+    const status = lokalSerieStatus();
+    process.stdout.write(JSON.stringify(status, null, 2) + '\n');
+  } else if (kommando === '--kor-serie') {
+    // Den lokala klienten saknar verifierad kostnadsadapter. Kör samma
+    // kostnadsgrind som värden måste passera före varje modellförsök.
+    void import('./serie.mjs')
+      .then(({ korVerifieradSerie }) => korVerifieradSerie({}))
+      .then((status) => {
+        process.stdout.write(JSON.stringify(status, null, 2) + '\n');
+        process.exitCode = status.status === 'BLOCKED' ? 2 : 1;
+      })
+      .catch(() => {
+        process.stderr.write('Serien kunde inte initialiseras.\n');
+        process.exitCode = 1;
+      });
+  } else {
+    throw new Error('Använd --forbered, --planera-serie eller --kor-serie.');
+  }
 }

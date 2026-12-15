@@ -67,7 +67,11 @@ function enkeltShellkommando(kommando) {
   if (/^git(?: --no-optional-locks)? (?:status|diff|log|show|rev-parse|ls-files|ls-tree|check-ignore|--version)(?:[\t ]|$)/i.test(text)) {
     return !/--(?:output|ext-diff|textconv|exec|paginate)\b/i.test(text);
   }
-  if (/^rg(?:\.exe)?(?:[\t ]|$)/i.test(text)) return !/\s--(?:pre|hostname-bin)(?:\s|=|$)/i.test(text);
+  if (/^rg(?:\.exe)?(?:[\t ]|$)/i.test(text)) {
+    const konfigurerarExterntProgram = /--(?:pre|hostname-bin)\b/i.test(text);
+    const laserExternKonfiguration = process.env.RIPGREP_CONFIG_PATH && !/--no-config\b/i.test(text);
+    return !konfigurerarExterntProgram && !laserExternKonfiguration;
+  }
 
   return /^(?:get-content|get-childitem|get-item|get-filehash|get-location|test-path|pwd|ls|dir|cat|head|tail)(?:[\t ]|$)/i.test(text);
 }

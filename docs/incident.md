@@ -6,7 +6,7 @@
 
 Loggen räknar 44 **beställningar** i plocklistan. De 44 tidigare skapade orderraderna summerar till 68 beställda kassar. De sju sena orderraderna omfattar ytterligare 13 kassar. Larmets formulering om 44 packade kassar ger ingen separat verifiering av fysisk packmängd. Det saknas individuella exporterade plocklistrader, så jämförelsen bygger på antal, sista order-ID, ordning i tiden och kundtjänstens larm. [Listresultat](../incident/order.jsonl#L122) · [Packstart](../incident/order.jsonl#L243)
 
-Utgångsläge för kodkontroll och reproduktion var steg 4, `7156a90`. Incidentloggarnas version `2.14.1` har ingen verifierad koppling till den exakta Git-revisionen. Övningsrepot tillhandahåller en dynamisk `GET /plocklista`, medan det schemalagda exportjobbet framgår av loggen. [Kod för plocklistan](../src/app.ts#L98) · [Bryttidskod](../src/leverans.ts#L40) · [API-kontrakt](../openapi.yaml#L152)
+Utgångsläge för kodkontroll och reproduktion var steg 4, `7156a90`. Incidentloggarnas version `2.14.1` har ingen verifierad koppling till den exakta Git-revisionen. Övningsrepot tillhandahåller en dynamisk `GET /plocklista`, medan det schemalagda exportjobbet framgår av loggen. [Kod för plocklistan](../src/app.ts#L98) · [API-kontrakt](../openapi.yaml#L152)
 
 ## Tidslinje med korrelations-ID
 
@@ -51,13 +51,21 @@ Köp, betalning, skapande och avisering i tabellen inträffar den 8 november UTC
 
 ## Grundorsak och reproduktion
 
-`bryttid()` returnerar ISO-veckans måndag kl. 00.00 UTC. `arForeBryttid()` jämför det aktuella klockslaget strikt mot den tidpunkten. Kökets exporterade ögonblicksbild följde ett annat schema och togs en timme tidigare i absolut tid. Därmed kunde samma leveransvecka samtidigt vara stängd för listans innehåll och öppen för köp. US-1.3 anger söndag kl. 23.59 utan tidszon. Det godkända beslutet för köp, avbokning och plocklista är nu en gemensam gräns vid måndag kl. 00.00 i `Europe/Stockholm`, med vinter- och sommartid. Hela söndagens sista minut ingår. [Kod](../src/leverans.ts#L33) · [US-1.3](../krav/user-stories.md#us-1-lägga-en-beställning) · [Lokalt schema](../incident/order.jsonl#L121)
+`bryttid()` returnerade ISO-veckans måndag kl. 00.00 UTC, som `arForeBryttid()` jämförde det aktuella klockslaget strikt mot. Kökets exporterade ögonblicksbild togs en timme tidigare. Därmed kunde samma leveransvecka samtidigt vara stängd för listans innehåll och öppen för köp. US-1.3 anger söndag kl. 23.59 utan tidszon. Det godkända beslutet för köp, avbokning och plocklista är en gemensam gräns vid måndag kl. 00.00 i `Europe/Stockholm`. Hela söndagens sista minut ingår. [US-1.3](../krav/user-stories.md#us-1-lägga-en-beställning) · [Lokalt schema](../incident/order.jsonl#L121)
 
 I en Git-arkivkopia av `7156a90` kördes den riktiga `skapaApp` via HTTP på loopback, med fast styrbar klocka, syntetiska kunder och ersättningar för bank och avisering. Ett GET-anrop på loggad listtid representerade kökets exporterade ögonblicksbild. Appen gav 44 beställningar då. Därefter fick de sju syntetiska W46-köpen 201, betalning och avisering. De gick att hämta separat och saknades i den första listan. Med listan flyttad till den faktiska UTC-bryttiden fanns alla 51 W46-ordrar med. Vid exakt midnatt Stockholm kunde ett W46-köp fortfarande göras. Vid midnatt UTC avvisades W46 med 409 före betalning eller avisering, medan W47 accepterades. [Körresultat och metod](matresultat/steg-5-bevis.md)
 
-## Förslag till regressionstest
+## Regressionstest
 
-Enhetsproven i patchen anropar `bryttid()` och `arForeBryttid()` direkt, i CET och CEST, precis före, vid och efter gränsen. I21 kompletterar på integrationsnivå genom att kontrollera HTTP-svaret, utebliven betalning och avisering vid avslag samt oförändrad plocklista. I18 provar befintlig filtrering och I19 provar en tid långt efter båda gränserna. Studenten applicerar och kör patchen innan produktionskoden får ändras. [Separat patch](../Matkassen-5-regression.patch) · [Applicering, test och godkännande av SHA-256](steg-5-regression.md) · [I18 och I19](../tests/integration/api.test.ts#L296)
+U26 och U27 anropar `bryttid()` och `arForeBryttid()` direkt och provar CET och CEST precis före, vid och efter gränsen. I21 kontrollerar HTTP-svaret, utebliven debitering och avisering vid avslag samt oförändrat innehåll i plocklistan. Studenten applicerade patchen, bekräftade det röda utfallet och godkände båda filernas SHA-256 före kodändringen. Den separata testcommiten är `8fbd3ec`. Samtliga 16 skyddade filer verifierades i arbetskopian och index. [Testcommit](https://github.com/iwinning/matkassen/commit/8fbd3ecad24291885a534337c068d5544f783843) · [Rött och grönt körbevis](steg-5-regression.md)
+
+## Rättning och omkörning
+
+I `1a7456c` räknar `bryttid()` om leveransveckans lokala måndag kl. 00.00 till rätt UTC-tid med tidszonsdata för `Europe/Stockholm`. Köp, avbokning och valbara leveransveckor använder samma bryttidsfunktion. Det riktade provet gick från 8 underkända och 2 godkända till 10 godkända. [Kodcommit](https://github.com/iwinning/matkassen/commit/1a7456ca6c5d87273707b989b2405ec99af76346) · [Bryttidskod](../src/leverans.ts) · [Körresultat](steg-5-regression.md#verifiering-efter-rättningen)
+
+Vid omkörningen användes samma syntetiska beställningsunderlag och styrda klocka. Alla sju sena W46-försök gav HTTP 409 `BRYTTID_PASSERAD` med noll debiteringar och noll aviseringar. W46-plocklistan hade samma 44 beställningar, motsvarande 68 kassar, vid listtid, den tidigare UTC-gränsen och packstart. Som kontroll gav tre sena W47-köp HTTP 201 och W47-plocklistan innehöll fem beställningar. [Utfall per korrelations-ID och provtid](matresultat/steg-5-rattning.json)
+
+Gränsproven vid −1, 0 och +1 ms bekräftade i både CET och CEST att köp och avbokning tillåts precis före midnatt. Vid och efter midnatt fick båda anropen HTTP 409, utan debitering, återbetalning eller avisering. Leveransveckan försvann samtidigt från de valbara veckorna. Provet hämtade plocklistan via HTTP vid de loggade tiderna. Det schemalagda exportjobbet behöver verifieras i sin driftmiljö. [Körbevis](matresultat/steg-5-rattning.json)
 
 Ett separat prov behöver täcka köp som påbörjas före bryttiden och blir betalda efter listans ögonblicksbild. Verksamheten behöver bestämma om jobbet ska invänta pågående köp eller om de ska följas upp med avstämning. Det scenariot behövdes inte för att förklara de sju observerade orderkedjorna.
 
@@ -68,6 +76,6 @@ Studenten godkände höjningen av R2 den 15 december 2026. Den tidigare bedömni
 | Risk | Tidigare poäng | Gällande poäng | Incidentbelägg och uppföljning |
 | --- | --- | --- | --- |
 | **R1 Betald kasse saknas** | S 3, K 3, 9 P1 | S 3, K 3, 9 P1 | Knyt risken till listans ögonblicksbild och verifiera att varje betald order enligt beslutad gräns finns med exakt en gång. Följ upp sena avslutade betalningar separat. |
-| **R2 Fel bryttid** | S 2, K 3, 6 P1 | S 3, K 3, 9 P1 | S höjs enligt matrisens skala eftersom en direkt avvikelse och ett rapporterat utfall har verifierats. Den gemensamma tidszonen är Europe/Stockholm. Prova exakta gränser för köp och avbokning i CET och CEST. |
+| **R2 Fel bryttid** | S 2, K 3, 6 P1 | S 3, K 3, 9 P1 | S höjdes enligt matrisens skala efter verifierad avvikelse och rapporterad incident. Köp och avbokning har provats vid den gemensamma gränsen i både CET och CEST. |
 
 Övriga riskrader, tidigare poäng och R13 som öppen verksamhetsfråga bevaras. [Riskmatris från steg 1](teststrategi.md#riskmatris)

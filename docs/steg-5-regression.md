@@ -1,8 +1,8 @@
-# Steg 5 – applicera regressionstestet för bryttid
+# Steg 5 – regressionstest för bryttid
 
-[Matkassen-5-regression.patch](../Matkassen-5-regression.patch) lägger till två nya filer. U26 testar den rena bryttidsfunktionen. U27 använder samma bryttid för beslutet precis före, vid och precis efter gränsen. I21 går genom API:t och kontrollerar 409 `BRYTTID_PASSERAD`, att betalning och avisering inte upprepas och att plocklistan innehåller samma order. Det fångar följder som enhetsproven inte kontrollerar. [Incidentrapport](incident.md#förslag-till-regressionstest)
+[Matkassen-5-regression.patch](../Matkassen-5-regression.patch) lade till två testfiler. U26 testar bryttidsfunktionen direkt. U27 provar beslutet precis före, vid och efter gränsen. I21 kontrollerar HTTP 409 `BRYTTID_PASSERAD`, utebliven debitering och avisering samt oförändrat innehåll i plocklistan. [Incidentrapport](incident.md#regressionstest)
 
-| Fall | Bryttid i Stockholm | Förväntad bryttid i UTC | Faktisk bryttid mot nuvarande kod |
+| Fall | Bryttid i Stockholm | Förväntad bryttid i UTC | Faktisk bryttid före rättningen |
 | --- | --- | --- | --- |
 | CET, 2026-W46 | 9 november kl. 00.00 | `2026-11-08T23:00:00.000Z` | `2026-11-09T00:00:00.000Z` |
 | CEST, 2026-W27 | 29 juni kl. 00.00 | `2026-06-28T22:00:00.000Z` | `2026-06-29T00:00:00.000Z` |
@@ -13,20 +13,31 @@ Patchen applicerades i en isolerad kopia av `dd56d37` med ordinarie produktionsk
 
 Alla 14 originalfiler var byteidentiska före och efter. Manifest och pre-commit-hook var oförändrade i kopian. Både verifieraren och pre-commit-hooken avvisade de två nya filerna med `Tillagd` innan de hade godkänts. Patchen innehåller bara de nya filerna. [Integritetsverifierare](../verktyg/verifiera-testintegritet.mjs) · [Pre-commit-hook](../.githooks/pre-commit)
 
-Registreringsproceduren kördes även som ett tekniskt prov i en separat kopia med ett imiterat terminalsvar. Då godkände verifieraren och pre-commit-hooken samtliga 16 filer. Studenten gör det faktiska godkännandet i sin egen arbetskopia.
+Före studentens godkännande provades registreringsproceduren i en separat kopia med ett imiterat terminalsvar. Verifieraren och pre-commit-hooken godkände då samtliga 16 filer.
+
+## Verifiering efter rättningen
+
+Studenten applicerade patchen och godkände de två SHA-256-värdena. Det röda utfallet verifierades också i den ordinarie arbetskopian före kodändringen. Testfilerna och deras två manifestposter sparades i `8fbd3ec`. Kodrättningen sparades separat i `1a7456c`. Testintegriteten godkände 16 filer i arbetskopian, i index och via pre-commit.
+
+| Prov | Före rättningen | Efter rättningen |
+| --- | --- | --- |
+| U26, beräknad bryttid | 2 röda | 2 gröna |
+| U27, −1, 0 och +1 ms i CET och CEST | 4 röda, 2 gröna | 6 gröna |
+| I21, HTTP 409 och oförändrad plocklista | 2 röda | 2 gröna |
+| Ordinarie Vitest-svit med regressionerna | 8 röda, 47 gröna i isolerad kopia | 55 gröna |
+| Playwright Chromium | Ej omkörd | 3 gröna |
+| Karantänsviten, separat körning | Ej omkörd | 5 gröna |
+| Lint och typkontroll | Ej omkörda | Båda godkända |
+
+Den gröna riktade körningen gjordes med `TZ=America/Los_Angeles` och passerade med Stockholms bryttider. Alla tre Playwright-fall passerade. Den första körningen väntade kvar på sin lokala webbserver i Windows. En omkörning med samma server gav 3 godkända med exitkod 0. Första körningen avslutades också med exitkod 0 efter att den startade serverprocessen hade stängts. Den separata karantänkörningen är ett enskilt mättillfälle. [Rött körbevis](matresultat/steg-5-regression.json) · [Incidentens omkörning](matresultat/steg-5-rattning.json)
 
 ## 1. Applicera patchen och dokumentera det röda utfallet
 
-Kör i din egen PowerShell-terminal från Matkassens reporot med en ren arbetskopia och installerade beroenden. Steg 5-grenen uppdateras med fast-forward. Slutrapporten från Vitest sparas i din tempkatalog. Granska att de förväntade testfelen visas före nästa steg.
+Det här är proceduren som användes före testcommiten. För en historisk omkörning behöver du en isolerad kopia av `63896e3` med installerade beroenden. Kör från projektroten i PowerShell. Vitest-rapporten sparas i din tempkatalog.
 
 ```powershell
 if (git status --porcelain) { throw 'Arbetskopian har ändringar.' }
-git fetch origin
-if ($LASTEXITCODE -ne 0) { throw 'Git fetch misslyckades.' }
-git switch feature/steg-5-incidentanalys
-if ($LASTEXITCODE -ne 0) { throw 'Kunde inte byta gren.' }
-git pull --ff-only origin feature/steg-5-incidentanalys
-if ($LASTEXITCODE -ne 0) { throw 'Kunde inte uppdatera grenen med fast-forward.' }
+if ((git rev-parse --short=7 HEAD) -ne '63896e3') { throw 'Fel bas för omkörningen.' }
 if ((git config --get core.hooksPath) -ne '.githooks') { throw 'Ordinarie Git-hook saknas.' }
 
 $matkassenPatch = 'Matkassen-5-regression.patch'

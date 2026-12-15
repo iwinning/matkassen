@@ -80,10 +80,10 @@ Checklistan bygger på de tillhandahållna kursinstruktionerna. G/VG markerar ge
 | G/VG | Vad som bekräftar och avfärdar varje hypotes | 5 | Verifierat | [Hypotesprövning](incident.md#hypoteser) | Versionsbytet i listjobbets källkod kan inte bedömas från loggarna. | Ja |
 | G/VG | Minst ett avfärdat spår | 5 | Verifierat | [Hypotesprövning](incident.md#hypoteser) | Utebliven betalning avfärdades för samtliga sju beställningar. | Nej |
 | G/VG | Verifierad grundorsak | 5 | Verifierat | [Grundorsak](incident.md#grundorsak-och-reproduktion) | Europe/Stockholm är godkänd som gemensam tidszon. | Nej |
-| G/VG | Hur felet återskapades | 5 | Verifierat | [Körbevis och instruktioner](matresultat/steg-5-bevis.md) | Det lokala provet modellerar det loggade listjobbet. | Nej |
-| G/VG | Regressionstest och motivering av testnivå | 5 | Genomfört | [U26, U27 och I21](../Matkassen-5-regression.patch) · [Körbevis](steg-5-regression.md) | Studenten applicerar patchen, dokumenterar rött utfall och godkänner testhasharna före rättning. | Ja |
+| G/VG | Hur felet återskapades | 5 | Verifierat | [Före rättning](matresultat/steg-5-bevis.md) · [Efter rättning](matresultat/steg-5-rattning.json) | Den loggade plocklistans ögonblicksbild modelleras med ett lokalt HTTP-anrop. Exportjobbet hör till driftmiljön. | Nej |
+| G/VG | Regressionstest och motivering av testnivå | 5 | Verifierat | [U26, U27 och I21](steg-5-regression.md) · [Studentens testcommit](https://github.com/iwinning/matkassen/commit/8fbd3ecad24291885a534337c068d5544f783843) | Studenten godkände testhasharna. 8 röda före rättning och 10 gröna efter. | Ja, vid redovisning |
 | G/VG | Uppdatering av riskmatrisen | 5 | Verifierat | [R2 i riskmatrisen](teststrategi.md#riskmatris) · [Incidentunderlag](incident.md#uppföljning-i-riskmatrisen) | R2 ändrades från 6 till 9 efter godkännande. | Nej |
-| G/VG | Filer och commit | 5 | Genomfört | [Rapport](incident.md) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md) | Integrera steg 5 med steg 6 inför inlämningen. | Nej |
+| G/VG | Filer och commit | 5 | Verifierat | [Rapport](incident.md) · [Kodcommit](https://github.com/iwinning/matkassen/commit/1a7456ca6c5d87273707b989b2405ec99af76346) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md) | Integrera steg 5 med steg 6 inför inlämningen. | Nej |
 | G/VG | Uppgiften ord för ord | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
 | G/VG | Två varianter med och utan skill | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
 | G/VG | Minst tre körningar per variant | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |

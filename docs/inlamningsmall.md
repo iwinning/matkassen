@@ -68,10 +68,10 @@ Matkassen, ett kursprojekt i TypeScript på Node.js med ett API och ett beställ
 - **Vad som bekräftar och avfärdar varje hypotes.** Tidsgränser, betalningsreferenser, orderuppslag och loggar före och efter omstart visar respektive utfall. [Bevis](incident.md#hypoteser)
 - **Minst ett avfärdat spår.** Alla sju berörda beställningar debiterades. Två slutliga betalningsavbrott hörde till andra anrop. [Hypotes H2](incident.md#hypoteser)
 - **Verifierad grundorsak.** Listjobbet kördes kl. 00.00 i Stockholm. Ordertjänstens UTC-gräns inföll kl. 01.00 svensk tid. [Grundorsak](incident.md#grundorsak-och-reproduktion)
-- **Hur felet återskapades.** I en isolerad API-körning gav loggarnas listtid 44 beställningar och en fördröjd läsning 51. [Reproduktionsbevis](matresultat/steg-5-bevis.md)
-- **Regressionstest och motivering av testnivå.** U26 och U27 provar bryttiden i CET och CEST på enhetsnivå. I21 verifierar HTTP 409, betalning, avisering och plocklistans innehåll vid gränsen. Studenten applicerar patchen och dokumenterar rött utfall före rättning. [Patch](../Matkassen-5-regression.patch) · [Isolerat körbevis och procedur](steg-5-regression.md)
+- **Hur felet återskapades och rättningen verifierades.** Före rättningen gav loggarnas listtid 44 beställningar och en fördröjd läsning 51. Med den gemensamma bryttiden i `Europe/Stockholm` gav alla sju sena W46-försök HTTP 409 utan debitering eller avisering. Plocklistan hade samma 44 beställningar vid alla tre kontroller. [Före](matresultat/steg-5-bevis.md) · [Efter](matresultat/steg-5-rattning.json)
+- **Regressionstest och motivering av testnivå.** U26 och U27 provar bryttiden direkt i CET och CEST. I21 verifierar HTTP 409, utebliven debitering och avisering samt oförändrad plocklista. Studenten applicerade patchen, verifierade 8 röda och 2 gröna fall och godkände båda testhasharna. Efter rättningen passerade alla tio. [Rött och grönt körbevis](steg-5-regression.md)
 - **Uppdatering av riskmatrisen.** R2 höjdes från 6 till 9 P1 efter godkännande. [Riskmatris](teststrategi.md#riskmatris) · [Incidentunderlag](incident.md#uppföljning-i-riskmatrisen)
-- **Filer och commit.** Underlaget finns på `feature/steg-5-incidentanalys` med `7156a90` som bas. [Incidentrapport](incident.md) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md)
+- **Filer och commit.** Underlaget finns på `feature/steg-5-incidentanalys` med `7156a90` som bas. Studentens testfiler sparades i `8fbd3ec` och rättningen i `1a7456c`. [Incidentrapport](incident.md) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md)
 
 ## 6. UTVÄRDERING AV AGENTEN – SIDA 9
 

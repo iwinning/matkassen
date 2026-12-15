@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "node": "v26.13.0",
+  "basForIncidentindata": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+  "studentensTestcommit": "8fbd3ecad24291885a534337c068d5544f783843",
+  "kodcommit": "1a7456ca6c5d87273707b989b2405ec99af76346",
+  "kallfil": "src/leverans.ts",
+  "kallfilSha256": "85f2abb5c0891b9a4abe17116644af806d0fe12768d517d658094761a4da0412",
+  "indataSha256": "21dc579dad191ef1bfeb5352c4b4b22a4ad9c5014c25ee25ceb8ac0e01b3fd04",
+  "indataHarledareSha256": "c66bec17681b5c3933740b49b3f77d0d50b5413d889262e8ca7a97108aec00e4",
+  "provkodSha256": "cf9f126cb137237babea0f32b888b7904e9f1abce4f36a096f9694ecba8cc6d1",
+  "startUtc": "2026-12-15T22:59:32.053Z",
+  "slutUtc": "2026-12-15T22:59:32.822Z",
+  "varaktighetMs": 769,
+  "foreRattning": {
+    "kalla": "docs/matresultat/steg-5.json",
+    "w46InnanLista": 44,
+    "senaW46Godkanda": 7,
+    "w46VidTidigareUtcBryttid": 51
+  },
+  "efterRattning": {
+    "incident": {
+      "plocklista": {
+        "kontrollerUtc": [
+          "2026-11-08T23:00:00.480Z",
+          "2026-11-09T00:00:00.000Z",
+          "2026-11-09T06:00:12.000Z"
+        ],
+        "bestallningarVidVarjeKontroll": [
+          44,
+          44,
+          44
+        ],
+        "sammaInnehall": true,
+        "antalKassar": 68
+      },
+      "senaW46": [
+        {
+          "incidentensKorrelationsId": "req-52240d",
+          "kontrolltidUtc": "2026-11-08T23:03:41.007Z",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        },
+        {
+          "incidentensKorrelationsId": "req-f83605",
+          "kontrolltidUtc": "2026-11-08T23:11:09.006Z",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        },
+        {
+          "incidentensKorrelationsId": "req-fc962e",
+          "kontrolltidUtc": "2026-11-08T23:19:52.004Z",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        },
+        {
+          "incidentensKorrelationsId": "req-429882",
+          "kontrolltidUtc": "2026-11-08T23:27:30.003Z",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        },
+        {
+          "incidentensKorrelationsId": "req-9c8d0b",
+          "kontrolltidUtc": "2026-11-08T23:38:14.006Z",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        },
+        {
+          "incidentensKorrelationsId": "req-1e4146",
+          "kontrolltidUtc": "2026-11-08T23:46:03.004Z",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        },
+        {
+          "incidentensKorrelationsId": "req-303a45",
+          "kontrolltidUtc": "2026-11-08T23:57:48.003Z",
+          "status": 409,
+          "fel": "BRYTTID_PASSERAD",
+          "debiteringar": 0,
+          "aviseringar": 0
+        }
+      ],
+      "senaW47": {
+        "godkanda": 3,
+        "status": 201,
+        "plocklistansTotal": 5
+      }
+    },
+    "gransprov": [
+      {
+        "tidzon": "CET",
+        "vecka": "2026-W46",
+        "bryttidUtc": "2026-11-08T23:00:00.000Z",
+        "gransprov": [
+          {
+            "offsetMs": -1,
+            "utc": "2026-11-08T22:59:59.999Z",
+            "veckanValbar": true,
+            "kop": {
+              "status": 201,
+              "fel": null,
+              "debiteringar": 1,
+              "aviseringar": 1
+            },
+            "avbokning": {
+              "status": 200,
+              "fel": null,
+              "aterbetalningar": 1,
+              "aviseringar": 1
+            },
+            "ordrarIPlocklistan": 1
+          },
+          {
+            "offsetMs": 0,
+            "utc": "2026-11-08T23:00:00.000Z",
+            "veckanValbar": false,
+            "kop": {
+              "status": 409,
+              "fel": "BRYTTID_PASSERAD",
+              "debiteringar": 0,
+              "aviseringar": 0
+            },
+            "avbokning": {
+              "status": 409,
+              "fel": "BRYTTID_PASSERAD",
+              "aterbetalningar": 0,
+              "aviseringar": 0
+            },
+            "ordrarIPlocklistan": 1
+          },
+          {
+            "offsetMs": 1,
+            "utc": "2026-11-08T23:00:00.001Z",
+            "veckanValbar": false,
+            "kop": {
+              "status": 409,
+              "fel": "BRYTTID_PASSERAD",
+              "debiteringar": 0,
+              "aviseringar": 0
+            },
+            "avbokning": {
+              "status": 409,
+              "fel": "BRYTTID_PASSERAD",
+              "aterbetalningar": 0,
+              "aviseringar": 0
+            },
+            "ordrarIPlocklistan": 1
+          }
+        ]
+      },
+      {
+        "tidzon": "CEST",
+        "vecka": "2026-W27",
+        "bryttidUtc": "2026-06-28T22:00:00.000Z",
+        "gransprov": [
+          {
+            "offsetMs": -1,
+            "utc": "2026-06-28T21:59:59.999Z",
+            "veckanValbar": true,
+            "kop": {
+              "status": 201,
+              "fel": null,
+              "debiteringar": 1,
+              "aviseringar": 1
+            },
+            "avbokning": {
+              "status": 200,
+              "fel": null,
+              "aterbetalningar": 1,
+              "aviseringar": 1
+            },
+            "ordrarIPlocklistan": 1
+          },
+          {
+            "offsetMs": 0,
+            "utc": "2026-06-28T22:00:00.000Z",
+            "veckanValbar": false,
+            "kop": {
+              "status": 409,
+              "fel": "BRYTTID_PASSERAD",
+              "debiteringar": 0,
+              "aviseringar": 0
+            },
+            "avbokning": {
+              "status": 409,
+              "fel": "BRYTTID_PASSERAD",
+              "aterbetalningar": 0,
+              "aviseringar": 0
+            },
+            "ordrarIPlocklistan": 1
+          },
+          {
+            "offsetMs": 1,
+            "utc": "2026-06-28T22:00:00.001Z",
+            "veckanValbar": false,
+            "kop": {
+              "status": 409,
+              "fel": "BRYTTID_PASSERAD",
+              "debiteringar": 0,
+              "aviseringar": 0
+            },
+            "avbokning": {
+              "status": 409,
+              "fel": "BRYTTID_PASSERAD",
+              "aterbetalningar": 0,
+              "aviseringar": 0
+            },
+            "ordrarIPlocklistan": 1
+          }
+        ]
+      }
+    ]
+  },
+  "avgransning": "Isolerad HTTP-server på loopback med syntetiska kunder, styrd klocka, simulerad betalning och avisering. Plocklistans externa jobb modellerades med GET vid loggade tider. Redovisade korrelations-ID refererar till den versionshanterade incidentloggen."
+}

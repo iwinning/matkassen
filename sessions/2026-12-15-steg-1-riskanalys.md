@@ -6,3 +6,7 @@ Utgångspunkt var 595c551. AI jämförde krav, API-kontrakt, källkod, befintlig
 - [Kravchecklista](../docs/kravchecklista.md) uppdaterades i af36928. Google-dokumentets första del sammanfattar matrisen och två testfall.
 - Beslut i utkastet – prioritera konsekvens 3 även vid låg sannolikhet. Håll isär belagda kodavvikelser och hypoteser om samtidig avbokning eller bryttid.
 - Återstår – studentens egna verksamhetsrisker, granskning av prioriteringar, tidszon och sista giltiga minut samt senare praktisk verifiering. Incidentens grundorsak är ännu inte fastställd.
+
+## Uppföljning om kampanjkoder
+
+Studenten frågade vid läsning av src/rabattkoder.ts om kampanjkoder kan användas upprepade gånger. R13 dokumenterar den frågan i d844edf. AI föreslog testfall T13, preliminär poäng och formulering. Google-dokumentet är uppdaterat. Kampanjens avsedda användningsgräns återstår att bekräfta. Inga tester ändrades eller kördes.

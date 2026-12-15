@@ -1,6 +1,6 @@
 # Matkassen – teststrategi
 
-Arbetsutkast i jag-form, steg 1. Samtliga förslag R1–R12 kommer från AI. Bedömningarna behöver granskas av studenten. Testfallen är planerade och har inte körts i detta steg.
+Steg 1, arbetsutkast. Jag har samlat 13 risker. AI föreslog R1–R12 och jag identifierade själv R13. Jag har fått hjälp av AI med poängsättning och testdesign. Testfallen är planerade och har inte körts i detta steg.
 
 ## Så väljer jag vad som testas först
 
@@ -28,6 +28,7 @@ K = 1 för missvisande återkoppling, 2 för fel belopp, kvitto eller nekad tjä
 | R10 | Återanvänd rabatt | 2 | 2 | 4 | P2 | AI | US-2.3, rabattprocent() |
 | R11 | Utgången rabatt | 2 | 2 | 4 | P2 | AI | US-2.4, src/rabattkoder.ts |
 | R12 | Fel leveransområde | 1 | 2 | 2 | P3 | AI | US-3.2–3, arILeveransomrade() |
+| R13 | Upprepad kampanjrabatt | 3 | 2 | 6 | P1 | Studenten | US-2.2–4, src/rabattkoder.ts |
 
 ## Motivering per risk
 
@@ -43,6 +44,7 @@ K = 1 för missvisande återkoppling, 2 för fel belopp, kvitto eller nekad tjä
 - **R10** En återkommande kund kan få förstarabatt om tidigare betalda ordrar räknas fel. Det ger för låg intäkt.
 - **R11** En rabatt kan sluta gälla för tidigt eller för sent vid dygnsskiftet. Koden använder UTC. Vilken tidszon gäller för kampanjen?
 - **R12** En felaktig gräns kan neka en giltig kund eller släppa igenom en adress utanför området. Båda gränserna kontrolleras i koden.
+- **R13** När jag läste [rabattkoder.ts](../src/rabattkoder.ts) såg jag att HOST10 och SOMMAR15 har slutdatum men ingen gräns per kund. Om kampanjbudgeten bygger på en rabatt per kund kan kostnaden bli högre än planerat. S = 3 avser möjligheten till upprepad rabatt enligt koden. K = 2 gäller om verksamheten avsett en begränsning. Prioriteten är preliminär tills kampanjvillkoren är bekräftade.
 
 ## Prioriterade testfall
 
@@ -56,6 +58,7 @@ Jag använder en fast klocka, syntetiska kunder och simulerad betalning. Övriga
 | T4 | R4 | Integration | Simulera uteblivet svar från betaltjänsten vid en giltig order. | HTTP 502, BETALTJANST_SVARAR_INTE. Antalet ordrar är oförändrat och ingen bekräftelse skickas. |
 | T5 | R5 | Enhet | Anropa frakt med 79 999, 80 000 och 80 001 öre efter rabatt. Kontrollera även två Snabbkassar utan rabatt. | Frakt i samma ordning 5 900, 0 och 0 öre. Två Snabbkassar kostar totalt 80 000 öre. |
 | T6 | R6 | Enhet | Pröva momsDel med 54 900 öre inklusive moms och med 11 200 öre som jämnt kontrollfall. | 5 882 respektive 1 200 öre. Jag räknar 54 900 × 12 / 112 och avrundar till närmaste öre. |
+| T13 | R13 | Integration | Låt samma kund göra två separata köp av en Snabbkasse för 400 kr den 1 juli 2026 med giltig leveransvecka. Använd HOST10 vid båda köpen. Upprepa med SOMMAR15 i ett separat fall. | Förväntat enligt nuvarande kod är 40 kr rabatt per köp med HOST10 och 60 kr med SOMMAR15. Kontrollera rabattbeloppet på båda kvittona. Kraven saknar en gräns per kund, så en andra rabatt bevisar inget kravbrott. |
 | T7 | R7 | Integration | Registrera samma giltiga syntetiska kund två gånger med test@example.invalid, postnummer 11455 och namn Test Kund. | Först HTTP 201. Sedan HTTP 409 och EPOST_FINNS. Endast en kund sparas. |
 | T8 | R8 | Enhet | Snabbkassen med 0, 1, 2, 3 och 4 kassar. | 0 och 4 ger OGILTIGT_ANTAL. Delsummorna för 1–3 blir 40 000, 80 000 och 120 000 öre. |
 | T10 | R10 | Enhet | Använd VALKOMMEN20 med noll respektive en tidigare betald order. | Första fallet ger 20 %. Det andra ger RABATTKOD_BARA_FORSTA. |
@@ -65,8 +68,8 @@ Jag använder en fast klocka, syntetiska kunder och simulerad betalning. Övriga
 
 ## Avgränsningar
 
-Jag prioriterar 6 risker i P1, 4 i P2 och 2 i P3. Jag planerar 8 fall på enhetsnivå och 4 på integrationsnivå. Jag väljer bort att köra varje gränsvärde i webbläsaren. I baslinjen tog 14 E2E-tester 12,996 s i median jämfört med 1,786 s för 11 enhetstester. I steg 2 vill jag behålla tre sammanhängande flöden i webbläsaren – köp med kvitto, köp med rabatt och avbokning. Jag testar inte bankens riktiga utbetalningar, eftersom antalet anrop går att kontrollera utan riktiga pengar. Ett sådant prov visar inte hur banken hanterar en faktisk transaktion.
+Jag prioriterar 7 risker i P1, 4 i P2 och 2 i P3. Jag planerar 8 fall på enhetsnivå och 5 på integrationsnivå. Jag väljer bort att köra varje gränsvärde i webbläsaren. I baslinjen tog 14 E2E-tester 12,996 s i median jämfört med 1,786 s för 11 enhetstester. I steg 2 vill jag behålla tre sammanhängande flöden i webbläsaren – köp med kvitto, köp med rabatt och avbokning. Jag testar inte bankens riktiga utbetalningar, eftersom antalet anrop går att kontrollera utan riktiga pengar. Ett sådant prov visar inte hur banken hanterar en faktisk transaktion.
 
 ## Egen granskning
 
-AI föreslog både tekniska risker och risker ur kundens och kökets perspektiv. Inga självständiga studentfynd har dokumenterats ännu. För ett eget fynd anges källa, händelse, vem som drabbas, konsekvens, prioritet och ett test med eget facit. Om fyndet ändrar en tidigare bedömning anges vad som ändrades och varför.
+AI tog upp välkomstrabatten och utgångna koder i R10 och R11. Min fråga var om samma kund kan använda en kampanjkod hur många gånger som helst medan den gäller. US-2.2 begränsar antalet koder på en beställning. Jag hittar ingen motsvarande gräns för hur många olika beställningar samma kund får rabatt på. Därför vill jag fråga den kampanjansvariga om rabatten ska gälla varje köp eller bara en gång per kund.

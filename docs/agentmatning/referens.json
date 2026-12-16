@@ -1,0 +1,209 @@
+{
+  "fil": "testdata/ref.json",
+  "sha256": "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d",
+  "antal": 200,
+  "seed": 42,
+  "kantfallProcent": 10,
+  "antalBestallningar": 222,
+  "antalAvvisadeBestallningsforsok": 2,
+  "antalKantfall": 20,
+  "uppnaddKantfallsandelProcent": 10,
+  "perTyp": {
+    "normalt": 180,
+    "giltigt-kantfall": 16,
+    "negativt-kantfall": 4
+  },
+  "perKategori": {
+    "normal": {
+      "antal": 180,
+      "procent": 90
+    },
+    "ett-namn": {
+      "antal": 2,
+      "procent": 1
+    },
+    "bindestreck": {
+      "antal": 2,
+      "procent": 1
+    },
+    "apostrof": {
+      "antal": 2,
+      "procent": 1
+    },
+    "svenska-tecken": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "internationella-tecken": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "langt-namn": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "flera-mellanslag": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "postnummer-min": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "postnummer-max": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "postnummer-under": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "postnummer-over": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "fraktgrans": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "forsta-kop": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "aterkommande-kop": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "valkomstkod-ateranvand": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "rabatt-sista-dag": {
+      "antal": 1,
+      "procent": 0.5
+    },
+    "rabatt-dagen-efter": {
+      "antal": 1,
+      "procent": 0.5
+    }
+  },
+  "postnummerprefix": {
+    "10": 20,
+    "11": 22,
+    "12": 18,
+    "13": 12,
+    "14": 24,
+    "15": 22,
+    "16": 27,
+    "17": 16,
+    "18": 17,
+    "19": 20,
+    "20": 1,
+    "09": 1
+  },
+  "allergiuppgifterPerKund": {
+    "0": 146,
+    "1": 42,
+    "2": 12
+  },
+  "bestallningsrader": {
+    "statusar": {
+      "BETALD": 200,
+      "AVBOKAD": 22,
+      "AVVISAD": 2
+    },
+    "kassor": {
+      "snabb": 81,
+      "vego": 101,
+      "familj": 42
+    },
+    "kvantiteter": {
+      "1": 144,
+      "2": 55,
+      "3": 25
+    },
+    "leveransveckor": {
+      "2026-W48": 73,
+      "2026-W47": 67,
+      "2026-W46": 82,
+      "2026-W37": 2
+    },
+    "rabattkoder": {
+      "ingen": 219,
+      "SOMMAR15": 2,
+      "VALKOMMEN20": 3
+    }
+  },
+  "lararensMinimumKantfallUppfyllt": true,
+  "datakvalitet": {
+    "godkand": true,
+    "dubbletter": {
+      "kundId": 0,
+      "epost": 0,
+      "orderId": 0
+    },
+    "brutnaRelationer": 0,
+    "saknadeOrderrelationer": 0,
+    "adresserUtanforTestdoman": 0,
+    "negativaKunderUtanOrder": 2,
+    "matcharSyntetiskGenerator": true
+  },
+  "prov": {
+    "registrering": {
+      "registrerade": 198,
+      "avvisadeSomVantat": 2
+    },
+    "bestallningar": {
+      "sparadeBestallningar": 222,
+      "avbokadeBestallningar": 22,
+      "avvisadeSomVantat": 2,
+      "simuleradeDebiteringar": 222,
+      "simuleradeAterbetalningar": 22,
+      "fraktgrans": [
+        {
+          "summaOre": 79999,
+          "forvantadFraktOre": 5900,
+          "faktiskFraktOre": 5900
+        },
+        {
+          "summaOre": 80000,
+          "forvantadFraktOre": 0,
+          "faktiskFraktOre": 0
+        },
+        {
+          "summaOre": 80001,
+          "forvantadFraktOre": 0,
+          "faktiskFraktOre": 0
+        }
+      ]
+    },
+    "etikett": {
+      "godkanda": 195,
+      "avvikelser": [
+        {
+          "radId": "syn-k-42-25",
+          "seed": 42,
+          "kategori": "internationella-tecken",
+          "funktion": "etikett",
+          "krav": "US-3.6",
+          "forvantat": "Etikettens initial: U+1040F",
+          "faktiskt": "Etikettens initial: U+D801",
+          "antal": 1
+        },
+        {
+          "radId": "syn-k-42-76",
+          "seed": 42,
+          "kategori": "ett-namn",
+          "funktion": "etikett",
+          "krav": "US-3.6",
+          "forvantat": "En registrerad kund kan få en etikett utan att funktionen avbryts.",
+          "faktiskt": "TypeError",
+          "antal": 2
+        }
+      ],
+      "antalBerorda": 3
+    },
+    "ovrigaAvvikelser": [],
+    "ansvarForEtikettensEnordsformat": "US-3.6 anger inget exakt etikettformat för namn med ett ord."
+  }
+}

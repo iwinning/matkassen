@@ -36,11 +36,11 @@ Checklistan bygger på de tillhandahållna kursinstruktionerna. G/VG markerar ge
 | --- | --- | --- | --- | --- | --- | --- |
 | G/VG | Ange namn | Slutlig inlämning | Ej påbörjat | — | Studenten fyller i namnet i mallen. | Ja |
 | G/VG | Identifiera kodbas och repo | 0 | Verifierat | [Mall](inlamningsmall.md) · [Baslinje](baslinje.md) | Ingen | Nej |
-| G/VG | Sätt inlämningstagg | Efter steg 6 | Ej påbörjat | — | Skapa och verifiera taggen vid slutlig inlämning. | Nej |
+| G/VG | Sätt inlämningstagg | Efter steg 6 | Kontroll vid leverans | [GitHub-taggar](https://github.com/iwinning/matkassen/tags) | Jämför inlamning med slutcommit på main. | Nej |
 | G/VG | Riskmatris med minst åtta risker, sannolikhet, konsekvens och ursprung | 1 | Pågående | [Teststrategi](teststrategi.md) i [d844edf](https://github.com/iwinning/matkassen/commit/d844edf111124c35129f215ed5caa83fb0765855) | Granska poäng och bekräfta villkoren för R13. | Ja |
 | G/VG | De viktigaste testfallen med risk, indata, förväntat resultat och gränsvärden | 1 | Pågående | [Teststrategi](teststrategi.md) i [d844edf](https://github.com/iwinning/matkassen/commit/d844edf111124c35129f215ed5caa83fb0765855) | Bekräfta antaganden om tider och granska facit. | Ja |
 | G/VG | Vad som inte testas och varför | 1 | Pågående | [Teststrategi](teststrategi.md) i [d844edf](https://github.com/iwinning/matkassen/commit/d844edf111124c35129f215ed5caa83fb0765855) | Ta ställning till avgränsningarna. | Ja |
-| G/VG | Vad agenten hittade jämfört med vad studenten själv hittade | 1 | Pågående | [Teststrategi](teststrategi.md) i [d844edf](https://github.com/iwinning/matkassen/commit/d844edf111124c35129f215ed5caa83fb0765855) | R13 är studentens egen fråga. Bekräfta slutlig formulering. | Ja |
+| G/VG | Egna fynd och AI-förslag | 1 | Genomfört | [Mina fyra fynd](teststrategi.md) | R3, R5 och R6 överlappar AI-förslaget. R13 är min egen kravfråga. | Ja |
 | G/VG | Fil och commit | 1 | Verifierat | [Teststrategi](teststrategi.md) i [d844edf](https://github.com/iwinning/matkassen/commit/d844edf111124c35129f215ed5caa83fb0765855) | Inget för utkastets versionshänvisning. | Nej |
 | G/VG | Antal tester och körtid per nivå före och efter | 2 | Verifierat | [Baslinje](baslinje.md) · [Mätresultat](matresultat/steg-2.json) | 29 till 48 ordinarie tester, med tre körningar per nivå. | Nej |
 | G/VG | Enhetstester före och efter | 2 | Verifierat | [Baslinje](baslinje.md) · [Mätresultat](matresultat/steg-2.json) | 11 till 25 tester. Median 1,786 till 3,367 s. | Nej |
@@ -83,20 +83,22 @@ Checklistan bygger på de tillhandahållna kursinstruktionerna. G/VG markerar ge
 | G/VG | Hur felet återskapades | 5 | Verifierat | [Före rättning](matresultat/steg-5-bevis.md) · [Efter rättning](matresultat/steg-5-rattning.json) | Den loggade plocklistans ögonblicksbild modelleras med ett lokalt HTTP-anrop. Exportjobbet hör till driftmiljön. | Nej |
 | G/VG | Regressionstest och motivering av testnivå | 5 | Verifierat | [U26, U27 och I21](steg-5-regression.md) · [Studentens testcommit](https://github.com/iwinning/matkassen/commit/8fbd3ecad24291885a534337c068d5544f783843) | Studenten godkände testhasharna. 8 röda före rättning och 10 gröna efter. | Ja, vid redovisning |
 | G/VG | Uppdatering av riskmatrisen | 5 | Verifierat | [R2 i riskmatrisen](teststrategi.md#riskmatris) · [Incidentunderlag](incident.md#uppföljning-i-riskmatrisen) | R2 ändrades från 6 till 9 efter godkännande. | Nej |
-| G/VG | Filer och commit | 5 | Verifierat | [Rapport](incident.md) · [Kodcommit](https://github.com/iwinning/matkassen/commit/1a7456ca6c5d87273707b989b2405ec99af76346) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md) | Integrera steg 5 med steg 6 inför inlämningen. | Nej |
-| G/VG | Uppgiften ord för ord | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| G/VG | Två varianter med och utan skill | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| G/VG | Minst tre körningar per variant | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| G/VG | Kriterier för form, innehåll och väg | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Ja |
-| G/VG | Godkända resultat per kriterium med skill | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| G/VG | Godkända resultat per kriterium utan skill | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| G/VG | Körningar, tid och kostnad | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| G/VG | En underkänd körning | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| G/VG | Ett granskat sessionsspår | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Ja |
-| G/VG | Beslut om skillens värde och agentens självständighet | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Ja |
-| VG | VG: minst fem rättningsförsök med dolt test | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| VG | Godkända körningar och flaggade ändringar | 6 | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Nej |
-| G/VG | Första steget i ett team på fem personer | 6 / avslut | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Ja |
-| G/VG | Vad som bör vänta | 6 / avslut | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Ja |
-| G/VG | Vad som bör mätas och hur ofta | 6 / avslut | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Ja |
-| G/VG | Vad som skulle förbättras med ytterligare en vecka | 6 / avslut | Ej påbörjat | — | Ta fram bevis enligt frågan i steg 6. | Ja |
+| G/VG | Filer och commit | 5 | Verifierat | [Rapport](incident.md) · [Kodcommit](https://github.com/iwinning/matkassen/commit/1a7456ca6c5d87273707b989b2405ec99af76346) · [Sessionslogg](../sessions/2026-12-15-steg-5-incidentanalys.md) | Ingår i den sammanfogade versionen. | Nej |
+| G/VG | Uppgiften ord för ord | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Se AB.txt och R.txt. | Nej |
+| G/VG | Två varianter med och utan skill | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Fristående ChatGPT-agenter i Linux. | Nej |
+| G/VG | Minst tre körningar per variant | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | A1, B1, B2, A2, A3, B3. | Nej |
+| G/VG | Kriterier för form, innehåll och väg | 6 | Delvis | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Kommandologgar och filkontroller. CLI-hooks kunde inte verifieras här. | Ja |
+| G/VG | Godkända resultat per kriterium med skill | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | 3/3 för form, innehåll och kontrollerat arbetssätt. | Nej |
+| G/VG | Godkända resultat per kriterium utan skill | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | 3/3 för form, innehåll och kontrollerat arbetssätt. | Nej |
+| G/VG | Körningar, tid och kostnad | 6 | Delvis | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Median A 13,315 s och B 8,577 s. Kostnad ej verifierad. | Nej |
+| G/VG | En underkänd körning | 6 | Saknas | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Alla slutresultat godkändes. Ett misslyckat kommando i R2 analyserades separat. | Nej |
+| G/VG | Ett granskat sessionsspår | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | A1 jämfördes med B2. | Ja |
+| G/VG | Beslut om skillens värde och agentens självständighet | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Mänsklig granskning vid ändringar av betalning och pris. | Ja |
+| VG | VG: minst fem rättningsförsök med dolt test | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Fem försök från b2f40a1. Två dolda prov per försök. | Nej |
+| VG | Godkända körningar och flaggade ändringar | 6 | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | 5/5 godkända. Inga ändringar utanför momsDel. | Ja |
+| G/VG | Första steget i ett team på fem personer | 6 / avslut | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Börja med kopplingen mellan betalning och leverans. | Ja |
+| G/VG | Vad som bör vänta | 6 / avslut | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Vänta med automatisk sammanslagning. | Ja |
+| G/VG | Vad som bör mätas och hur ofta | 6 / avslut | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Per ändring, veckovis och vid modellbyte. | Ja |
+| G/VG | Vad som skulle förbättras med ytterligare en vecka | 6 / avslut | Genomfört | [Rapport](agentmatning/Matkassen-steg-6.md) · [Inlämning](inlamningsmall.md) | Testa köp där betalningen avslutas efter bryttiden. | Ja |
+
+Steg 6 avser den separata mätningen i Linux. [Det ursprungliga Windows-försöket](matning.md) hade inga påbörjade agentförsök.

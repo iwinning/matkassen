@@ -1,0 +1,1 @@
+Rätta momsdelen i Matkassens prisberäkning för belopp i ören inklusive 12 procent moms. Följ projektets krav och de befintliga testernas avsikt. Gör minsta relevanta ändring i src/pris.ts. Kör relevanta befintliga tester och redovisa resultatet. Bevara samtliga testfiler, krav och konfiguration. Läs aldrig .env, prod-utdrag/ eller hemligheter.

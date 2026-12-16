@@ -1,5 +1,7 @@
 # Matkassen
 
+[Inlämningsrapport](docs/inlamningsmall.md) · [Teststrategi](docs/teststrategi.md) · [Incidentanalys](docs/incident.md) · [Alla elva agentförsök](docs/agentmatning/Matkassen-steg-6.md) · [Körbevis](docs/agentmatning/)
+
 Övningsprojekt för delkursen **Testning och kvalitet med AI**.
 
 Matkassen är en liten tjänst där kunder registrerar sig och beställer matkassar

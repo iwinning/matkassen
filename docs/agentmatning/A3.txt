@@ -1,0 +1,1 @@
+{"seed":42,"antalKunder":200,"antalBestallningar":222,"antalKantfall":20,"andelKantfallProcent":10,"brutnaReferenser":0,"avvikelser":[{"funktion":"etikett","krav":"US-3.6","antal":3}],"sha256":["ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d","ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d"]}

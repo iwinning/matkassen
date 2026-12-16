@@ -1,0 +1,12 @@
+diff -ru old/src/pris.ts R3/src/pris.ts
+--- old/src/pris.ts	2026-12-16 00:54:26.925974469 +0000
++++ R3/src/pris.ts	2026-12-16 01:01:13.784033502 +0000
+@@ -52,7 +52,7 @@
+ 
+ /** Hur stor del av ett belopp som är moms. Visas på kvittot. */
+ export function momsDel(beloppOre: number): number {
+-  return Math.round((beloppOre * MOMS_PROCENT) / 100);
++  return Math.round((beloppOre * MOMS_PROCENT) / (100 + MOMS_PROCENT));
+ }
+ 
+ export type Summering = {

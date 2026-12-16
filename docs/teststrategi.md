@@ -1,6 +1,16 @@
 # Matkassen – teststrategi
 
-Steg 1, arbetsutkast. Jag har samlat 13 risker. AI föreslog R1–R12 och jag identifierade själv R13. Jag har fått hjälp av AI med poängsättning och testdesign. Testfallen är planerade och har inte körts i detta steg.
+Jag samlade 13 risker. AI föreslog R1–R12 och hjälpte till med poängsättning och testdesign. Här beskriver jag vilka risker jag själv hittade och hur de överlappar AI:s förslag.
+
+Jag hittade fyra risker när jag gick igenom Matkassen. Tre av dem fanns också med i AI:s förslag. Det jag själv tog upp utöver förslagen var hur ofta en kund får använda samma kampanjkod.
+
+R3 • Dubbel återbetalning. Jag tänkte på vad som händer om en kund trycker på avboka två gånger innan det första anropet är klart. Båda anropen kan hinna se ordern som betald. Därför ville jag kontrollera hur många gånger betaltjänsten faktiskt anropades.
+
+R5 • Fri frakt. I fraktfunktionen såg jag att summan efter rabatt behövde vara större än 800 kr. Enligt kravet ska exakt 800 kr räcka. Två Snabbkassar för 400 kr styck gjorde det enkelt att se vad felet betydde för kunden. Kunden fick betala 59 kr för mycket.
+
+R6 • Moms. Jag såg att momsen räknades som 12 procent av hela priset trots att den redan ingick. Jag räknade på ett kvitto på 608 kr. Momsdelen ska vara 65,14 kr, men kvittot visade 72,96 kr.
+
+R13 • Upprepad kampanjrabatt. När jag läste src/rabattkoder.ts såg jag att HOST10 och SOMMAR15 hade slutdatum. Då undrade jag om samma kund kunde använda koden hur många gånger som helst. En kod per beställning säger inget om nästa köp. Jag vill därför få kampanjvillkoren bekräftade innan jag kallar det ett fel.
 
 ## Så väljer jag vad som testas först
 
@@ -18,10 +28,10 @@ K = 1 för missvisande återkoppling, 2 för fel belopp, kvitto eller nekad tjä
 |---|---|---:|---:|---:|---|---|---|
 | R1 | Betald kasse saknas | 3 | 3 | 9 | P1 | AI | incident/README.md, plocklista() |
 | R2 | Fel bryttid | 3 | 3 | 9 | P1 | AI | US-1.3, US-4.2, [incidentanalysen](incident.md#grundorsak-och-reproduktion) |
-| R3 | Dubbel återbetalning | 2 | 3 | 6 | P1 | AI | US-4.3, avboka() |
+| R3 | Dubbel återbetalning | 2 | 3 | 6 | P1 | Jag och AI | US-4.3, avboka() |
 | R4 | Order utan betalning | 1 | 3 | 3 | P1 | AI | US-1.4, lagg() |
-| R5 | Fel frakt vid 800 kr | 3 | 2 | 6 | P1 | AI | US-2.5, frakt() |
-| R6 | Fel moms på kvittot | 3 | 2 | 6 | P1 | AI | US-2.6–7, momsDel() |
+| R5 | Fel frakt vid 800 kr | 3 | 2 | 6 | P1 | Jag och AI | US-2.5, frakt() |
+| R6 | Fel moms på kvittot | 3 | 2 | 6 | P1 | Jag och AI | US-2.6–7, momsDel() |
 | R7 | Fel svar vid dubblett | 3 | 1 | 3 | P2 | AI | US-3.4, POST /kunder, registrera() |
 | R8 | Fel antal kassar | 2 | 2 | 4 | P2 | AI | US-1.1–2, delsumma() |
 | R9 | Frakt före rabatt | 1 | 2 | 2 | P3 | AI | US-2.2 och 2.5, summera() |

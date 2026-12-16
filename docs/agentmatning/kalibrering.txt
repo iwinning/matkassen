@@ -1,0 +1,12 @@
+not ok 1 - momsdelen av bruttopriset avrundas till hela ören
+  expected: 1
+  actual: 2
+not ok 2 - kvittots moms beräknas på beloppet efter rabatt och frakt
+  expected: 4489
+  actual: 5028
+# pass 0
+# fail 2
+ok 1 - momsdelen av bruttopriset avrundas till hela ören
+ok 2 - kvittots moms beräknas på beloppet efter rabatt och frakt
+# pass 2
+# fail 0

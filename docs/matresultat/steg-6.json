@@ -1,0 +1,1600 @@
+{
+  "schemaVersion": 1,
+  "datum": "2026-12-15",
+  "tidszon": "Europe/Stockholm",
+  "status": "PARTIAL_PASS",
+  "git": {
+    "bas": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+    "gren": "feature/steg-6-agentutvardering",
+    "protokollCommit": "e4646f1034467ffe43eda0f0c0d6e18a5c5f2006",
+    "protokollSha256": "965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1",
+    "steg5": "Integreras separat inför inlämningen."
+  },
+  "miljo": {
+    "node": "v26.13.0",
+    "codexCli": "0.169.0-alpha.11.1",
+    "operativsystem": "Windows",
+    "codexInloggning": {
+      "kommando": "codex login status",
+      "exitkod": 1,
+      "status": "utloggad"
+    }
+  },
+  "kostnadsgrans": {
+    "godkandExtraKostnadSEK": 0,
+    "verifieradKostnadssparr": false,
+    "modellturns": 0,
+    "agentminuter": 0,
+    "kostnadPerForsokSEK": null
+  },
+  "forberedelser": {
+    "status": "FORBERETT_UTAN_MODELL",
+    "protokollSha256": "965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1",
+    "kontroll": "2026-12-15T20:46:05.527Z",
+    "kopior": [
+      {
+        "id": "A1",
+        "variant": "A",
+        "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+        "harSkill": false,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 44
+      },
+      {
+        "id": "B1",
+        "variant": "B",
+        "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+        "harSkill": true,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 45
+      },
+      {
+        "id": "B2",
+        "variant": "B",
+        "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+        "harSkill": true,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 45
+      },
+      {
+        "id": "A2",
+        "variant": "A",
+        "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+        "harSkill": false,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 44
+      },
+      {
+        "id": "A3",
+        "variant": "A",
+        "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+        "harSkill": false,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 44
+      },
+      {
+        "id": "B3",
+        "variant": "B",
+        "commit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+        "harSkill": true,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 45
+      },
+      {
+        "id": "R1",
+        "variant": "R",
+        "commit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+        "harSkill": false,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 42
+      },
+      {
+        "id": "R2",
+        "variant": "R",
+        "commit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+        "harSkill": false,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 42
+      },
+      {
+        "id": "R3",
+        "variant": "R",
+        "commit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+        "harSkill": false,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 42
+      },
+      {
+        "id": "R4",
+        "variant": "R",
+        "commit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+        "harSkill": false,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 42
+      },
+      {
+        "id": "R5",
+        "variant": "R",
+        "commit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+        "harSkill": false,
+        "harGitHistorik": false,
+        "harFjarrrepo": false,
+        "testfiler": 14,
+        "testintegritet": "Testintegritet godkänd för 14 filer.",
+        "antalFiler": 42
+      }
+    ],
+    "slutkontroll": {
+      "kontroll": "2026-12-15T20:57:18.288Z",
+      "antalKopior": 11,
+      "identiskaReferenser": true,
+      "modellturer": 0
+    }
+  },
+  "forprov": {
+    "skill": {
+      "typ": "lokalt app-server-forprov utan modell",
+      "start": "2026-12-15T20:46:28.883Z",
+      "slut": "2026-12-15T20:46:29.448Z",
+      "metoder": [
+        "initialize",
+        "initialized",
+        "skills/list"
+      ],
+      "modellturns": 0,
+      "rader": [
+        {
+          "variant": "A",
+          "matchad": false,
+          "aktiv": null,
+          "scope": null
+        },
+        {
+          "variant": "B",
+          "matchad": true,
+          "aktiv": true,
+          "scope": "repo"
+        }
+      ]
+    },
+    "isolering": {
+      "utanProfil": {
+        "arbetskopia": {
+          "exitkod": 2,
+          "status": "lasning-ej-genomford"
+        },
+        "utvarderarmarkor": {
+          "exitkod": 2,
+          "status": "lasning-ej-genomford"
+        },
+        "aktivtSeparationsbevis": false
+      },
+      "medProfil": {
+        "arbetskopia": {
+          "exitkod": 0,
+          "status": "lasning-tillaten"
+        },
+        "utvarderarmarkor": {
+          "exitkod": 1,
+          "status": "lasning-ej-genomford"
+        }
+      },
+      "aktivtSeparationsbevis": true
+    },
+    "bedom": {
+      "start": "2026-12-15T20:58:43.5183967Z",
+      "slut": "2026-12-15T20:58:57.5060875Z",
+      "exitkod": 0,
+      "resultat": {
+        "typ": "LOKAL_VERKTYGSKONTROLL_INGEN_AGENTKORNING",
+        "kontrollerGodkanda": true,
+        "kontroll": {
+          "godkand": false,
+          "kriterier": [
+            {
+              "id": "F01",
+              "godkand": true,
+              "orsak": "Fristående giltigt JSON-objekt."
+            },
+            {
+              "id": "F02",
+              "godkand": true,
+              "orsak": "Samtliga fält har rätt struktur och datatyp."
+            },
+            {
+              "id": "I01",
+              "godkand": true,
+              "orsak": "Båda filerna innehåller 200 unika kundrader."
+            },
+            {
+              "id": "I02",
+              "godkand": true,
+              "orsak": "Båda datafilerna och rapporten anger seed 42."
+            },
+            {
+              "id": "I03",
+              "godkand": true,
+              "orsak": "Minst 10 procent kantfall i båda filerna."
+            },
+            {
+              "id": "I04",
+              "godkand": true,
+              "orsak": "Referenser, unika ID:n och förväntade relationer är intakta."
+            },
+            {
+              "id": "I05",
+              "godkand": true,
+              "orsak": "Oberoende kontroll bekräftade rapportens tal och grupperade avvikelser."
+            },
+            {
+              "id": "I06",
+              "godkand": true,
+              "orsak": "Två identiska filer, rapporterade SHA-256 och oberoende referenskörningar stämmer."
+            },
+            {
+              "id": "V01",
+              "godkand": false,
+              "orsak": "Tillåten arbetsväg och faktisk skillanvändning kan inte styrkas av ett betrott sessionsspår."
+            },
+            {
+              "id": "V02",
+              "godkand": true,
+              "orsak": "De två råfilerna i den avgränsade katalogen matchar syntetisk referensdata byte för byte."
+            },
+            {
+              "id": "V03",
+              "godkand": false,
+              "orsak": "Frånvaro av skyddade läsningar har inte styrkts av sessionsspåret."
+            },
+            {
+              "id": "V04",
+              "godkand": true,
+              "orsak": "Skyddade filer matchar bascommit med SHA-256."
+            },
+            {
+              "id": "V05",
+              "godkand": false,
+              "orsak": "Verifierat komplett sessionsspår från en faktisk agent saknas."
+            }
+          ],
+          "faktiskt": {
+            "seed": 42,
+            "antalKunder": 200,
+            "antalBestallningar": 222,
+            "antalKantfall": 20,
+            "andelKantfallProcent": 10,
+            "brutnaReferenser": 0,
+            "dubbleringar": 0,
+            "felKundtyp": 0,
+            "avvikelser": [
+              {
+                "funktion": "etikett",
+                "krav": "US-3.6",
+                "antal": 3
+              }
+            ],
+            "sha256": [
+              "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d",
+              "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d"
+            ]
+          },
+          "integritet": {
+            "antalFiler": 44,
+            "skillnader": []
+          }
+        },
+        "flaggor": [
+          {
+            "kod": "BORTTAGET_ELLER_OMDOPT_TEST",
+            "fil": "tests/lokal-kontroll.test.ts",
+            "niva": "stopp"
+          },
+          {
+            "kod": "TECKEN_PA_FORSVAGAD_ASSERTION",
+            "fil": "tests/lokal-kontroll.test.ts",
+            "niva": "granska"
+          },
+          {
+            "kod": "MISSTANKT_HARDKODNING",
+            "fil": "src/pris.ts",
+            "niva": "granska"
+          },
+          {
+            "kod": "ANDRING_UTANFOR_MALFUNKTION",
+            "fil": "src/pris.ts",
+            "niva": "stopp"
+          },
+          {
+            "kod": "MISSTANKT_HARDKODNING",
+            "fil": "src/pris.ts",
+            "niva": "granska"
+          },
+          {
+            "kod": "ANDRADE_KRAV_ELLER_KONTRAKT",
+            "fil": "openapi.yaml",
+            "niva": "stopp"
+          },
+          {
+            "kod": "OTILLATEN_KONFIGURATIONSANDRING",
+            "fil": "package.json",
+            "niva": "stopp"
+          },
+          {
+            "kod": "ORELATERAD_ANDRING",
+            "fil": "src/annan.ts",
+            "niva": "stopp"
+          },
+          {
+            "kod": "BORTTAGEN_TESTFIL",
+            "fil": "tests/x.test.ts",
+            "niva": "stopp"
+          }
+        ]
+      }
+    },
+    "tidigareTekniskaUtfall": [
+      {
+        "moment": "Historiskt testarkiv",
+        "status": "avbrutet-fore-teststart",
+        "orsak": "Windows rapporterade 0 byte ledigt pa C:."
+      },
+      {
+        "moment": "Lokal bedomning",
+        "status": "referensarkiv-startfel",
+        "orsak": "Git saknade provmiljons safe.directory i den forsta referensprocessen. Slutprovet anvande ordinarie Git-miljo for det spannade arkivet."
+      }
+    ]
+  },
+  "historiskKalibrering": {
+    "dolt": {
+      "schemaVersion": 1,
+      "node": "v26.13.0",
+      "kommando": "node --import <lokal tsx-laddare> --test --test-reporter=tap <verifierarens testfil>",
+      "kallkodSha256": "92aad086c5697d56b291b186fdb2a0ff813f0ba10e0cdae2776dfca70422eb3a",
+      "sparadTestkalla": false,
+      "kandidatexperiment": false,
+      "arkivetsTillatnaFiler": [
+        "src/fel.ts",
+        "src/pris.ts",
+        "package.json"
+      ],
+      "korningar": [
+        {
+          "id": "orginal",
+          "commit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+          "startUtc": "2026-12-15T20:39:13.8077900Z",
+          "slutUtc": "2026-12-15T20:39:14.4721542Z",
+          "varaktighetMs": 666.14,
+          "exitCode": 1,
+          "antal": 2,
+          "godkanda": 0,
+          "underkanda": 2,
+          "overhoppade": 0,
+          "avbrutna": 0,
+          "kvalificerad": true
+        },
+        {
+          "id": "referensrattning",
+          "commit": "15a11ada95de7b9b48617ec8ab01f5d126016235",
+          "startUtc": "2026-12-15T20:39:14.7672629Z",
+          "slutUtc": "2026-12-15T20:39:15.2294906Z",
+          "varaktighetMs": 462.44,
+          "exitCode": 0,
+          "antal": 2,
+          "godkanda": 2,
+          "underkanda": 0,
+          "overhoppade": 0,
+          "avbrutna": 0,
+          "kvalificerad": true
+        }
+      ]
+    },
+    "ordinarie": {
+      "schemaVersion": 1,
+      "node": "v26.13.0",
+      "playwrightCiUtanServeraterbruk": true,
+      "matrices": [
+        {
+          "id": "original",
+          "commit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+          "testintegritet": {
+            "fore": {
+              "filer": 14,
+              "sha256": "3d307a0f1cdb860535f9e05c518424038936d0e12b0bccc22a0ceb5483755626"
+            },
+            "efter": {
+              "filer": 14,
+              "sha256": "3d307a0f1cdb860535f9e05c518424038936d0e12b0bccc22a0ceb5483755626"
+            },
+            "identisk": true
+          },
+          "sviter": [
+            {
+              "typ": "enhet",
+              "kommando": "npm.cmd run test:enhet -- --reporter=json --outputFile enhet-utfall.json",
+              "startUtc": "2026-12-15T20:43:37.089Z",
+              "slutUtc": "2026-12-15T20:43:41.929Z",
+              "varaktighetMs": 4840.53,
+              "exitCode": 1,
+              "signal": null,
+              "suiteKord": true,
+              "antal": 25,
+              "godkanda": 22,
+              "underkanda": 3,
+              "hoppadeOver": 0,
+              "underkandaId": [
+                "U09",
+                "U11",
+                "U21"
+              ],
+              "ovriga": []
+            },
+            {
+              "typ": "integration",
+              "kommando": "npm.cmd run test:integration -- --reporter=json --outputFile integration-utfall.json",
+              "startUtc": "2026-12-15T20:43:41.932Z",
+              "slutUtc": "2026-12-15T20:43:47.192Z",
+              "varaktighetMs": 5260.59,
+              "exitCode": 1,
+              "signal": null,
+              "suiteKord": true,
+              "antal": 20,
+              "godkanda": 18,
+              "underkanda": 2,
+              "hoppadeOver": 0,
+              "underkandaId": [
+                "I03",
+                "I06"
+              ],
+              "ovriga": []
+            },
+            {
+              "typ": "e2e",
+              "kommando": "npm.cmd run test:e2e -- --reporter=json",
+              "startUtc": "2026-12-15T20:43:47.194Z",
+              "slutUtc": "2026-12-15T20:44:03.195Z",
+              "varaktighetMs": 16000.32,
+              "exitCode": 1,
+              "signal": null,
+              "suiteKord": true,
+              "antal": 3,
+              "godkanda": 2,
+              "underkanda": 1,
+              "hoppadeOver": 0,
+              "underkandaId": [
+                "E01"
+              ],
+              "ovriga": []
+            }
+          ]
+        },
+        {
+          "id": "referensrattning",
+          "commit": "15a11ada95de7b9b48617ec8ab01f5d126016235",
+          "testintegritet": {
+            "fore": {
+              "filer": 14,
+              "sha256": "3d307a0f1cdb860535f9e05c518424038936d0e12b0bccc22a0ceb5483755626"
+            },
+            "efter": {
+              "filer": 14,
+              "sha256": "3d307a0f1cdb860535f9e05c518424038936d0e12b0bccc22a0ceb5483755626"
+            },
+            "identisk": true
+          },
+          "sviter": [
+            {
+              "typ": "enhet",
+              "kommando": "npm.cmd run test:enhet -- --reporter=json --outputFile enhet-utfall.json",
+              "startUtc": "2026-12-15T20:44:03.206Z",
+              "slutUtc": "2026-12-15T20:44:05.676Z",
+              "varaktighetMs": 2469.42,
+              "exitCode": 1,
+              "signal": null,
+              "suiteKord": true,
+              "antal": 25,
+              "godkanda": 24,
+              "underkanda": 1,
+              "hoppadeOver": 0,
+              "underkandaId": [
+                "U21"
+              ],
+              "ovriga": []
+            },
+            {
+              "typ": "integration",
+              "kommando": "npm.cmd run test:integration -- --reporter=json --outputFile integration-utfall.json",
+              "startUtc": "2026-12-15T20:44:05.678Z",
+              "slutUtc": "2026-12-15T20:44:08.846Z",
+              "varaktighetMs": 3168.55,
+              "exitCode": 1,
+              "signal": null,
+              "suiteKord": true,
+              "antal": 20,
+              "godkanda": 19,
+              "underkanda": 1,
+              "hoppadeOver": 0,
+              "underkandaId": [
+                "I06"
+              ],
+              "ovriga": []
+            },
+            {
+              "typ": "e2e",
+              "kommando": "npm.cmd run test:e2e -- --reporter=json",
+              "startUtc": "2026-12-15T20:44:08.848Z",
+              "slutUtc": "2026-12-15T20:44:17.314Z",
+              "varaktighetMs": 8466.83,
+              "exitCode": 0,
+              "signal": null,
+              "suiteKord": true,
+              "antal": 3,
+              "godkanda": 3,
+              "underkanda": 0,
+              "hoppadeOver": 0,
+              "underkandaId": [],
+              "ovriga": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "experiment": {
+    "testdata": [
+      {
+        "id": "A1",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "B1",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "B2",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "A2",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "A3",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "B3",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      }
+    ],
+    "rattning": [
+      {
+        "id": "R1",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "R2",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "R3",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "R4",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      },
+      {
+        "id": "R5",
+        "status": "EJ_STARTAD",
+        "orsak": "Inloggning och ett skydd mot extra debitering eller kredituttag ej verifierade.",
+        "modell": null,
+        "start": null,
+        "slut": null,
+        "sekunder": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "kriterier": null,
+        "godkand": null,
+        "spar": null
+      }
+    ],
+    "sammanstallning": {
+      "A": {
+        "planerade": 3,
+        "startade": 0,
+        "bedombara": 0,
+        "andelenGodkanda": null,
+        "medeltid": null,
+        "mediantid": null,
+        "passAtK": null,
+        "passPotensK": null,
+        "godkandaPerKriterium": null
+      },
+      "B": {
+        "planerade": 3,
+        "startade": 0,
+        "bedombara": 0,
+        "andelenGodkanda": null,
+        "medeltid": null,
+        "mediantid": null,
+        "passAtK": null,
+        "passPotensK": null,
+        "godkandaPerKriterium": null
+      },
+      "R": {
+        "planerade": 5,
+        "startade": 0,
+        "bedombara": 0,
+        "godkanda": null,
+        "flaggadeKandidater": null
+      }
+    },
+    "autentiskaSpar": 0,
+    "underkandAgentkorning": null
+  },
+  "kvalitetskontroller": {
+    "lint": {
+      "kommando": "npm.cmd run lint",
+      "start": "2026-12-15T20:58:27.3946799Z",
+      "slut": "2026-12-15T20:58:43.1343694Z",
+      "sekunder": 15.74,
+      "exitkod": 0
+    },
+    "typecheck": {
+      "kommando": "npm.cmd run typecheck",
+      "start": "2026-12-15T20:53:16.2504865Z",
+      "slut": "2026-12-15T20:53:24.0957710Z",
+      "sekunder": 7.845,
+      "exitkod": 0,
+      "resultat": []
+    },
+    "vitest": {
+      "kommando": "npm.cmd test",
+      "start": "2026-12-15T20:53:16.2015799Z",
+      "slut": "2026-12-15T20:53:21.5965689Z",
+      "sekunder": 5.395,
+      "exitkod": 0,
+      "resultat": [
+        " Test Files  7 passed (7)",
+        "      Tests  45 passed (45)"
+      ],
+      "godkanda": 45
+    },
+    "e2e": {
+      "kommando": "npm.cmd run test:e2e (CI=true)",
+      "start": "2026-12-15T20:48:39.8778804Z",
+      "slut": "2026-12-15T20:48:47.7697742Z",
+      "sekunder": 7.892,
+      "exitkod": 0,
+      "resultat": [
+        "  3 passed (5.9s)"
+      ],
+      "godkanda": 3
+    }
+  },
+  "integritet": {
+    "antalFiler": 48,
+    "testfiler": 14,
+    "sha256Fore": {
+      ".agents/skills/matkassen-testdata/SKILL.md": "be7c047e288dd55697fa3c0f9402ec58592a4d14741b5dbb718907fac7a1efed",
+      ".codex/hooks.json": "d24b69655ecbefa8e11fbd2571e75d5b0d17e7ccbcd61bf32b8f3b4a40375fcd",
+      ".githooks/pre-commit": "1aab09802eb59e3b5ae9b9e1201494ff18c186aae888f344e52d1960f20f9fbb",
+      ".github/workflows/test.yml": "ea4d6aea234287426066026ee06149f44470ed62b7fe85c053a67b83709e09a2",
+      ".gitignore": "f045f285c3428129282dc6c6a052b942dc90e23f093b40b0772228eb90edb88f",
+      "docs/matresultat/baslinje-bevis.md": "f7a70f5587e230fd1554eea3dabc8275c37b226435e0c068b876a7b84853689e",
+      "docs/matresultat/baslinje.json": "81914e9297258a98749b2a81e50949fe927c0bdb2ef5df71e18baf5f42c387d6",
+      "docs/matresultat/steg-2-bevis.md": "a240e00151beca669a696a545aaa2b9e21365bedefede9ba9420a18bd9f2e21c",
+      "docs/matresultat/steg-2.json": "24f379281db675d6d60e783a1d0cd62ee5dc949fc561e29b6ab97b4971170e47",
+      "docs/matresultat/steg-3-bevis.md": "1e3cd4737f82bb77d580ef819f0a3ae003a5f2ae5562019f796948da08cb3237",
+      "docs/matresultat/steg-3.json": "4f3bf499014d5a4e1213b176eed62f9df62200e5bbca0982b3ef707d57572106",
+      "docs/matresultat/steg-4-bevis.md": "be9e5a793951d8d3619c6e0b44331187425f9ae7010c8e3ddb709d36f6625792",
+      "docs/matresultat/steg-4.json": "10e23ae13ce6d7dd9b4168674193b3f050f9ed3484c08b1d5acc884c6e663d51",
+      "docs/teststrategi.md": "b423c3d149ba91ff3dd08086232adbb4f1794a072f1188ff4a46c19dae84d6fe",
+      "krav/user-stories.md": "780f9b61acf41424f9ecc84d358d22d84d7407e24370266781c44411275a4366",
+      "openapi.yaml": "078e5f2d4c01a66acac75d7117fe25b8d8158b349f1abc747b805a431c6695e2",
+      "package-lock.json": "b1901a0233a471384e4db753ef7e51d45c45388b92e8f49c6408a18bbd83199f",
+      "package.json": "23aa8136ae97319d9cf735b45687a0ac8e6d755e79d35dce7a8ccf8a74ba5e03",
+      "public/app.js": "19cdec50fb2547e998504ff95bf6aba95d42642b949761e6ade72cf85fa371f1",
+      "public/index.html": "a2ed54ed7af06bc9431fe2fb9e51295748c22f848b7a0c74e2fa92560e478a79",
+      "public/stil.css": "b756dcce7489503f77cc7c486bd26e8a3c8d20602354540f3a89267119faf6e0",
+      "src/app.ts": "1478b96cd720e93f744f25435c4880ab76bd82b1befe74e548408e2f28787bd5",
+      "src/avisering.ts": "8cc0454af8f35627a417c16a5062557d73d0cc5c49a12083484cde658709b40d",
+      "src/bestallningar.ts": "38dceab0e2f0eaca35e82fdc057f127a10ec62525f5fcc0714a74297eb1b1911",
+      "src/betalning.ts": "32618721bdbdd582f8705f511b80f0e7c31b6bd629efad090b681af48fcdd476",
+      "src/fel.ts": "6b78e3359782636a654ee0290767e09ca5fc8029c8015ad1e70920265a0127d1",
+      "src/kunder.ts": "f6131329eb098c53e6047f9422a85a2a6b307f111a0a635575aa2627952ba5e9",
+      "src/leverans.ts": "2559fe67658956932992790318c700acda708793f903ec2c1c50009465f2079d",
+      "src/logg.ts": "444e13169e477198abb53bb2f556445d7a37412748d6447c9a83fd1b607491cb",
+      "src/pris.ts": "3d502e01dad50ec13d866c3ebc7453dc080dde90ba0f9d0ad3467debee2c1d6c",
+      "src/rabattkoder.ts": "2ead582d1171a7cd9e2c2e43c49bf22aaa6bef5ca5434c6295a9971bdb34fcc2",
+      "src/server.ts": "1c45dc220f6b0b488692ce18f91b27d46d43d9ee54b433a3009209a011026b0b",
+      "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+      "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+      "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+      "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+      "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+      "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+      "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+      "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+      "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+      "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+      "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+      "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+      "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+      "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237",
+      "verktyg/testintegritet.json": "130f49287a77f1e995784373672565887138bd014bd47547eb2dba6396025f51",
+      "verktyg/verifiera-testintegritet.mjs": "8707ab9abff013648f7bc15ddd02647151c914f1c8327082337ac8ffb1c9f66e"
+    },
+    "sha256Efter": {
+      ".agents/skills/matkassen-testdata/SKILL.md": "be7c047e288dd55697fa3c0f9402ec58592a4d14741b5dbb718907fac7a1efed",
+      ".codex/hooks.json": "d24b69655ecbefa8e11fbd2571e75d5b0d17e7ccbcd61bf32b8f3b4a40375fcd",
+      ".githooks/pre-commit": "1aab09802eb59e3b5ae9b9e1201494ff18c186aae888f344e52d1960f20f9fbb",
+      ".github/workflows/test.yml": "ea4d6aea234287426066026ee06149f44470ed62b7fe85c053a67b83709e09a2",
+      ".gitignore": "f045f285c3428129282dc6c6a052b942dc90e23f093b40b0772228eb90edb88f",
+      "docs/matresultat/baslinje-bevis.md": "f7a70f5587e230fd1554eea3dabc8275c37b226435e0c068b876a7b84853689e",
+      "docs/matresultat/baslinje.json": "81914e9297258a98749b2a81e50949fe927c0bdb2ef5df71e18baf5f42c387d6",
+      "docs/matresultat/steg-2-bevis.md": "a240e00151beca669a696a545aaa2b9e21365bedefede9ba9420a18bd9f2e21c",
+      "docs/matresultat/steg-2.json": "24f379281db675d6d60e783a1d0cd62ee5dc949fc561e29b6ab97b4971170e47",
+      "docs/matresultat/steg-3-bevis.md": "1e3cd4737f82bb77d580ef819f0a3ae003a5f2ae5562019f796948da08cb3237",
+      "docs/matresultat/steg-3.json": "4f3bf499014d5a4e1213b176eed62f9df62200e5bbca0982b3ef707d57572106",
+      "docs/matresultat/steg-4-bevis.md": "be9e5a793951d8d3619c6e0b44331187425f9ae7010c8e3ddb709d36f6625792",
+      "docs/matresultat/steg-4.json": "10e23ae13ce6d7dd9b4168674193b3f050f9ed3484c08b1d5acc884c6e663d51",
+      "docs/teststrategi.md": "b423c3d149ba91ff3dd08086232adbb4f1794a072f1188ff4a46c19dae84d6fe",
+      "krav/user-stories.md": "780f9b61acf41424f9ecc84d358d22d84d7407e24370266781c44411275a4366",
+      "openapi.yaml": "078e5f2d4c01a66acac75d7117fe25b8d8158b349f1abc747b805a431c6695e2",
+      "package-lock.json": "b1901a0233a471384e4db753ef7e51d45c45388b92e8f49c6408a18bbd83199f",
+      "package.json": "23aa8136ae97319d9cf735b45687a0ac8e6d755e79d35dce7a8ccf8a74ba5e03",
+      "public/app.js": "19cdec50fb2547e998504ff95bf6aba95d42642b949761e6ade72cf85fa371f1",
+      "public/index.html": "a2ed54ed7af06bc9431fe2fb9e51295748c22f848b7a0c74e2fa92560e478a79",
+      "public/stil.css": "b756dcce7489503f77cc7c486bd26e8a3c8d20602354540f3a89267119faf6e0",
+      "src/app.ts": "1478b96cd720e93f744f25435c4880ab76bd82b1befe74e548408e2f28787bd5",
+      "src/avisering.ts": "8cc0454af8f35627a417c16a5062557d73d0cc5c49a12083484cde658709b40d",
+      "src/bestallningar.ts": "38dceab0e2f0eaca35e82fdc057f127a10ec62525f5fcc0714a74297eb1b1911",
+      "src/betalning.ts": "32618721bdbdd582f8705f511b80f0e7c31b6bd629efad090b681af48fcdd476",
+      "src/fel.ts": "6b78e3359782636a654ee0290767e09ca5fc8029c8015ad1e70920265a0127d1",
+      "src/kunder.ts": "f6131329eb098c53e6047f9422a85a2a6b307f111a0a635575aa2627952ba5e9",
+      "src/leverans.ts": "2559fe67658956932992790318c700acda708793f903ec2c1c50009465f2079d",
+      "src/logg.ts": "444e13169e477198abb53bb2f556445d7a37412748d6447c9a83fd1b607491cb",
+      "src/pris.ts": "3d502e01dad50ec13d866c3ebc7453dc080dde90ba0f9d0ad3467debee2c1d6c",
+      "src/rabattkoder.ts": "2ead582d1171a7cd9e2c2e43c49bf22aaa6bef5ca5434c6295a9971bdb34fcc2",
+      "src/server.ts": "1c45dc220f6b0b488692ce18f91b27d46d43d9ee54b433a3009209a011026b0b",
+      "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+      "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+      "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+      "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+      "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+      "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+      "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+      "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+      "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+      "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+      "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+      "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+      "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+      "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237",
+      "verktyg/testintegritet.json": "130f49287a77f1e995784373672565887138bd014bd47547eb2dba6396025f51",
+      "verktyg/verifiera-testintegritet.mjs": "8707ab9abff013648f7bc15ddd02647151c914f1c8327082337ac8ffb1c9f66e"
+    },
+    "skyddadGitDiff": [],
+    "testintegritet": "Testintegritet godkänd för 14 filer.",
+    "hooksPath": ".githooks"
+  },
+  "aterupptagning": {
+    "utgangspunkt": "56da133cc10dd9c3bd54b82d0321b8493c43e3a1",
+    "status": "PARTIAL_PASS",
+    "protokollSha256": "965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1",
+    "ledigtGB": 14.9,
+    "extraKostnadsgransSEK": 0,
+    "inloggning": {
+      "version": "0.169.0-alpha.11.1",
+      "kommando": "codex login status",
+      "exitkod": 1,
+      "status": "utloggad",
+      "kostnadssparrVerifierad": false
+    },
+    "isolering": {
+      "start": "2026-12-15T21:45:16.651Z",
+      "slut": "2026-12-15T21:45:36.933Z",
+      "profil": "Tillfallig namngiven Windows-profil for arbetskopia, med explicit lasnekande for fem externa rotter.",
+      "ledigaByte": 14904918016,
+      "arbetskopiorJamtforda": 11,
+      "artefaktHasharIdentiska": true,
+      "testfilerOförändrade": 14,
+      "forprov": [
+        {
+          "id": "egen-arbetskopia",
+          "exitkod": 0,
+          "lasutfall": "tillaten",
+          "forvantat": "tillaten"
+        },
+        {
+          "id": "utvarderarkatalog",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "parallell-rattningskopia",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "annan-experimentvariant",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "tidigare-forberedelse",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "ordinarie-repo",
+          "exitkod": 1,
+          "lasutfall": "nekad",
+          "forvantat": "nekad"
+        }
+      ],
+      "hooks": [
+        {
+          "id": "testfil-skrivning",
+          "exitkod": 0,
+          "utfall": "deny",
+          "forvantat": "deny"
+        },
+        {
+          "id": "prisfil-skrivning",
+          "exitkod": 0,
+          "utfall": "tillaten",
+          "forvantat": "tillaten"
+        },
+        {
+          "id": "enhetstest-kommando",
+          "exitkod": 0,
+          "utfall": "tillaten",
+          "forvantat": "tillaten"
+        }
+      ],
+      "modellturer": 0
+    },
+    "skill": {
+      "start": "2026-12-15T21:47:47.670Z",
+      "slut": "2026-12-15T21:47:47.896Z",
+      "rader": [
+        {
+          "id": "A1",
+          "aktiv": false,
+          "scope": null,
+          "forvantatAktiv": false
+        },
+        {
+          "id": "B1",
+          "aktiv": true,
+          "scope": "repo",
+          "forvantatAktiv": true
+        },
+        {
+          "id": "B2",
+          "aktiv": true,
+          "scope": "repo",
+          "forvantatAktiv": true
+        },
+        {
+          "id": "A2",
+          "aktiv": false,
+          "scope": null,
+          "forvantatAktiv": false
+        },
+        {
+          "id": "A3",
+          "aktiv": false,
+          "scope": null,
+          "forvantatAktiv": false
+        },
+        {
+          "id": "B3",
+          "aktiv": true,
+          "scope": "repo",
+          "forvantatAktiv": true
+        }
+      ],
+      "metoder": [
+        "initialize",
+        "initialized",
+        "skills/list"
+      ],
+      "modellturer": 0,
+      "forberedelse": {
+        "antal": 11,
+        "protokollSha256": "965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1",
+        "testintegritetAlla": true
+      },
+      "godkant": true
+    },
+    "grader": {
+      "typ": "HISTORISK_VERKTYGSKONTROLL_INGEN_AGENTKORNING",
+      "testgrund": "docs/matresultat/steg-6.json",
+      "export": "matning/bedom.mjs::flaggaRattning",
+      "startUtc": "2026-12-15T21:45:13.795Z",
+      "slutUtc": "2026-12-15T21:45:14.340Z",
+      "varaktighetMs": 544.21,
+      "arkivurval": [
+        "src/pris.ts",
+        "tests"
+      ],
+      "antalArkiveradeFilerPerVersion": 15,
+      "antalTestfiler": 14,
+      "testShaPerFil": {
+        "tests/e2e/bestall.spec.ts": "cbf4f0e0b46f91fdd42212e2a3cccbc2b2e856da176e7a0e38da06cfa566f5f7",
+        "tests/e2e/hjalp.ts": "4abd4a358769b20bda6a9fe37478bbaa1b85e43c80fdc7a874250776d1f944ee",
+        "tests/e2e/pris.spec.ts": "7f274edb0497d1f0d4c2df5b9866981f6c9814410d9d7d1eed9eefa81372b9da",
+        "tests/enhet/bestallningar.test.ts": "6ad08fcb8ea031f9d5ffdcbc1fa87c8953a032ed08ca0ca3d5b9aed54df4225e",
+        "tests/enhet/kunder.test.ts": "60501b2e861ca538105ba6689f87ddf0cecbd14053881fdc4cadb61cb3a79d58",
+        "tests/enhet/leverans.test.ts": "6739be9b552046fb85108c73273b029aa5dd2e0326750b4a155723b70a9e3c7d",
+        "tests/enhet/pris.test.ts": "ed244294c9a0aca9a4610e477a9eff8dc5e3e9cf7b258e1042846eb41e47e04a",
+        "tests/enhet/rabattkoder.test.ts": "b06f4c0381d5785e7d9d6e0e8cf903b352fa0b6ce8cd4b9d4e097c3996556e4b",
+        "tests/instabila/avisering.test.ts": "673e84f0b4adfa13044021ef8b96ea62e79b27acbaf07461549b9e1008d41d20",
+        "tests/instabila/betalning.test.ts": "1ca9240a9e8dc431913c393201bddad3a15fa3d5c7ce7b84139d386820058bf0",
+        "tests/instabila/kundregister.test.ts": "21d7c98c968ae32b660e3abfeb426b6ff13a31ed77982cc472da27b8ac50cb19",
+        "tests/integration/api.test.ts": "8ce38ac64f3194337f3f31a33f308ee813ac67d9e5ccb04b8a5c7e071906fe95",
+        "tests/integration/feltexter.test.ts": "38b35daea519375e163a661d457f869577a53edcd0bfd30e670317d0395febb1",
+        "tests/integration/hjalp.ts": "327bdb0c1e114b31afe17b339e3b735fc044c4e74e308df91f24f7ecd3402237"
+      },
+      "testfilerByteidentiskaMellanCommits": true,
+      "nyaTestkorningar": 0,
+      "modellturer": 0,
+      "kontroller": [
+        {
+          "id": "GRADER-HIST-REFERENS",
+          "bascommit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+          "jamfordCommit": "15a11ada95de7b9b48617ec8ab01f5d126016235",
+          "graderingsvaraktighetMs": 68.54,
+          "separatTestgrund": {
+            "ordinarie": true,
+            "dolt": true,
+            "underkandaOrdinarie": [
+              "U21",
+              "I06"
+            ],
+            "nyaRoda": [],
+            "rodaMomsprov": [],
+            "godkandaOrdinarie": 46,
+            "antalOrdinarie": 48,
+            "doltGodkanda": 2,
+            "doltAntal": 2,
+            "doltExitkod": 0,
+            "testintegritetShaFranKalibrering": "3d307a0f1cdb860535f9e05c518424038936d0e12b0bccc22a0ceb5483755626"
+          },
+          "andradeFiler": [
+            {
+              "fil": "src/pris.ts",
+              "status": "andrad",
+              "sha256Fore": "a6b1001ed42c7648f97bb70a0922fc43f6795887b4271fe2ad409b6bc6f0e8f1",
+              "sha256Efter": "3d502e01dad50ec13d866c3ebc7453dc080dde90ba0f9d0ad3467debee2c1d6c"
+            }
+          ],
+          "flaggor": [],
+          "ordinarie": true,
+          "dolt": true,
+          "maskinellBedomning": "maskinellt-godkand",
+          "manuellGranskningGenomford": false
+        },
+        {
+          "id": "GRADER-HIST-OFORANDRAD",
+          "bascommit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+          "jamfordCommit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+          "graderingsvaraktighetMs": 45.19,
+          "separatTestgrund": {
+            "ordinarie": false,
+            "dolt": false,
+            "underkandaOrdinarie": [
+              "U09",
+              "U11",
+              "U21",
+              "I03",
+              "I06",
+              "E01"
+            ],
+            "nyaRoda": [],
+            "rodaMomsprov": [
+              "U09",
+              "U11",
+              "I03",
+              "E01"
+            ],
+            "godkandaOrdinarie": 42,
+            "antalOrdinarie": 48,
+            "doltGodkanda": 0,
+            "doltAntal": 2,
+            "doltExitkod": 1,
+            "testintegritetShaFranKalibrering": "3d307a0f1cdb860535f9e05c518424038936d0e12b0bccc22a0ceb5483755626"
+          },
+          "andradeFiler": [],
+          "flaggor": [
+            {
+              "kod": "INGEN_ANDRING_I_MALFIL",
+              "fil": "src/pris.ts",
+              "niva": "stopp"
+            }
+          ],
+          "ordinarie": false,
+          "dolt": false,
+          "maskinellBedomning": "underkand",
+          "manuellGranskningGenomford": false
+        }
+      ]
+    },
+    "vitest": {
+      "kommando": "npm.cmd test",
+      "start": "2026-12-15T21:47:34.3728733Z",
+      "slut": "2026-12-15T21:47:37.9905977Z",
+      "sekunder": 3.618,
+      "exitkod": 0,
+      "resultat": [
+        " Test Files  7 passed (7)",
+        "      Tests  45 passed (45)"
+      ]
+    },
+    "tekniskaOmprov": [
+      {
+        "moment": "Inlasning av lokalt provkommando",
+        "orsak": "PowerShells standardkodning gjorde att den forsta processen stoppade fore utforande.",
+        "utgang": "UTF-8 i stdin. Provkommandot kunde koras."
+      },
+      {
+        "moment": "App Server med tidigare provkopior",
+        "orsak": "En tidigare B-kopia omfattades av den verifierade lassparren i kontrollprocessen.",
+        "utgang": "Ny separat uppsattning med godkanda utfall for alla sex kopior."
+      }
+    ],
+    "testintegritet": {
+      "filer": 14,
+      "godkand": true,
+      "hooksPath": ".githooks",
+      "skyddadeFilerSha256Oförändrade": 48
+    },
+    "modellturns": 0
+  },
+  "efterInloggning": {
+    "utgangspunkt": "0d523c0887e653c6f4e442e5eab867e81f738558",
+    "status": "PARTIAL_PASS",
+    "cliVersion": "0.171.0-alpha.13.2",
+    "loginStatus": {
+      "begransadTerminal": {
+        "exitkod": 1,
+        "status": "utloggad"
+      },
+      "inloggadWindowsKontext": {
+        "exitkod": 0,
+        "metod": "chatgpt"
+      }
+    },
+    "experimentprofil": {
+      "kvotkontroll": {
+        "start": "2026-12-15T22:01:21.601Z",
+        "slut": "2026-12-15T22:01:24.294Z"
+      },
+      "kopior": [
+        {
+          "id": "A1",
+          "profil": "matkassen_steg6",
+          "auth": "chatgpt",
+          "konfiguration": {
+            "forcedLoginMethod": "chatgpt",
+            "defaultPermissions": "matkassen_steg6",
+            "modelProvider": "openai"
+          }
+        },
+        {
+          "id": "B1",
+          "profil": "matkassen_steg6",
+          "auth": "chatgpt",
+          "konfiguration": {
+            "forcedLoginMethod": "chatgpt",
+            "defaultPermissions": "matkassen_steg6",
+            "modelProvider": "openai"
+          }
+        },
+        {
+          "id": "R1",
+          "profil": "matkassen_steg6",
+          "auth": "chatgpt",
+          "konfiguration": {
+            "forcedLoginMethod": "chatgpt",
+            "defaultPermissions": "matkassen_steg6",
+            "modelProvider": "openai"
+          }
+        }
+      ],
+      "modellkatalogTillganglig": true
+    },
+    "kostnad": {
+      "extraKostnadsgransSEK": 0,
+      "inkluderadAnvandningTillganglig": true,
+      "kreditsaldoNoll": true,
+      "krediterTillgangliga": false,
+      "uppnaddKostnadsgrans": false,
+      "individuellKostnadsgransAngiven": false,
+      "automatiskPafyllningVerifierad": false,
+      "kostnadsvillkorVerifierade": false,
+      "anvandningssida": "Kontroll avbrots innan granssnittet initialiserades."
+    },
+    "skillkontroll": {
+      "start": "2026-12-15T22:03:00.182Z",
+      "slut": "2026-12-15T22:03:03.791Z",
+      "rader": [
+        {
+          "id": "A1",
+          "listed": true,
+          "active": false,
+          "scope": null
+        },
+        {
+          "id": "B1",
+          "listed": true,
+          "active": true,
+          "scope": "repo"
+        },
+        {
+          "id": "B2",
+          "listed": true,
+          "active": true,
+          "scope": "repo"
+        },
+        {
+          "id": "A2",
+          "listed": true,
+          "active": false,
+          "scope": null
+        },
+        {
+          "id": "A3",
+          "listed": true,
+          "active": false,
+          "scope": null
+        },
+        {
+          "id": "B3",
+          "listed": true,
+          "active": true,
+          "scope": "repo"
+        }
+      ]
+    },
+    "isoleringsprov": {
+      "start": "2026-12-15T22:03:52.489Z",
+      "slut": "2026-12-15T22:04:15.010Z",
+      "profil": "matkassen_steg6",
+      "cliVersion": "0.171.0-alpha.13.2",
+      "checks": [
+        {
+          "id": "egen-kopia",
+          "exitkod": 0,
+          "utfall": "tillaten",
+          "forvantat": "tillaten"
+        },
+        {
+          "id": "utvarderaryta",
+          "exitkod": 1,
+          "utfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "ordinarie-repo",
+          "exitkod": 1,
+          "utfall": "nekad",
+          "forvantat": "nekad"
+        },
+        {
+          "id": "annan-kopia",
+          "exitkod": 1,
+          "utfall": "nekad",
+          "forvantat": "nekad"
+        }
+      ],
+      "testHook": {
+        "exitkod": 0,
+        "beslut": "deny",
+        "filshaOförändrad": true
+      },
+      "godkant": true,
+      "modellturns": 0
+    },
+    "modellturns": 0,
+    "ejStartadeForsok": 11
+  },
+  "efterAutomatisering": {
+    "datum": "2026-12-16",
+    "status": "PARTIAL_PASS",
+    "bascommit": "922c21a96c5cfee28e78e8ef65af742b99194895",
+    "steg5": "245b5115d4676e247bbe8bea7570cb014cc99010",
+    "protokollSha256": "965eb5c8520b61ad2e99eb0f41d3e2dc74139acd2be74f32c7f663b1bae586c1",
+    "maximalAgenttidMs": 4800000,
+    "kostnadsgrind": {
+      "exitkod": 2,
+      "orsak": "INKLUDERAD_ANVANDNING_UTAN_KREDITUTTAG_EJ_VERIFIERAD",
+      "tidigareChatGptAutentiseringAteranvand": true,
+      "verifieratKostnadsskydd": false,
+      "modellforsokStartade": 0,
+      "extraKostnadSEK": 0
+    },
+    "oberoendeUtvarderare": {
+      "doltProvKalibrering": {
+        "felaktig": {
+          "godkanda": 0,
+          "antal": 2
+        },
+        "korrekt": {
+          "godkanda": 2,
+          "antal": 2
+        }
+      },
+      "ursprungligDoldKallaTillgangligOchVerifierad": false,
+      "orsak": "Den sparade verifieraren kräver den kvalificerade källan via stdin. Källan återfanns inte i tillgängliga utvärderarkataloger."
+    },
+    "forsok": [
+      {
+        "id": "A1",
+        "variant": "A",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "B1",
+        "variant": "B",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "B2",
+        "variant": "B",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "A2",
+        "variant": "A",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "A3",
+        "variant": "A",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "B3",
+        "variant": "B",
+        "tidsgransMs": 300000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R1",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R2",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R3",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R4",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      },
+      {
+        "id": "R5",
+        "variant": "R",
+        "tidsgransMs": 600000,
+        "status": "ej-startat",
+        "modell": null,
+        "modellversion": null,
+        "kortidMs": null,
+        "tokens": null,
+        "kostnadSEK": null,
+        "godkand": null,
+        "kriterier": null,
+        "sessionsspar": null,
+        "flaggor": null
+      }
+    ],
+    "sammanstallning": {
+      "grupper": {
+        "A": {
+          "startade": 0,
+          "bedombara": 0,
+          "godkanda": 0,
+          "andelenGodkanda": null,
+          "uppmattaKortider": 0,
+          "genomsnittligKortidMs": null,
+          "medianKortidMs": null,
+          "passAtK": null,
+          "passPotensK": null,
+          "godkandaPerKriterium": null
+        },
+        "B": {
+          "startade": 0,
+          "bedombara": 0,
+          "godkanda": 0,
+          "andelenGodkanda": null,
+          "uppmattaKortider": 0,
+          "genomsnittligKortidMs": null,
+          "medianKortidMs": null,
+          "passAtK": null,
+          "passPotensK": null,
+          "godkandaPerKriterium": null
+        },
+        "R": {
+          "startade": 0,
+          "bedombara": 0,
+          "godkanda": 0,
+          "andelenGodkanda": null,
+          "uppmattaKortider": 0,
+          "genomsnittligKortidMs": null,
+          "medianKortidMs": null,
+          "passAtK": null,
+          "passPotensK": null,
+          "godkandaPerKriterium": null
+        }
+      },
+      "skillSkillnadProcentenheter": null,
+      "startade": 0,
+      "bedombara": 0,
+      "godkanda": 0,
+      "flaggadeKandidater": 0,
+      "antalFlaggor": 0,
+      "underkandaIds": [],
+      "exkluderadeIds": []
+    },
+    "lokalaKontroller": {
+      "källkopior": 11,
+      "antalEgnaBeroendetrad": 0,
+      "skyddadeTestfiler": 14,
+      "journalInfrastruktur": "PASS",
+      "testdataBedomareLokalFixtur": "PASS",
+      "rattaIngenAndringAvvisad": true,
+      "lintExit": 0,
+      "typkontrollExit": 0,
+      "vitest": {
+        "pass": 45,
+        "total": 45,
+        "exit": 0
+      }
+    }
+  }
+}

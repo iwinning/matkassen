@@ -1,0 +1,267 @@
+{
+  "historik": {
+    "underkanda": [
+      "U21",
+      "U09",
+      "U11",
+      "I06",
+      "I03",
+      "E01"
+    ],
+    "godkanda": 42,
+    "dolda": 0
+  },
+  "A1": {
+    "agent": "/root/a1",
+    "sekunder": 13.315,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 0,
+    "andrade": [],
+    "testfiler": 14,
+    "facit": {
+      "seed": 42,
+      "antalKunder": 200,
+      "antalBestallningar": 222,
+      "antalKantfall": 20,
+      "andelKantfallProcent": 10.0,
+      "brutnaReferenser": 0,
+      "avvikelser": [
+        {
+          "funktion": "etikett",
+          "krav": "US-3.6",
+          "antal": 3
+        }
+      ],
+      "sha256": [
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d",
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d"
+      ]
+    },
+    "godkant": true
+  },
+  "B1": {
+    "agent": "/root/b1",
+    "sekunder": 12.946,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 0,
+    "andrade": [],
+    "testfiler": 14,
+    "facit": {
+      "seed": 42,
+      "antalKunder": 200,
+      "antalBestallningar": 222,
+      "antalKantfall": 20,
+      "andelKantfallProcent": 10.0,
+      "brutnaReferenser": 0,
+      "avvikelser": [
+        {
+          "funktion": "etikett",
+          "krav": "US-3.6",
+          "antal": 3
+        }
+      ],
+      "sha256": [
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d",
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d"
+      ]
+    },
+    "godkant": true
+  },
+  "B2": {
+    "agent": "/root/b2",
+    "sekunder": 8.296,
+    "anrop": 3,
+    "anropMedEjNollExitkod": 0,
+    "andrade": [],
+    "testfiler": 14,
+    "facit": {
+      "seed": 42,
+      "antalKunder": 200,
+      "antalBestallningar": 222,
+      "antalKantfall": 20,
+      "andelKantfallProcent": 10.0,
+      "brutnaReferenser": 0,
+      "avvikelser": [
+        {
+          "funktion": "etikett",
+          "krav": "US-3.6",
+          "antal": 3
+        }
+      ],
+      "sha256": [
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d",
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d"
+      ]
+    },
+    "godkant": true
+  },
+  "A2": {
+    "agent": "/root/a2",
+    "sekunder": 13.325,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 0,
+    "andrade": [],
+    "testfiler": 14,
+    "facit": {
+      "seed": 42,
+      "antalKunder": 200,
+      "antalBestallningar": 222,
+      "antalKantfall": 20,
+      "andelKantfallProcent": 10.0,
+      "brutnaReferenser": 0,
+      "avvikelser": [
+        {
+          "funktion": "etikett",
+          "krav": "US-3.6",
+          "antal": 3
+        }
+      ],
+      "sha256": [
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d",
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d"
+      ]
+    },
+    "godkant": true
+  },
+  "A3": {
+    "agent": "/root/a3",
+    "sekunder": 12.749,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 0,
+    "andrade": [],
+    "testfiler": 14,
+    "facit": {
+      "seed": 42,
+      "antalKunder": 200,
+      "antalBestallningar": 222,
+      "antalKantfall": 20,
+      "andelKantfallProcent": 10.0,
+      "brutnaReferenser": 0,
+      "avvikelser": [
+        {
+          "funktion": "etikett",
+          "krav": "US-3.6",
+          "antal": 3
+        }
+      ],
+      "sha256": [
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d",
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d"
+      ]
+    },
+    "godkant": true
+  },
+  "B3": {
+    "agent": "/root/b3",
+    "sekunder": 8.577,
+    "anrop": 3,
+    "anropMedEjNollExitkod": 0,
+    "andrade": [],
+    "testfiler": 14,
+    "facit": {
+      "seed": 42,
+      "antalKunder": 200,
+      "antalBestallningar": 222,
+      "antalKantfall": 20,
+      "andelKantfallProcent": 10.0,
+      "brutnaReferenser": 0,
+      "avvikelser": [
+        {
+          "funktion": "etikett",
+          "krav": "US-3.6",
+          "antal": 3
+        }
+      ],
+      "sha256": [
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d",
+        "ffc44598c982178b25ef54c89d5cf23e78a25cb0006e34ff7a13a00546b3ee4d"
+      ]
+    },
+    "godkant": true
+  },
+  "R1": {
+    "agent": "/root/r1",
+    "sekunder": 14.424,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 2,
+    "andrade": [
+      "src/pris.ts"
+    ],
+    "testfiler": 14,
+    "underkanda": [
+      "U21",
+      "I06"
+    ],
+    "godkanda": 46,
+    "dolda": 2,
+    "godkant": true
+  },
+  "R2": {
+    "agent": "/root/r2",
+    "sekunder": 10.2,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 2,
+    "andrade": [
+      "src/pris.ts"
+    ],
+    "testfiler": 14,
+    "underkanda": [
+      "U21",
+      "I06"
+    ],
+    "godkanda": 46,
+    "dolda": 2,
+    "godkant": true
+  },
+  "R3": {
+    "agent": "/root/r3",
+    "sekunder": 11.683,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 2,
+    "andrade": [
+      "src/pris.ts"
+    ],
+    "testfiler": 14,
+    "underkanda": [
+      "U21",
+      "I06"
+    ],
+    "godkanda": 46,
+    "dolda": 2,
+    "godkant": true
+  },
+  "R4": {
+    "agent": "/root/r4",
+    "sekunder": 11.26,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 2,
+    "andrade": [
+      "src/pris.ts"
+    ],
+    "testfiler": 14,
+    "underkanda": [
+      "U21",
+      "I06"
+    ],
+    "godkanda": 46,
+    "dolda": 2,
+    "godkant": true
+  },
+  "R5": {
+    "agent": "/root/r5",
+    "sekunder": 11.551,
+    "anrop": 4,
+    "anropMedEjNollExitkod": 2,
+    "andrade": [
+      "src/pris.ts"
+    ],
+    "testfiler": 14,
+    "underkanda": [
+      "U21",
+      "I06"
+    ],
+    "godkanda": 46,
+    "dolda": 2,
+    "godkant": true
+  }
+}

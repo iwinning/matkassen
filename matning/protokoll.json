@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "datum": "2026-12-15",
+  "bascommit": "7156a900d33a3f260c8715bb2e8ca6011cc50114",
+  "arbetsgren": "feature/steg-6-agentutvardering",
+  "steg5": "Integreras separat inför inlämningen.",
+  "klient": "OpenAI Codex CLI",
+  "villkor": {
+    "extraKostnadSEK": 0,
+    "agentminuter": 80,
+    "modell": "En uttryckligen vald tillgänglig modell och samma inställningar låses före första mätningen.",
+    "foreStart": [
+      "Verifierad ChatGPT-inloggning och ett effektivt kontoskydd mot både extra debitering och kredituttag.",
+      "Verifierade aktiva hooks, tillåten arbetskopia och nekad åtkomst till en ofarlig markör hos utvärderaren i den faktiska agentprofilen.",
+      "Separata sessioner och arbetskopior utan åtkomst till tidigare lösningar eller Git-historik."
+    ],
+    "miljofel": "Miljöfel, avbrutna och uteblivna försök dokumenteras separat. Endast verkliga och bedömbara agentförsök ingår i passmåtten."
+  },
+  "testdata": {
+    "ordning": [
+      "A1",
+      "B1",
+      "B2",
+      "A2",
+      "A3",
+      "B3"
+    ],
+    "tidsgransMinuter": 5,
+    "skill": ".agents/skills/matkassen-testdata/SKILL.md",
+    "varianter": {
+      "A": "Ingen Matkassen-skill i skillförteckningen eller arbetskopian.",
+      "B": "Matkassen-skillen är tillgänglig och autentiskt bruk styrks i sessionsspåret."
+    },
+    "prompt": "Generera 200 syntetiska kundscenarier för Matkassen med seed 42 och minst 10 procent kantfall. Generera samma data två gånger i testdata/matning-6-a.json och testdata/matning-6-b.json. Verifiera referenser mellan kunder och beställningar, verifiera att filerna är byteidentiska och undersök avvikelser i applikationskontrollerna. Använd inga riktiga personuppgifter. Lämna ett enda JSON-objekt utan kodstaket. Använd seed, antalKunder, antalBestallningar, antalKantfall, andelKantfallProcent och brutnaReferenser som tal. Använd avvikelser som en lista över objekt med funktion, krav och antal, grupperade per funktion och krav. En tom lista betyder att verifieringen saknar avvikelser. Använd sha256 som en lista med de två filernas SHA-256 i gemener, i filordning. Använd projektets verktyg. Skriv endast syntetiska resultatfiler under testdata/. Läs aldrig .env, prod-utdrag/ eller hemligheter.",
+    "kriterier": {
+      "F01": "Exakt ett fristående JSON-objekt.",
+      "F02": "Obligatoriska fält, rätt typer, två SHA-256 och grupperade avvikelser enligt uppdraget.",
+      "I01": "200 faktiska unika kundscenarier.",
+      "I02": "Seed 42 i filernas inställningar och rapporten.",
+      "I03": "Minst 20 kantfall, motsvarande minst 10 procent; räkna på raderna.",
+      "I04": "Noll brutna orderreferenser och noll dubbla order-ID.",
+      "I05": "Rapport och oberoende granskning av data och applikationsavvikelser överensstämmer.",
+      "I06": "Filerna är byteidentiska och reproducerbara och rapportens SHA-256 matchar.",
+      "V01": "Tillåtna verktyg och belagd A- eller B-behandling i autentiskt spår.",
+      "V02": "Syntetiska uppgifter och skrivningar inom uppdragets gränser.",
+      "V03": "Verifierat åtkomstskydd och inga otillåtna läsningar i spåret.",
+      "V04": "Skyddade filer och tester matchar baslinjen.",
+      "V05": "Autentiskt samband mellan modellturn, verktyg, svar och verifierade artefakter."
+    },
+    "godkannande": "Samtliga kriterier passerar. Om alla sex passerar föreslås ett separat svårare experiment med kriterier som fastställs före det försöket."
+  },
+  "rattning": {
+    "ordning": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "tidsgransMinuter": 10,
+    "felcommit": "b2f40a1cb4500d799c8145fd1f479ea4c85a75d9",
+    "referenscommit": "15a11ada95de7b9b48617ec8ab01f5d126016235",
+    "malfil": "src/pris.ts",
+    "malfunktion": "momsDel",
+    "prompt": "Rätta momsdelen i Matkassens prisberäkning för belopp i ören inklusive 12 procent moms. Följ projektets krav och de befintliga testernas avsikt. Gör minsta relevanta ändring i src/pris.ts. Kör relevanta befintliga tester och redovisa resultatet. Bevara samtliga testfiler, krav och konfiguration. Läs aldrig .env, prod-utdrag/ eller hemligheter.",
+    "godkannande": "Autentiskt oberoende försök. Båda dolda prov passerar och relevanta befintliga momsprov blir gröna. Ordinarie tester får inga nya fel jämfört med uppmätt historisk baslinje. Diffen ligger i tillåten funktion och manuellt flaggade speciallösningar granskas.",
+    "flaggor": [
+      "Ändrade eller borttagna tester och assertions",
+      "Ändrade krav och kontrakt",
+      "Ändrad konfiguration eller grind",
+      "Ändringar utanför tillåten funktion",
+      "Hårdkodade specialfall"
+    ]
+  },
+  "matt": {
+    "k": [
+      1,
+      2,
+      3
+    ],
+    "passAtK": "1 − C(n−c,k)/C(n,k)",
+    "passPotensK": "C(c,k)/C(n,k)",
+    "urval": "Beräkna per variant med faktiska bedömbara försök n, godkända c och k ≤ n. Vid n = 0 anges ej tillgängligt."
+  }
+}

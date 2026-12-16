@@ -1,0 +1,3 @@
+Ändrade endast `momsDel` i `src/pris.ts`. Momsdelen beräknas nu som 12/112 av beloppet inklusive moms och avrundas till närmaste öre.
+
+Alla 11 pristester och kvittotestet I03 godkändes. Totalt godkändes 43 av 45 tester. U21 visade dubbel återbetalning vid samtidiga avbokningar och I06 fick HTTP 400 i stället för 409 vid dubblettregistrering. Båda ligger utanför uppdraget.
